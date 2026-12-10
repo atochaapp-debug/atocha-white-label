@@ -1002,6 +1002,31 @@ body.visor-on { background: var(--gray-100); }
   .emb-card { position:relative; } .emb-card .win-mini { position:absolute; top:8px; right:8px; } .emb-card .emb-name { padding-right:28px; }
 }
 body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app { display:none !important; }
+
+.pn-card { margin-top:16px; } .pn-tags { margin:0 0 10px; display:flex; gap:6px; flex-wrap:wrap; } .pn-tag { background:var(--gray-100); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:600; color:var(--gray-600); }
+.pn-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+.pn-tile { display:flex; align-items:center; gap:10px; text-align:left; background:var(--gray-50,#F8FAFC); border:1px solid var(--gray-200); border-radius:12px; padding:10px 12px; cursor:pointer; font-family:inherit; color:inherit; }
+.dark .pn-tile { background:var(--gray-900,#0F172A); } .pn-tile:hover, .pn-tile.on { border-color:var(--blue-600); }
+.pn-ic { font-size:22px; } .pn-tn { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; } .pn-tn b { font-size:13px; line-height:1.2; } .pn-tn small { font-size:11px; color:var(--gray-500); }
+.pn-bar { display:block; height:6px; background:var(--gray-200); border-radius:99px; overflow:hidden; } .pn-bar i { display:block; height:100%; background:var(--blue-600); border-radius:99px; }
+.pn-chip { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+.pn-s-pendiente { background:#E2E8F0; color:#475569; } .pn-s-en_curso { background:#DBEAFE; color:#1D4ED8; } .pn-s-espera { background:#FEF3C7; color:#92400E; } .pn-s-lista { background:#DCFCE7; color:#166534; } .pn-s-bloqueada { background:#FEE2E2; color:#B91C1C; }
+.pn-rec { margin-top:14px; font-size:13px; color:var(--gray-600); display:flex; flex-direction:column; gap:3px; } .pn-rec span { color:var(--gray-400); }
+.pn-det { margin-top:14px; border-top:1px solid var(--gray-200); padding-top:14px; } .pn-dh { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px; } .pn-dt { font-size:17px; font-weight:800; flex:1; min-width:180px; }
+.pn-sel { font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; } .pn-sel select { padding:6px 8px; border-radius:8px; border:1px solid var(--gray-200); font-family:inherit; }
+.pn-aviso { background:#FEF2F2; color:#991B1B; border-radius:8px; padding:8px 12px; font-size:13px; margin-bottom:10px; }
+.pn-cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; } @media (max-width:760px) { .pn-cols { grid-template-columns:1fr; } }
+.pn-h { font-size:13px; font-weight:800; margin:12px 0 6px; text-transform:uppercase; letter-spacing:.03em; color:var(--gray-500); }
+.pn-t, .pn-e { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px dashed var(--gray-200); font-size:14px; } .pn-tx { flex:1; } .pn-t.hecha .pn-tx { text-decoration:line-through; color:var(--gray-400); } .pn-t small { color:var(--gray-500); }
+.pn-e a { flex:1; color:var(--blue-700); overflow-wrap:anywhere; } .pn-b { font-size:13px; padding:4px 0; border-bottom:1px dashed var(--gray-200); } .pn-b span { color:var(--gray-400); font-size:12px; margin-right:4px; }
+.pn-x { border:none; background:transparent; color:var(--gray-400); font-size:18px; cursor:pointer; line-height:1; padding:0 4px; } .pn-x:hover { color:var(--red,#DC2626); }
+.pn-form { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .pn-form input[type=text] { flex:1; min-width:140px; } .pn-form input { padding:8px 10px; border:1px solid var(--gray-200); border-radius:8px; font-family:inherit; font-size:14px; }
+.pn-files { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0; } .pn-f { width:112px; display:flex; flex-direction:column; align-items:center; gap:3px; position:relative; font-size:12px; } .pn-f img, .pn-fdoc { width:112px; height:84px; object-fit:cover; border-radius:10px; background:var(--gray-100); border:1px solid var(--gray-200); cursor:pointer; font-size:30px; } .pn-f span { max-width:112px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .pn-f small { color:var(--gray-500); } .pn-f .pn-x { position:absolute; top:2px; right:4px; background:rgba(255,255,255,.85); border-radius:50%; width:20px; height:20px; font-size:15px; }
+.pn-up { width:112px; height:84px; border:2px dashed var(--gray-300,#CBD5E1); border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:700; font-size:13px; color:var(--blue-700); } .pn-up:hover { border-color:var(--blue-600); }
+.pn-chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; } .pn-chip2 { border:1px solid var(--gray-200); background:var(--gray-100); border-radius:999px; padding:3px 10px; font-size:12px; cursor:pointer; font-family:inherit; }
+.pn-notas { width:100%; margin-top:6px; padding:8px 10px; border:1px solid var(--gray-200); border-radius:8px; font-family:inherit; font-size:14px; resize:vertical; box-sizing:border-box; }
+.pn-scroll { overflow-x:auto; } .pn-tabla { border-collapse:separate; border-spacing:4px; width:100%; font-size:13px; } .pn-tabla th { font-weight:700; text-align:center; vertical-align:bottom; padding:4px; } .pn-tabla thead th span { display:block; font-size:10px; font-weight:600; color:var(--gray-500); max-width:90px; margin:0 auto; } .pn-tabla tbody th { text-align:left; } .pn-lnk { border:none; background:none; font-weight:700; cursor:pointer; color:var(--blue-700); font-family:inherit; font-size:13px; text-align:left; }
+.pn-cel { width:100%; min-width:54px; border:none; border-radius:8px; padding:8px 4px; font-weight:800; font-size:12px; cursor:pointer; font-family:inherit; } .pn-na { text-align:center; color:var(--gray-300,#CBD5E1); } .pn-tot { text-align:center; } .pn-leyenda { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
 </style>
 <body>
 
@@ -1126,6 +1151,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="goPage('embudo')" id="nav-embudo"><span class="ni" data-i="funnel"></span><span class="nn">Embudo</span></div>
       <div class="nav-item" onclick="goPage('analisis')" id="nav-analisis"><span class="ni" data-i="chart"></span><span class="nn">Análisis</span></div>
       <div class="nav-item" onclick="goPage('listados')" id="nav-listados"><span class="ni" data-i="list"></span><span class="nn">Listados</span></div>
+      <div class="nav-item" onclick="goPage('tablero')" id="nav-tablero"><span class="ni" data-i="list"></span><span class="nn">Tablero de clientes</span></div>
       <div class="nav-item" onclick="goPage('contactos')" id="nav-contactos"><span class="ni" data-i="users"></span><span class="nn">Contactos</span></div>
       <div class="nav-section">Módulos</div>
       <div id="sb-modules"></div>
@@ -1140,7 +1166,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 16-nov · ordenar tablas, botón fijo, backup de todos · etiqueta PERSONAL / GOOGLE</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 10-dic · panel de trabajo por cliente, archivos y tablero · etiqueta PERSONAL / GOOGLE</div>
     </div>
   </nav>
 
@@ -2430,6 +2456,7 @@ function goPage(page) {
   else if (page === 'listados') renderListados();
   else if (page === 'contactos') renderContactos();
   else if (page === 'embudo') renderEmbudo();
+  else if (page === 'tablero') renderTablero();
   else if (page === 'sync') renderSync();
   else if (page === 'backup') renderBackup();
   else if (page === 'config') renderConfig();
@@ -2444,6 +2471,7 @@ function getPageTitle(page) {
   if (page === 'checklist') return 'Checklist Maestro';
   if (page === 'notas') return 'Notas';
   if (page === 'soportes') return 'Soportes';
+  if (page === 'tablero') return 'Tablero de clientes';
   if (page === 'plan') return 'Plan';
   if (page === 'calendario') return 'Calendario';
   if (page === 'analisis') return 'Análisis';
@@ -3545,6 +3573,320 @@ function deleteModule(id) {
 // ═══════════════════════════════════════════
 //  MODULE PAGE
 // ═══════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════
+//  PANEL DE TRABAJO: cada proyecto/cliente tiene áreas de trabajo (página web, redes, campañas…).
+//  Cada área muestra cómo va el trabajo: estado, avance (por tareas), registro de actividad, archivos, enlaces y notas.
+//  Las tareas del área son tareas normales del proyecto (con m.tasks[].area), así salen en el calendario y "Tareas de hoy".
+//  Los datos viven dentro del negocio (se sincronizan y entran en el backup); los archivos van a Supabase Storage.
+// ═══════════════════════════════════════════════════════════
+const PN_AREAS = [
+  { k: 'datos', n: 'Datos del cliente', i: '👥', dep: [], pasos: ['Registrar datos del negocio y contactos', 'Recibir logo, textos y fotos', 'Definir los servicios contratados'] },
+  { k: 'web', n: 'Página web y aterrizaje', i: '🌐', dep: ['datos'], pasos: ['Recibir el contenido del cliente', 'Diseño de la página', 'Revisión del cliente', 'Ajustes', 'Publicación', 'Dominio apuntado'] },
+  { k: 'app', n: 'App móvil', i: '📱', dep: ['datos'], pasos: ['Definir funciones', 'Diseño de pantallas', 'Desarrollo', 'Pruebas', 'Publicación en tiendas'] },
+  { k: 'redes', n: 'Redes sociales', i: '📣', dep: ['datos'], pasos: ['Crear perfiles en redes', 'Diseñar publicaciones', 'Programar contenido', 'Revisar resultados'] },
+  { k: 'contenido', n: 'Creación de contenido', i: '🎬', dep: ['datos'], pasos: ['Plan de contenido', 'Fotos y videos', 'Edición', 'Aprobación del cliente'] },
+  { k: 'campanas', n: 'Campañas de marketing', i: '📢', dep: ['web', 'redes'], pasos: ['Definir objetivo y público', 'Crear las piezas', 'Lanzar la campaña', 'Medir resultados', 'Informe al cliente'] },
+  { k: 'ofertas', n: 'Ofertas', i: '🏷️', dep: [], pasos: ['Definir la oferta', 'Condiciones y vigencia', 'Publicar en GoMart', 'Medir resultados'] },
+  { k: 'bonos', n: 'Bonos promocionales', i: '🎟️', dep: ['ofertas'], pasos: ['Diseñar el bono', 'Reglas y vigencia', 'Emitir los bonos', 'Control de redenciones'] },
+  { k: 'eventos', n: 'Eventos', i: '📅', dep: [], pasos: ['Definir evento y fecha', 'Logística', 'Convocatoria', 'Realización', 'Resultados'] },
+  { k: 'patrocinadores', n: 'Patrocinadores comerciales', i: '🤝', dep: [], pasos: ['Identificar patrocinadores', 'Contactar', 'Enviar propuesta', 'Cierre y pago'] },
+  { k: 'revista', n: 'Revista digital e impresa', i: '📖', dep: ['datos'], pasos: ['Contenido para la revista', 'Diseño', 'Aprobación', 'Publicación o impresión'] },
+  { k: 'ferias', n: 'Ferias de descuento', i: '🛍️', dep: [], pasos: ['Definir feria y fecha', 'Inscripción de negocios', 'Promoción', 'Realización', 'Resultados'] },
+  { k: 'facturacion', n: 'Facturación y cobros', i: '🧾', dep: [], pasos: ['Definir valor y forma de pago', 'Emitir factura o cuenta de cobro', 'Confirmar el pago'] }
+];
+const PN_ESTADOS = { pendiente: 'Pendiente', en_curso: 'En curso', espera: 'Esperando al cliente', lista: 'Lista', bloqueada: 'Bloqueada' };
+const PN_REDES = ['YouTube', 'Facebook', 'TikTok', 'Instagram', 'WhatsApp'];
+const PN_MAX_BYTES = 50 * 1024 * 1024;
+let pnAbierta = {}, pnUrlCache = {};
+function pnDe(m) { return m && m.panel && Array.isArray(m.panel.areas) ? m.panel : null; }
+function pnArea(m, k) { const p = pnDe(m); return p ? p.areas.find(a => a.k === k) : null; }
+function pnCat(a) { return PN_AREAS.find(x => x.k === a.k) || { k: a.k, n: a.n || a.k, i: a.i || '📌', dep: [], pasos: [] }; }
+function pnTareas(m, k) { return (m.tasks || []).filter(t => t.area === k); }
+function pnAvance(m, a) { if (a.estado === 'lista') return 100; const t = pnTareas(m, a.k); return t.length ? Math.round(t.filter(x => x.done).length / t.length * 100) : 0; }
+function pnBloqueo(m, a) { if (a.estado === 'lista') return []; return (a.dep || []).map(k => pnArea(m, k)).filter(x => x && x.estado !== 'lista').map(x => pnCat(x).n); }
+function pnEstadoVis(m, a) {
+  if (pnBloqueo(m, a).length) return 'bloqueada';
+  if (a.estado === 'pendiente' && pnTareas(m, a.k).some(t => t.done)) return 'en_curso';
+  return a.estado || 'pendiente';
+}
+function pnLog(a, texto) { if (!Array.isArray(a.bit)) a.bit = []; a.bit.unshift({ id: embId('l'), f: new Date().toISOString(), t: texto }); if (a.bit.length > 120) a.bit.length = 120; }
+function pnPct(m) { const p = pnDe(m); if (!p || !p.areas.length) return 0; return Math.round(p.areas.reduce((s, a) => s + pnAvance(m, a), 0) / p.areas.length); }
+function pnFechaHora(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+function pnBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function pnRefrescar(mid) {
+  const y = window.scrollY, pc = document.getElementById('page-content'), sy = pc ? pc.scrollTop : 0;
+  if (currentPage === 'mod_' + mid) renderModule(mid); else if (currentPage === 'tablero') renderTablero();
+  window.scrollTo(0, y); if (pc) pc.scrollTop = sy;
+}
+function pnHtml(m) {
+  const mid = embAttr(m.id), p = pnDe(m), otros = Object.keys((profilesData && profilesData.profiles) || {}).length > 1;
+  const origen = (m.origenNombre ? `<span class="pn-tag">📥 Viene de ${escHtml(m.origenNombre)}</span>` : '') + (m.pasoA ? `<span class="pn-tag">➡️ Pasó a ${escHtml(m.pasoA.nombre)}</span>` : '');
+  const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button>${otros ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
+  if (!p || !p.areas.length) return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo</div><div class="so-sub">Activa las áreas que trabajas para este cliente (página web, redes, campañas…) y mira cómo va cada una.</div></div><div class="so-btns"><button type="button" class="btn-add" onclick="pnElegir('${mid}')">Activar áreas</button></div></div>${origen}</div>`;
+  const tiles = p.areas.map(a => {
+    const c = pnCat(a), e = pnEstadoVis(m, a), av = pnAvance(m, a);
+    return `<button type="button" class="pn-tile${pnAbierta[m.id] === a.k ? ' on' : ''}" onclick="pnAbrir('${mid}','${embAttr(a.k)}')"><span class="pn-ic">${c.i}</span><span class="pn-tn"><b>${escHtml(c.n)}</b><span class="pn-bar"><i style="width:${av}%"></i></span><small>${av}%</small></span><span class="pn-chip pn-s-${e}">${PN_ESTADOS[e]}</span></button>`;
+  }).join('');
+  const rec = p.areas.flatMap(a => (a.bit || []).map(b => ({ ...b, an: pnCat(a).n }))).sort((x, y) => String(y.f).localeCompare(String(x.f))).slice(0, 4);
+  const abierta = p.areas.find(a => a.k === pnAbierta[m.id]);
+  return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo <span class="plan-n">${p.areas.length} áreas · ${pnPct(m)}%</span></div><div class="so-sub">Toca un área para ver cómo va: tareas, actividad, archivos, enlaces y notas.</div></div><div class="so-btns">${btns}</div></div>${origen ? `<div class="pn-tags">${origen}</div>` : ''}
+    <div class="pn-grid">${tiles}</div>
+    ${rec.length && !abierta ? `<div class="pn-rec"><b>Actividad reciente</b>${rec.map(b => `<div><span>${pnFechaHora(b.f)}</span> · <em>${escHtml(b.an)}</em> · ${escHtml(b.t)}</div>`).join('')}</div>` : ''}
+    ${abierta ? pnDetalle(m, abierta) : ''}</div>`;
+}
+function pnDetalle(m, a) {
+  const mid = embAttr(m.id), k = embAttr(a.k), c = pnCat(a), tareas = pnTareas(m, a.k).slice().sort((x, y) => (x.done - y.done) || String(x.date || '9999').localeCompare(String(y.date || '9999')));
+  const bloq = pnBloqueo(m, a), deps = (a.dep || []).map(d => pnArea(m, d)).filter(Boolean);
+  const est = ['pendiente', 'en_curso', 'espera', 'lista'].map(e => `<option value="${e}"${a.estado === e ? ' selected' : ''}>${PN_ESTADOS[e]}</option>`).join('');
+  const tl = tareas.length ? tareas.map(t => `<div class="pn-t${t.done ? ' hecha' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="pnTareaMarcar('${mid}','${embAttr(t.id)}')"><span class="pn-tx">${escHtml(t.name)}</span>${t.date ? `<small>${formatDate(t.date)}</small>` : ''}<button type="button" class="pn-x" title="Quitar la tarea" onclick="pnTareaQuitar('${mid}','${embAttr(t.id)}')">×</button></div>`).join('')
+    : '<div class="so-sub" style="padding:6px 0">Sin tareas todavía.</div>';
+  const sug = !tareas.length && c.pasos.length ? `<button type="button" class="edit-btn" onclick="pnPasos('${mid}','${k}')">➕ Agregar los ${c.pasos.length} pasos sugeridos</button>` : '';
+  const bit = (a.bit || []).slice(0, 8).map(b => `<div class="pn-b"><span>${pnFechaHora(b.f)}</span> ${escHtml(b.t)}</div>`).join('') || '<div class="so-sub">Aún no hay actividad.</div>';
+  const arch = (a.archivos || []).map(f => {
+    const esImg = /^image\//.test(f.tipo || ''), rid = embAttr(f.ruta);
+    return `<div class="pn-f">${esImg ? `<img data-ruta="${rid}" alt="${embAttr(f.nombre)}" onclick="pnAbrirArchivo('${rid}')">` : `<button type="button" class="pn-fdoc" onclick="pnAbrirArchivo('${rid}')">${/^video\//.test(f.tipo || '') ? '🎞️' : '📄'}</button>`}<span title="${embAttr(f.nombre)}">${escHtml(f.nombre)}</span><small>${pnBytes(f.bytes || 0)}</small><button type="button" class="pn-x" title="Borrar el archivo" onclick="pnArchivoBorrar('${mid}','${k}','${embAttr(f.id)}')">×</button></div>`;
+  }).join('');
+  const enl = (a.enlaces || []).map(e => `<div class="pn-e"><a href="${embAttr(e.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escHtml(e.t || e.url)}</a><button type="button" class="pn-x" onclick="pnEnlaceQuitar('${mid}','${k}','${embAttr(e.id)}')">×</button></div>`).join('');
+  const chips = a.k === 'redes' ? `<div class="pn-chips">${PN_REDES.map(r => `<button type="button" class="pn-chip2" onclick="document.getElementById('pn-et').value='${r}';document.getElementById('pn-eu').focus()">${r}</button>`).join('')}</div>` : '';
+  return `<div class="pn-det"><div class="pn-dh"><div class="pn-dt">${c.i} ${escHtml(c.n)}</div>
+      <label class="pn-sel">Estado <select onchange="pnEstado('${mid}','${k}',this.value)">${est}</select></label>
+      <button type="button" class="edit-btn" onclick="pnDepsForm('${mid}','${k}')">🔒 Depende de${deps.length ? ' (' + deps.length + ')' : ''}</button>
+      <button type="button" class="pn-x" title="Cerrar el área" onclick="pnAbrir('${mid}','')">✕</button></div>
+    ${bloq.length ? `<div class="pn-aviso">🔒 Bloqueada: primero debe estar lista ${bloq.map(n => '<b>' + escHtml(n) + '</b>').join(', ')}.</div>` : ''}
+    <div class="pn-cols"><div><div class="pn-h">Tareas del área</div>${tl}
+        <div class="pn-form"><input type="text" id="pn-tn" placeholder="Nueva tarea del área…" maxlength="160" onkeydown="if(event.key==='Enter')pnTareaAgregar('${mid}','${k}')"><input type="date" id="pn-td"><button type="button" class="btn-add" onclick="pnTareaAgregar('${mid}','${k}')">+ Tarea</button></div>${sug}</div>
+      <div><div class="pn-h">Registro de actividad</div>${bit}
+        <div class="pn-form"><input type="text" id="pn-bn" placeholder="Anota qué se hizo o se habló…" maxlength="300" onkeydown="if(event.key==='Enter')pnAnotar('${mid}','${k}')"><button type="button" class="btn-add" onclick="pnAnotar('${mid}','${k}')">Anotar</button></div></div></div>
+    <div class="pn-h">Archivos, fotos y videos <span class="plan-n">${(a.archivos || []).length}</span></div>
+    <div class="pn-files">${arch}<label class="pn-up">⬆️ Subir<input type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv" style="display:none" onchange="pnSubir('${mid}','${k}',this)"></label></div>
+    <div class="so-sub">Hasta 50 MB por archivo. Las fotos se reducen solas para ahorrar espacio. Para videos largos guarda el enlace (YouTube o Drive).</div>
+    <div class="pn-h">Enlaces y notas</div>${enl}${chips}
+    <div class="pn-form"><input type="text" id="pn-et" placeholder="Nombre (ej: Instagram)" maxlength="60"><input type="text" id="pn-eu" placeholder="https://…" maxlength="400" onkeydown="if(event.key==='Enter')pnEnlaceAgregar('${mid}','${k}')"><button type="button" class="btn-add" onclick="pnEnlaceAgregar('${mid}','${k}')">+ Enlace</button></div>
+    <textarea class="pn-notas" rows="3" maxlength="6000" placeholder="Notas del área (usuario, correo de la cuenta, decisiones… no guardes contraseñas)" onchange="pnNotas('${mid}','${k}',this.value)">${escHtml(a.notas || '')}</textarea></div>`;
+}
+function pnAbrir(mid, k) { pnAbierta[mid] = (pnAbierta[mid] === k) ? '' : k; pnRefrescar(mid); }
+function pnGuardar(mid) { saveLocal(); renderSidebar(); pnRefrescar(mid); }
+function pnEstado(mid, k, v) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a || !PN_ESTADOS[v] || v === 'bloqueada') return;
+  pnLog(a, 'Estado: ' + PN_ESTADOS[a.estado || 'pendiente'] + ' → ' + PN_ESTADOS[v]); a.estado = v; pnGuardar(mid);
+}
+function pnTareaAgregar(mid, k) {
+  const m = modPorId(mid), n = document.getElementById('pn-tn'); if (!m || !n) return;
+  const name = n.value.trim(); if (!name) { showToast('Escribe la tarea'); return; }
+  m.tasks.push({ id: 't_' + Date.now() + Math.random().toString(36).slice(2, 5), name, date: (document.getElementById('pn-td') || {}).value || '', priority: 'media', done: false, doneDate: null, area: k });
+  const a = pnArea(m, k); if (a) pnLog(a, 'Nueva tarea: ' + name); pnGuardar(mid);
+}
+function pnPasos(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
+  pnCat(a).pasos.forEach((n, i) => m.tasks.push({ id: 't_' + Date.now() + i + Math.random().toString(36).slice(2, 5), name: n, date: '', priority: 'media', done: false, doneDate: null, area: k }));
+  pnLog(a, 'Se agregaron los pasos sugeridos'); pnGuardar(mid);
+}
+function pnTareaMarcar(mid, tid) {
+  const m = modPorId(mid), t = m && m.tasks.find(x => x.id === tid); if (!t) return;
+  t.done = !t.done; t.doneDate = t.done ? embToday() : null;
+  const a = pnArea(m, t.area); if (a) { pnLog(a, (t.done ? '✔ Hecha: ' : '↩ Reabierta: ') + t.name); const tt = pnTareas(m, a.k); if (t.done && tt.every(x => x.done) && a.estado !== 'lista') { pnLog(a, 'Todas las tareas del área están hechas'); } }
+  pnGuardar(mid);
+}
+function pnTareaQuitar(mid, tid) {
+  const m = modPorId(mid), t = m && m.tasks.find(x => x.id === tid); if (!t || !confirm('¿Quitar la tarea "' + t.name + '"?')) return;
+  m.tasks = m.tasks.filter(x => x.id !== tid); const a = pnArea(m, t.area); if (a) pnLog(a, 'Tarea quitada: ' + t.name); pnGuardar(mid);
+}
+function pnAnotar(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k), n = document.getElementById('pn-bn'); if (!a || !n) return;
+  const t = n.value.trim(); if (!t) return; pnLog(a, t); pnGuardar(mid);
+}
+function pnNotas(mid, k, v) { const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return; a.notas = String(v).slice(0, 6000); saveLocal(); }
+function pnEnlaceAgregar(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
+  let u = (document.getElementById('pn-eu').value || '').trim(), t = (document.getElementById('pn-et').value || '').trim();
+  if (!u) { showToast('Pega el enlace'); return; }
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  try { new URL(u); } catch (e) { showToast('⚠️ Ese enlace no es válido'); return; }
+  if (!Array.isArray(a.enlaces)) a.enlaces = [];
+  a.enlaces.push({ id: embId('e'), t: t || u.replace(/^https?:\/\//i, '').slice(0, 60), url: u }); pnLog(a, 'Enlace agregado: ' + (t || u)); pnGuardar(mid);
+}
+function pnEnlaceQuitar(mid, k, eid) { const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return; a.enlaces = (a.enlaces || []).filter(x => x.id !== eid); pnGuardar(mid); }
+// ── Áreas activas y dependencias ──
+function pnElegir(mid) {
+  const m = modPorId(mid); if (!m) return;
+  const act = new Set((pnDe(m) ? m.panel.areas : []).map(a => a.k));
+  const cust = (pnDe(m) ? m.panel.areas : []).filter(a => !PN_AREAS.some(x => x.k === a.k));
+  const fila = (k, i, n) => `<label class="rt-fila"><input type="checkbox" class="pn-ck" value="${embAttr(k)}"${act.has(k) ? ' checked' : ''}><span>${i} ${escHtml(n)}</span></label>`;
+  setModal(`<h3>Áreas de trabajo de ${escHtml(m.name)}</h3><p class="so-sub" style="margin:0 0 8px">Marca solo las que este cliente contrató.</p>
+    ${PN_AREAS.map(a => fila(a.k, a.i, a.n)).join('')}${cust.map(a => fila(a.k, a.i || '📌', a.n || a.k)).join('')}
+    <div class="modal-field" style="margin-top:10px"><label>Crear un área propia (opcional)</label><input type="text" id="pn-nueva" maxlength="50" placeholder="Ej: Logística"></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="pnElegirGuardar('${embAttr(mid)}')">Guardar</button></div>`, 520);
+  modalFijo(true);
+}
+function pnElegirGuardar(mid) {
+  const m = modPorId(mid); if (!m) return;
+  const sel = [...document.querySelectorAll('#modal-body .pn-ck:checked')].map(x => x.value);
+  const nueva = (document.getElementById('pn-nueva').value || '').trim();
+  if (!m.panel || !Array.isArray(m.panel.areas)) m.panel = { areas: [] };
+  const por = {}; m.panel.areas.forEach(a => { por[a.k] = a; });
+  const quitar = m.panel.areas.filter(a => sel.indexOf(a.k) < 0 && ((a.archivos || []).length || (a.bit || []).length > 1));
+  if (quitar.length && !confirm('Vas a quitar ' + quitar.length + ' área(s) con registro o archivos (' + quitar.map(a => pnCat(a).n).join(', ') + '). Las tareas se conservan, pero el registro y las referencias a archivos se pierden. ¿Continuar?')) return;
+  const nuevas = [];
+  PN_AREAS.concat(m.panel.areas.filter(a => !PN_AREAS.some(x => x.k === a.k))).forEach(c => {
+    if (sel.indexOf(c.k) < 0) return;
+    nuevas.push(por[c.k] || { k: c.k, estado: 'pendiente', dep: (c.dep || []).slice(), bit: [], enlaces: [], archivos: [], notas: '' });
+  });
+  if (nueva) { const k = 'x_' + Math.random().toString(36).slice(2, 7); nuevas.push({ k, n: nueva, i: '📌', estado: 'pendiente', dep: [], bit: [], enlaces: [], archivos: [], notas: '' }); }
+  m.panel.areas = nuevas;
+  closeModal(); pnGuardar(mid);
+}
+function pnDepsForm(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
+  const otras = m.panel.areas.filter(x => x.k !== k);
+  if (!otras.length) { showToast('Activa más áreas para poder relacionarlas'); return; }
+  setModal(`<h3>${escHtml(pnCat(a).n)} depende de…</h3><p class="so-sub" style="margin:0 0 8px">Mientras estas áreas no estén listas, esta aparece bloqueada.</p>
+    ${otras.map(o => `<label class="rt-fila"><input type="checkbox" class="pn-ck" value="${embAttr(o.k)}"${(a.dep || []).indexOf(o.k) >= 0 ? ' checked' : ''}><span>${pnCat(o).i} ${escHtml(pnCat(o).n)}</span></label>`).join('')}
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="pnDepsGuardar('${embAttr(mid)}','${embAttr(k)}')">Guardar</button></div>`, 480);
+  modalFijo(true);
+}
+function pnDepsGuardar(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
+  a.dep = [...document.querySelectorAll('#modal-body .pn-ck:checked')].map(x => x.value);
+  closeModal(); pnGuardar(mid);
+}
+// ── Archivos en Supabase Storage (bucket atocha-archivos) ──
+function pnRuta(m, k, nombre) {
+  const seg = s => String(s).replace(/[^\w.\-]+/g, '_').slice(0, 80) || 'x';
+  const base = [AUTH_ON && authSession ? authSession.user.id : '', seg(state.clientId), seg(m.id), seg(k)].filter(Boolean);
+  return base.join('/') + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '-' + seg(nombre);
+}
+async function pnComprimir(f) {
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size < 400 * 1024) return f;
+  try {
+    const bm = await createImageBitmap(f), mx = 1600, r = Math.min(1, mx / Math.max(bm.width, bm.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(bm.width * r); cv.height = Math.round(bm.height * r);
+    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bm, 0, 0, cv.width, cv.height);
+    const b = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', 0.82));
+    if (b && b.size < f.size) return new File([b], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+  } catch (e) { /* si no se puede reducir, se sube tal cual */ }
+  return f;
+}
+async function pnSubir(mid, k, inp) {
+  const m = modPorId(mid), a = m && pnArea(m, k), fs = [...(inp.files || [])]; inp.value = ''; if (!a || !fs.length) return;
+  if (!sbOk()) { showToast('⚠️ Sin conexión con la nube: no se pueden subir archivos'); return; }
+  let n = 0;
+  for (const f0 of fs) {
+    if (f0.size > PN_MAX_BYTES) { showToast('⚠️ "' + f0.name + '" pesa más de 50 MB. Guarda el enlace en su lugar.'); continue; }
+    showToast('⬆️ Subiendo ' + f0.name + '…');
+    const f = await pnComprimir(f0), ruta = pnRuta(m, k, f.name);
+    try {
+      const res = await sbFetch('/storage/v1/object/atocha-archivos/' + ruta, { method: 'POST', headers: { 'Content-Type': f.type || 'application/octet-stream', 'x-upsert': 'false' }, body: f });
+      if (!res.ok) {
+        const tx = await res.text().catch(() => '');
+        showToast(/bucket/i.test(tx) || res.status === 404 ? '⚠️ Falta activar los archivos en Supabase (ejecuta el SQL de archivos)' : '❌ No se pudo subir "' + f0.name + '" (código ' + res.status + ')'); continue;
+      }
+      if (!Array.isArray(a.archivos)) a.archivos = [];
+      a.archivos.push({ id: embId('f'), ruta, nombre: f.name, tipo: f.type || '', bytes: f.size, f: new Date().toISOString() });
+      pnLog(a, '📎 Archivo subido: ' + f.name); n++;
+      sbFetch('/rest/v1/atocha_archivos', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ negocio: state.clientId, cliente_id: m.id, area: k, ruta, nombre: f.name, tipo: f.type || '', bytes: f.size }) }).catch(() => { });
+    } catch (e) { showToast('❌ No se pudo subir "' + f0.name + '". Revisa tu conexión.'); }
+  }
+  if (n) { showToast('✅ ' + n + (n === 1 ? ' archivo subido' : ' archivos subidos')); pnGuardar(mid); }
+}
+async function pnUrl(ruta) {
+  const c = pnUrlCache[ruta]; if (c && c.exp > Date.now()) return c.url;
+  const res = await sbFetch('/storage/v1/object/sign/atocha-archivos/' + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 3600 }) });
+  if (!res.ok) throw new Error('firma ' + res.status);
+  const j = await res.json(), s = String(j.signedURL || j.signedUrl || '').replace(/^\/storage\/v1/, '');
+  const url = sbCfg().url + '/storage/v1' + s; pnUrlCache[ruta] = { url, exp: Date.now() + 3300000 }; return url;
+}
+async function pnAbrirArchivo(ruta) {
+  const w = window.open('', '_blank');
+  try { const u = await pnUrl(ruta); if (w) w.location = u; else window.open(u, '_blank'); } catch (e) { if (w) w.close(); showToast('❌ No se pudo abrir el archivo'); }
+}
+function pnMiniaturas() {
+  document.querySelectorAll('img[data-ruta]').forEach(im => {
+    if (im.getAttribute('src')) return;
+    pnUrl(im.getAttribute('data-ruta')).then(u => { im.src = u; }).catch(() => { im.alt = '📷'; });
+  });
+}
+async function pnArchivoBorrar(mid, k, fid) {
+  const m = modPorId(mid), a = m && pnArea(m, k), f = a && (a.archivos || []).find(x => x.id === fid); if (!f) return;
+  if (!confirm('¿Borrar "' + f.nombre + '"? Se elimina también de Supabase.')) return;
+  try {
+    const r = await sbFetch('/storage/v1/object/atocha-archivos/' + f.ruta, { method: 'DELETE' });
+    if (!r.ok && r.status !== 404) { showToast('❌ No se pudo borrar (código ' + r.status + ')'); return; }
+    sbFetch('/rest/v1/atocha_archivos?ruta=eq.' + encodeURIComponent(f.ruta), { method: 'DELETE' }).catch(() => { });
+  } catch (e) { showToast('❌ No se pudo borrar. Revisa tu conexión.'); return; }
+  a.archivos = a.archivos.filter(x => x.id !== fid); delete pnUrlCache[f.ruta]; pnLog(a, '🗑 Archivo borrado: ' + f.nombre); pnGuardar(mid);
+}
+// ── Tablero: todos los clientes en filas, las áreas en columnas ──
+function renderTablero() {
+  const mods = (state.modules || []).filter(m => pnDe(m) && m.panel.areas.length);
+  const cols = [];
+  mods.forEach(m => m.panel.areas.forEach(a => { if (!cols.some(c => c.k === a.k)) cols.push({ k: a.k, c: pnCat(a) }); }));
+  cols.sort((x, y) => { const ix = PN_AREAS.findIndex(a => a.k === x.k), iy = PN_AREAS.findIndex(a => a.k === y.k); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy); });
+  if (!mods.length) { document.getElementById('page-content').innerHTML = '<div class="card"><div class="card-title">🧩 Tablero de clientes</div><p class="so-sub">Aquí verás todos tus clientes con sus áreas de trabajo y cómo va cada una. Abre un proyecto y pulsa <b>Activar áreas</b> para empezar.</p></div>'; return; }
+  const filas = mods.slice().sort((a, b) => pnPct(a) - pnPct(b)).map(m => `<tr><th><button type="button" class="pn-lnk" onclick="goPage('mod_${embAttr(m.id)}')">${escHtml(modTxt(m))}</button></th>${cols.map(c => {
+    const a = pnArea(m, c.k); if (!a) return '<td class="pn-na">—</td>';
+    const e = pnEstadoVis(m, a); return `<td><button type="button" class="pn-cel pn-s-${e}" title="${embAttr(c.c.n + ': ' + PN_ESTADOS[e])}" onclick="pnAbierta['${embAttr(m.id)}']='${embAttr(c.k)}';goPage('mod_${embAttr(m.id)}')">${pnAvance(m, a)}%</button></td>`;
+  }).join('')}<td class="pn-tot"><b>${pnPct(m)}%</b></td></tr>`).join('');
+  document.getElementById('page-content').innerHTML = `<div class="card"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Tablero de clientes <span class="plan-n">${mods.length}</span></div><div class="so-sub">Cada fila es un cliente y cada columna un área. El color es el estado y el número, el avance. Toca una casilla para abrir esa área.</div></div></div>
+    <div class="pn-leyenda">${['pendiente', 'en_curso', 'espera', 'lista', 'bloqueada'].map(e => `<span class="pn-chip pn-s-${e}">${PN_ESTADOS[e]}</span>`).join('')}</div>
+    <div class="pn-scroll"><table class="pn-tabla"><thead><tr><th>Cliente</th>${cols.map(c => `<th title="${embAttr(c.c.n)}">${c.c.i}<span>${escHtml(c.c.n)}</span></th>`).join('')}<th>Total</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
+}
+// ── Pasar un cliente a otro negocio (por ejemplo del embudo de GoMart APP a Oficina Digital GoMart) ──
+function pasarOrigen(o) {
+  const t = o.slice(0, o.indexOf(':')), id = o.slice(o.indexOf(':') + 1);
+  if (t === 'emb') { const p = embList().find(x => x.id === id); return p && { t, id, nombre: p.nombre, desc: p.rubro || '', mens: Number(p.mensualidad) || 0, val: Number(p.valorProyecto) || 0, p }; }
+  const m = modPorId(id); return m && { t, id, nombre: m.name, desc: m.desc || '', mens: m.tipo === 'mensual' ? (Number(m.meta) || 0) : 0, val: m.tipo === 'mensual' ? 0 : (Number(m.meta) || 0), m };
+}
+function pasarAbrir(o) {
+  const og = pasarOrigen(o); if (!og) return;
+  const dest = Object.keys(profilesData.profiles).filter(id => id !== profilesData.activeId);
+  if (!dest.length) { showToast('Necesitas otro negocio para pasar el cliente'); return; }
+  const pref = dest.find(id => /oficina/i.test(profilesData.profiles[id].company || '')) || dest[0];
+  const act = new Set(og.m && pnDe(og.m) ? og.m.panel.areas.map(a => a.k) : ['datos']);
+  setModal(`<h3>➡️ Pasar "${escHtml(og.nombre)}" a otro negocio</h3>
+    <div class="modal-field"><label>Negocio de destino</label><select id="ps-d">${dest.map(id => `<option value="${embAttr(id)}"${id === pref ? ' selected' : ''}>${escHtml(profilesData.profiles[id].company || id)}</option>`).join('')}</select></div>
+    <div class="modal-field"><label>Nombre del cliente en el destino</label><input type="text" id="ps-n" maxlength="120" value="${embAttr(og.nombre)}"></div>
+    <label style="font-size:13px;font-weight:600">Áreas contratadas</label>
+    ${PN_AREAS.map(a => `<label class="rt-fila"><input type="checkbox" class="ps-ck" value="${a.k}"${act.has(a.k) ? ' checked' : ''}><span>${a.i} ${a.n}</span></label>`).join('')}
+    <p class="so-sub">Se copian los datos del cliente, la mensualidad y el historial. En el destino se crea un proyecto nuevo con su panel de trabajo. Después pulsa <b>Subir</b> en ambos negocios.</p>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="pasarHacer('${embAttr(o)}')">Pasar</button></div>`, 520);
+  modalFijo(true);
+}
+function pasarHacer(o) {
+  const og = pasarOrigen(o); if (!og) return;
+  const did = document.getElementById('ps-d').value, dest = profilesData.profiles[did]; if (!dest) return;
+  const nombre = (document.getElementById('ps-n').value || '').trim() || og.nombre;
+  const sel = [...document.querySelectorAll('#modal-body .ps-ck:checked')].map(x => x.value);
+  const key = state.clientId + ':' + o;
+  const ya = (dest.modules || []).find(x => x.origen === key);
+  if (ya) { showToast('Ya está en ' + (dest.company || 'ese negocio') + ' como "' + ya.name + '"'); return; }
+  const hoy = new Date().toISOString(), antes = state;
+  const areas = PN_AREAS.filter(c => sel.indexOf(c.k) >= 0).map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' }));
+  if (og.m && pnDe(og.m)) og.m.panel.areas.forEach(a => { const n = areas.find(x => x.k === a.k); if (n) { n.estado = a.estado || 'pendiente'; n.notas = a.notas || ''; n.enlaces = JSON.parse(JSON.stringify(a.enlaces || [])); n.dep = (a.dep || []).slice(); n.bit = JSON.parse(JSON.stringify(a.bit || [])); } });
+  let datos = areas.find(a => a.k === 'datos');
+  if (!datos && og.p) { datos = { k: 'datos', estado: 'pendiente', dep: [], bit: [], enlaces: [], archivos: [], notas: '' }; areas.unshift(datos); }
+  if (og.p && datos) {
+    const p = og.p, l = [];
+    [['Rubro', p.rubro], ['Persona de contacto', p.contacto], ['WhatsApp o teléfono', p.telefono], ['Correo', p.email], ['Ciudad o país', p.ciudad], ['Responsable', p.responsable], ['Servicios', (p.servicios || []).join(', ')]].forEach(x => { if (x[1]) l.push(x[0] + ': ' + x[1]); });
+    datos.notas = (datos.notas ? datos.notas + '\n' : '') + l.join('\n');
+    (p.bitacora || []).slice().reverse().forEach(b => datos.bit.push({ id: embId('l'), f: b.fecha, t: 'Embudo: ' + b.texto }));
+  }
+  if (datos) datos.bit.unshift({ id: embId('l'), f: hoy, t: 'Pasó desde ' + (state.company || 'otro negocio') + (og.p ? ' (embudo)' : '') });
+  const nm = { id: 'mod_' + Date.now(), name: nombre, desc: og.desc, icon: (og.m && og.m.icon) || ICON_KEYS[(dest.modules || []).length % ICON_KEYS.length], status: 'marcha', meta: og.mens || og.val || 0, tipo: og.mens ? 'mensual' : (og.m && og.m.tipo) || 'ingreso', tasks: [], panel: { areas }, origen: key, origenNombre: state.company || '' };
+  if (og.m) (nm.tasks = JSON.parse(JSON.stringify((og.m.tasks || []).filter(t => !t.done)))).forEach(t => { t.id = 't_' + Date.now() + Math.random().toString(36).slice(2, 6); delete t.num; });
+  state = dest; try { ensureDefaults(); dest.modules.push(nm); dest.cambiosSinSubir = true; tkAsignarNumeros(); } finally { state = antes; }
+  const marca = { negocio: did, nombre: dest.company || '', mid: nm.id, f: hoy };
+  if (og.p) { og.p.pasoA = marca; embLog(og.p, 'Pasó a ' + (dest.company || 'otro negocio')); } else og.m.pasoA = marca;
+  saveLocal(); renderSidebar(); if (currentPage === 'embudo') renderEmbudo(); else goPage(currentPage);
+  setModal(`<h3>✅ Listo</h3><p>"${escHtml(nombre)}" quedó en <b>${escHtml(dest.company || 'el otro negocio')}</b> con ${areas.length} área${areas.length === 1 ? '' : 's'} de trabajo.</p><p class="so-sub">Recuerda pulsar <b>Subir</b> en este negocio y en el otro para guardarlos en la nube.</p>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Quedarme aquí</button><button class="btn-confirm" onclick="pasarIr('${embAttr(did)}','${embAttr(nm.id)}')">Ir al cliente →</button></div>`, 460);
+}
+function pasarIr(did, mid) {
+  closeModal(); if (!profilesData.profiles[did]) return;
+  saveLocal(true); profilesData.activeId = did; state = profilesData.profiles[did]; ensureDefaults();
+  localStorage.setItem('atocha_profiles_v1' + lsSufijo(), JSON.stringify(profilesData));
+  if (state.dark) document.body.classList.add('dark'); else document.body.classList.remove('dark');
+  renderSidebar(); renderProfileSwitcher(); pnAbierta[mid] = ''; goPage('mod_' + mid);
+}
 function renderModule(id) {
   const m = state.modules.find(x => x.id === id);
   if (!m) { document.getElementById('page-content').innerHTML = '<p>Proyecto no encontrado.</p>'; return; }
@@ -3579,6 +3921,8 @@ function renderModule(id) {
     </div>
   </div>
 
+  ${pnHtml(m)}
+
   <div class="card">
     <div class="card-title">Tareas del proyecto ${sitChip(m)}</div>
     <div class="mod-action-bar">
@@ -3602,6 +3946,7 @@ function renderModule(id) {
   </div>`;
 
   document.getElementById('page-content').innerHTML = html + ctProyHtml(m) + soProyHtml(m) + dcProyHtml(m) + modEmbudoProyHtml(m) + modEmbudoHtml(m);
+  setTimeout(pnMiniaturas, 0);
 }
 
 function renderTaskList(tasks, modId) {
@@ -4163,6 +4508,8 @@ function embCard(p, idx) {
       ${next ? `<button class="emb-move" onclick="embMove('${id}','${next.id}')">Pasar a ${next.name} →</button>` : ''}
       ${puedePerder ? `<button class="emb-move sec" onclick="embOpen('${id}','perdido')">Marcar perdido</button>` : ''}
       ${p.etapa === 'perdido' ? `<button class="emb-move" onclick="embMove('${id}','prospecto')">Reabrir como Prospecto</button>` : ''}
+      ${p.etapa === 'activo' && !p.pasoA && Object.keys(profilesData.profiles || {}).length > 1 ? `<button class="emb-move" onclick="pasarAbrir('emb:${id}')">➡️ Pasar a otro negocio</button>` : ''}
+      ${p.pasoA ? `<span class="emb-tag" title="Este cliente ya se pasó">✅ Pasó a ${escHtml(p.pasoA.nombre)}</span>` : ''}
     </div>
   </div>`;
 }
