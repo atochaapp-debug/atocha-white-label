@@ -1124,6 +1124,32 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
 .cg-st-borrador { background:#E2E8F0; color:#475569; }
 .cg-st-renovado { background:#DBEAFE; color:#1E40AF; }
 .cg-st-cancelado { background:#FFEDD5; color:#9A3412; }
+
+/* ── GoHotels (Negocio Madre · Línea de Hoteles 8 áreas) ── */
+.gh-hero { background:linear-gradient(135deg, #0F2557 0%, #1D4ED8 100%); color:#fff; border-radius:var(--radius); padding:22px; margin-bottom:18px; box-shadow:var(--shadow); }
+.gh-hero-top { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.gh-badge { display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; background:rgba(245,158,11,0.22); color:#FDE68A; border:1px solid rgba(245,158,11,0.45); padding:3px 10px; border-radius:999px; margin-bottom:6px; }
+.gh-hero h2 { font-size:21px; font-weight:800; margin:0 0 4px; }
+.gh-hero p { font-size:13px; color:rgba(255,255,255,0.85); margin:0; max-width:720px; line-height:1.45; }
+.gh-hero-acts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.gh-btn-gold { padding:10px 16px; border:none; border-radius:8px; background:var(--gold); color:var(--blue-900); font-weight:800; font-size:13px; cursor:pointer; }
+.gh-btn-ghost { padding:9px 14px; border:1px solid rgba(255,255,255,0.35); border-radius:8px; background:rgba(255,255,255,0.1); color:#fff; font-weight:700; font-size:13px; cursor:pointer; }
+.gh-areas-strip { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px; margin:8px 0; }
+.gh-area-pip { height:8px; border-radius:4px; background:var(--gray-200); }
+.gh-area-pip.lista { background:var(--green); }
+.gh-area-pip.en_curso { background:var(--blue-500); }
+.gh-area-pip.espera { background:var(--gold); }
+.gh-calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:10px; margin-bottom:12px; }
+.gh-calc-out { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.gh-kpi { background:var(--gray-100); border-radius:10px; padding:10px 12px; }
+.dark .gh-kpi { background:var(--gray-700); }
+.gh-kpi span { display:block; font-size:11px; color:var(--gray-400); text-transform:uppercase; font-weight:700; }
+.gh-kpi b { display:block; font-size:16px; font-weight:800; color:var(--gray-900); margin-top:2px; }
+.gh-phases { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:10px; }
+.gh-phase { background:var(--gray-100); border-radius:10px; padding:12px; border-top:3px solid var(--blue-600); }
+.dark .gh-phase { background:var(--gray-700); }
+.gh-phase h4 { font-size:13px; font-weight:800; margin:0 0 6px; color:var(--gray-900); }
+.gh-phase ul { margin:0; padding-left:16px; font-size:12.5px; color:var(--gray-600); line-height:1.5; }
 </style>
 <body>
 
@@ -1252,6 +1278,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="goPage('contactos')" id="nav-contactos"><span class="ni" data-i="users"></span><span class="nn">Contactos</span></div>
       <div class="nav-section">GoMart &amp; Negocios</div>
       <div class="nav-item" onclick="goPage('tarjetas')" id="nav-tarjetas"><span class="ni" data-i="briefcase"></span><span class="nn">Tarjetas de trabajo</span></div>
+      <div class="nav-item" onclick="goPage('gohotels')" id="nav-gohotels"><span class="ni" data-i="hotel"></span><span class="nn">GoHotels · Hoteles</span></div>
       <div class="nav-item" onclick="goPage('negocios')" id="nav-negocios"><span class="ni" data-i="store"></span><span class="nn">NEGOCIOS (1–200)</span></div>
       <div class="nav-item" onclick="goPage('vendedoras')" id="nav-vendedoras"><span class="ni" data-i="users"></span><span class="nn">Vendedoras GoMart</span></div>
       <div class="nav-item" onclick="goPage('contratos')" id="nav-contratos"><span class="ni" data-i="note"></span><span class="nn">Contratos GoMart</span></div>
@@ -2563,6 +2590,7 @@ function goPage(page) {
   else if (page === 'embudo') renderEmbudo();
   else if (page === 'tablero') renderTablero();
   else if (page === 'tarjetas') renderTarjetasTrabajo();
+  else if (page === 'gohotels') renderGoHotelsPage();
   else if (page === 'negocios') renderNegociosPage();
   else if (page === 'vendedoras') renderVendedorasPage();
   else if (page === 'contratos') renderContratosPage();
@@ -2583,6 +2611,7 @@ function getPageTitle(page) {
   if (page === 'soportes') return 'Soportes';
   if (page === 'tablero') return 'Tablero de clientes';
   if (page === 'tarjetas') return 'Tarjetas de trabajo';
+  if (page === 'gohotels') return 'GoHotels · Negocio Madre (Línea Hotelera)';
   if (page === 'negocios') return 'NEGOCIOS · Fase 1 (1–200)';
   if (page === 'vendedoras') return 'Vendedoras GoMart';
   if (page === 'contratos') return 'Contratos GoMart';
@@ -3633,12 +3662,15 @@ function openModuleModal(mod = null) {
   let selEmoji = mod ? iconoClave(mod.icon, mod.name) : ICON_KEYS[state.modules.length % ICON_KEYS.length];
   let selStatus = mod ? mod.status : 'planificacion';
   const selTipo = mod ? modTipo(mod) : 'ingreso';
+  const esBizHotel = /gohotel/i.test(state.company || '');
+  const selPlant = mod ? ((mod.panel && mod.panel.plantilla) || (mod.origenGoHotels ? 'hotel' : 'agencia')) : (esBizHotel ? 'hotel' : 'agencia');
 
   document.getElementById('modal-body').innerHTML = `
     <h3>${isEdit ? 'Editar proyecto' : 'Nuevo proyecto'}</h3>
     <div class="modal-field"><label>Nombre</label><input type="text" id="mf-name" value="${mod ? embAttr(mod.name) : ''}" placeholder="Nombre del proyecto"></div>
     ${isEdit && !AUTH_ON ? `<div class="modal-field"><label>Número del proyecto <span class="emb-hint">Ej: P-013. Si ya lo tiene otro proyecto, se intercambian.</span></label><input type="text" id="mf-cod" value="${embAttr(mod.cod || '')}" placeholder="P-001" maxlength="8" autocomplete="off"></div>` : ''}
-    <div class="modal-field"><label>Descripción corta</label><input type="text" id="mf-desc" value="${mod ? mod.desc : ''}" placeholder="Ej: Red Comercial & Retail"></div>
+    <div class="modal-field"><label>Descripción corta</label><input type="text" id="mf-desc" value="${mod ? mod.desc : ''}" placeholder="Ej: Hotel boutique 35 hab. / Red Comercial"></div>
+    ${!isEdit ? `<div class="modal-field"><label>Plantilla de áreas de trabajo</label><select id="mf-plantilla"><option value="hotel"${selPlant === 'hotel' ? ' selected' : ''}>🏨 Línea de Hoteles · GoHotels (8 áreas)</option><option value="agencia"${selPlant === 'agencia' ? ' selected' : ''}>🧩 Agencia / Comercial (18 áreas)</option></select></div>` : ''}
     <div class="modal-field"><label>Objetivo / Precio (COP)</label><input type="text" id="mf-meta" value="${mod && mod.meta ? mod.meta.toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
     <div class="emb-row">
       <div class="modal-field"><label>Recaudado directo (COP) <span class="emb-hint">se suma a Ingresos vinculados</span></label><input type="text" id="mf-recaudado" value="${mod && mod.recaudado ? Number(mod.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
@@ -3691,8 +3723,15 @@ function saveModule(id) {
     }
     Object.assign(m, { name, desc, icon: window._selEmoji, status, meta, tipo, recaudado, fechaVencimiento });
   } else {
+    const plantEl = document.getElementById('mf-plantilla');
+    const plant = plantEl ? plantEl.value : (/gohotel/i.test(state.company || '') ? 'hotel' : 'agencia');
     const nuevo = { id: 'mod_' + Date.now(), name, desc, icon: window._selEmoji, status, meta, tipo, recaudado, fechaVencimiento, tasks: [] };
-    if (tipo !== 'capital') nuevo.panel = { areas: PN_AREAS.map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' })) };
+    if (plant === 'hotel') {
+      nuevo.origenGoHotels = true;
+      nuevo.panel = { plantilla: 'hotel', areas: pnAreasHotelCrear() };
+    } else if (tipo !== 'capital') {
+      nuevo.panel = { plantilla: 'agencia', areas: PN_AREAS.map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' })) };
+    }
     state.modules.push(nuevo);
   }
   closeModal(); saveLocal(); renderSidebar(); goPage(currentPage);
@@ -3949,10 +3988,175 @@ const PN_FICHAS = {
     ]}]
   }
 };
+
+// ── Áreas de trabajo específicas para Línea de Hoteles (GoHotels · Negocio Madre) ──
+const PN_AREAS_HOTEL = [
+  { k: 'h_tesis', n: '1. Tesis de inversión y mercado', i: '🎯', fase: 'Fase 1 · Preparación', estIni: 'en_curso', dep: [],
+    pasos: ['Definir perfil de activo objetivo (urbano/vacacional, rango de habitaciones)', 'Analizar oferta, demanda y estacionalidad de la plaza', 'Levantar benchmark de 5–8 hoteles comparables (ADR y ocupación)', 'Definir criterios mínimos de entrada (deal breakers) y shortlist'] },
+  { k: 'h_capital', n: '2. Dinero requerido y estructura de capital', i: '💰', fase: 'Fase 1 · Preparación', estIni: 'en_curso', dep: ['h_tesis'],
+    pasos: ['Presupuesto total: compra + gastos cierre + CAPEX + OPEX 6 meses + imprevistos', 'Definir estructura de capital (propio, socios, banco/leasing, seller financing)', 'Preparar Pitch Deck / Memorando para socios e inversionistas', 'Gestionar preaprobación bancaria o leasing inmobiliario'] },
+  { k: 'h_valuacion', n: '3. Valuación, modelo financiero y métricas', i: '📊', fase: 'Fase 2 · Evaluación', estIni: 'pendiente', dep: ['h_tesis', 'h_capital'],
+    pasos: ['Auditar ingresos, costos y NOI/EBITDA histórico demostrable', 'Construir modelo financiero 5–10 años (Ocupación, ADR, RevPAR, GOPPAR)', 'Calcular punto de equilibrio, DSCR, TIR/ROI y payback', 'Correr análisis de sensibilidad y fijar precio máximo de oferta (Walk-Away)'] },
+  { k: 'h_dd_legal', n: '4. Debida diligencia legal, fiscal y permisos', i: '⚖️', fase: 'Fase 3 · Due Diligence', estIni: 'pendiente', dep: ['h_valuacion'],
+    pasos: ['Estudio de títulos a 20 años y certificado de tradición libre de gravámenes', 'Verificar uso de suelo hotelero, RNT, Bomberos, Sanidad/INVIMA y Sayco/Acinpro', 'Auditar pasivos laborales (sustitución patronal), litigios y contratos vigentes', 'Validar cumplimiento fiscal (DIAN, IVA, renta, ICA, predial)'] },
+  { k: 'h_dd_tecnica', n: '5. Debida diligencia física, técnica e infraestructura', i: '🏗️', fase: 'Fase 3 · Due Diligence', estIni: 'pendiente', dep: ['h_valuacion'],
+    pasos: ['Inspección estructural, cubiertas, humedades e impermeabilización', 'Revisar redes hidráulicas, eléctricas, planta de emergencia, A/C y calderas', 'Verificar red contra incendios, ascensores, Wi-Fi y accesibilidad', 'Cuantificar CAPEX (Urgente Día 1, Corto plazo, Diferible) e inventario FF&E'] },
+  { k: 'h_dd_operativa', n: '6. Debida diligencia operativa, comercial y tech', i: '🛎️', fase: 'Fase 3 · Due Diligence', estIni: 'pendiente', dep: ['h_valuacion'],
+    pasos: ['Analizar mezcla de canales (OTAs vs directa vs corporativos) y comisiones', 'Auditar reputación online en Google Maps, Booking y TripAdvisor', 'Revisar nómina, turnos, lavandería/A&B y controles de caja e inventario', 'Evaluar stack tecnológico actual (PMS, Channel Manager, motor de reservas)'] },
+  { k: 'h_negociacion', n: '7. Negociación, cierre y transición', i: '🤝', fase: 'Fase 3 · Cierre', estIni: 'pendiente', dep: ['h_dd_legal', 'h_dd_tecnica', 'h_dd_operativa'],
+    pasos: ['Presentar LOI con exclusividad (45–60 días) condicionada a debida diligencia', 'Negociar ajustes por hallazgos del due diligence y seller financing / escrow', 'Firmar Promesa / Contrato definitivo con inventario anexo', 'Ejecutar plan de empalme Día 1–90 (cuentas, RNT, OTAs, nómina, proveedores)'] },
+  { k: 'h_operacion', n: '8. Operación, mejora continua y captación digital', i: '🚀', fase: 'Fase 4 · Crecimiento', estIni: 'pendiente', dep: ['h_negociacion'],
+    pasos: ['Implementar SOPs de recepción, housekeeping, mantenimiento y control de costos', 'Activar tablero semanal de Revenue Management (Ocupación, ADR, RevPAR)', 'Optimizar ficha de Google Maps y estrategia de reseñas (meta 4.6★+)', 'Desplegar Web con motor directo, WhatsApp Ventas, campañas, convenios y fidelización'] }
+];
+
+const PN_FICHAS_HOTEL = {
+  h_tesis: {
+    titulo: '🎯 1. Tesis de inversión y análisis de mercado',
+    sub: 'Define el perfil del activo hotelero, la plaza objetivo y los criterios mínimos de entrada.',
+    secciones: [
+      { t: 'Perfil del activo y plaza', f: [
+        { id: 'tipo_hotel', l: 'Tipología de hotel', ph: 'Ej: Boutique urbano / Vacacional / Corporativo' },
+        { id: 'destino', l: 'Ciudad / Destino de interés', ph: 'Ej: Barranquilla / Cartagena / Santa Marta' },
+        { id: 'habitaciones', l: 'N° de habitaciones (llaves)', ph: 'Ej: 35 habitaciones' },
+        { id: 'estacionalidad', l: 'Temporadas altas / bajas y generadores de demanda', ph: 'Ej: Corporativo Lun-Jue + eventos y turismo' }
+      ]},
+      { t: 'Benchmark de mercado y criterios', f: [
+        { id: 'occ_plaza', l: 'Ocupación promedio de la plaza (%)', ph: 'Ej: 62%' },
+        { id: 'adr_plaza', l: 'ADR promedio del set competitivo (COP)', type: 'cop', ph: '0' },
+        { id: 'deal_breakers', l: 'Criterios mínimos / Deal breakers', type: 'textarea', full: true, ph: 'Ej: Uso de suelo 100% hotelero, punto de equilibrio < 50%, retorno mínimo 16% EA…' },
+        { id: 'competidores', l: 'Hoteles comparables analizados y hallazgos', type: 'textarea', full: true, ph: 'Lista de 5-8 comparables, tarifas, fortalezas y brechas…' }
+      ]}
+    ]
+  },
+  h_capital: {
+    titulo: '💰 2. Dinero requerido, presupuesto total y estructura de capital',
+    sub: 'Cuantifica la inversión total (Compra + CAPEX + OPEX + Imprevistos) y las fuentes de financiación.',
+    secciones: [
+      { t: 'Usos del capital (Presupuesto total)', f: [
+        { id: 'precio_compra', l: 'Precio estimado de compra (COP)', type: 'cop', ph: '0' },
+        { id: 'capex', l: 'CAPEX remodelación y dotación (COP)', type: 'cop', ph: '0' },
+        { id: 'opex_ini', l: 'OPEX inicial / capital de trabajo 6 meses (COP)', type: 'cop', ph: '0' },
+        { id: 'cierre_imp', l: 'Gastos de cierre, escrituración e imprevistos (COP)', type: 'cop', ph: '0' }
+      ]},
+      { t: 'Fuentes de financiación (Capital Stack)', f: [
+        { id: 'cap_propio', l: 'Capital propio (COP)', type: 'cop', ph: '0' },
+        { id: 'socios', l: 'Socios / Inversionistas (COP)', type: 'cop', ph: '0' },
+        { id: 'deuda', l: 'Crédito bancario / Leasing (COP)', type: 'cop', ph: '0' },
+        { id: 'seller_fin', l: 'Financiación del vendedor / Seller Financing (COP)', type: 'cop', ph: '0' },
+        { id: 'reglas_socios', l: 'Reglas de participación, retorno preferente y salida', type: 'textarea', full: true, ph: 'Distribución de utilidades, gobernanza PropCo / OpCo, enlace a Pitch Deck…' }
+      ]}
+    ]
+  },
+  h_valuacion: {
+    titulo: '📊 3. Valuación, modelo financiero y métricas clave',
+    sub: 'Mide la rentabilidad real del hotel antes de ofertar.',
+    secciones: [
+      { t: 'Métricas operativas y unit economics', f: [
+        { id: 'llaves', l: 'Habitaciones operativas', ph: 'Ej: 35' },
+        { id: 'occ_obj', l: 'Ocupación proyectada (%)', ph: 'Ej: 65%' },
+        { id: 'adr_obj', l: 'ADR objetivo (COP)', type: 'cop', ph: '0' },
+        { id: 'revpar_obj', l: 'RevPAR objetivo (COP)', type: 'cop', ph: '0' },
+        { id: 'pe_occ', l: 'Punto de equilibrio (% ocupación)', ph: 'Ej: 44%' },
+        { id: 'noi_anual', l: 'NOI / EBITDA anual proyectado (COP)', type: 'cop', ph: '0' }
+      ]},
+      { t: 'Valuación y retorno', f: [
+        { id: 'walk_away', l: 'Precio máximo de oferta / Walk-Away (COP)', type: 'cop', ph: '0' },
+        { id: 'roi_tir', l: 'ROI / TIR esperada (%) y Payback (años)', ph: 'Ej: 19% EA · 5.2 años' },
+        { id: 'modelo_url', l: 'Enlace al Modelo Financiero (Sheets/Drive)', type: 'url', act: 'link', ph: 'https://…' },
+        { id: 'sensibilidad', l: 'Notas de sensibilidad y riesgo financiero', type: 'textarea', full: true, ph: 'Impacto si ocupación baja 10 pts o tasas suben…' }
+      ]}
+    ]
+  },
+  h_dd_legal: {
+    titulo: '⚖️ 4. Debida diligencia legal, fiscal y de permisos',
+    sub: 'Asegura que el activo y su operación estén libres de pasivos ocultos y cuenten con licencias.',
+    secciones: [{ f: [
+      { id: 'matricula', l: 'Matrícula inmobiliaria / NIT sociedad', ph: 'Ej: 040-123456 / NIT 900…' },
+      { id: 'uso_suelo', l: 'Estado de Uso de Suelo hotelero', ph: 'Verificado / Pendiente / Restricción' },
+      { id: 'rnt', l: 'RNT (N° y estado de renovación)', ph: 'Ej: RNT 45120 · Vigente' },
+      { id: 'permisos', l: 'Bomberos, Sanidad/INVIMA y Sayco/Acinpro', ph: 'Ej: Bomberos al día, Sayco pendiente' },
+      { id: 'carpeta_legal', l: 'Carpeta Drive de títulos y documentos legales', type: 'url', act: 'link', ph: 'https://drive.google.com/…' },
+      { id: 'pasivos', l: 'Hallazgos laborales, fiscales, litigios y contingencias', type: 'textarea', full: true, ph: 'Sustitución patronal, deudas DIAN/predial, cláusulas de contratos…' }
+    ]}]
+  },
+  h_dd_tecnica: {
+    titulo: '🏗️ 5. Debida diligencia física, técnica e infraestructura',
+    sub: 'Cuantifica el estado físico del edificio y el CAPEX real necesario.',
+    secciones: [{ f: [
+      { id: 'area_m2', l: 'Área lote / construida (m²)', ph: 'Ej: 1.850 m²' },
+      { id: 'estructura', l: 'Estado estructura, cubiertas y humedades', ph: 'Bueno / Requiere impermeabilización' },
+      { id: 'sistemas', l: 'Redes eléctricas, hidráulicas, A/C y agua caliente', ph: 'Ej: Chiller requiere mantenimiento mayor' },
+      { id: 'capex_urg', l: 'CAPEX urgente Día 1 (COP)', type: 'cop', ph: '0' },
+      { id: 'capex_corto', l: 'CAPEX corto plazo / rebranding (COP)', type: 'cop', ph: '0' },
+      { id: 'hallazgos_tec', l: 'Informe de inspección e inventario FF&E', type: 'textarea', full: true, ph: 'Colchones, lencería, ascensores, red contra incendios, Wi-Fi…' }
+    ]}]
+  },
+  h_dd_operativa: {
+    titulo: '🛎️ 6. Debida diligencia operativa, comercial y tecnológica',
+    sub: 'Diagnostica cómo vende y opera hoy el hotel para detectar fugas y oportunidades rápidas.',
+    secciones: [{ f: [
+      { id: 'mix_canales', l: 'Mezcla de canales (% OTAs vs Directa vs Corp.)', ph: 'Ej: 75% Booking / 15% Directa / 10% Empresas' },
+      { id: 'reputacion', l: 'Calificación actual Google / Booking', ph: 'Ej: 4.1 ★ Google · 7.9 Booking' },
+      { id: 'stack_tech', l: 'PMS, Channel Manager y Motor actual', ph: 'Ej: Cloudbeds / SiteMinder / Manual' },
+      { id: 'nomina', l: 'N° empleados y nómina mensual (COP)', ph: 'Ej: 14 personas · $28.000.000' },
+      { id: 'oportunidades', l: 'Diagnóstico de fugas, costos y quick wins', type: 'textarea', full: true, ph: 'Comisiones evitables, quejas repetitivas en reseñas, contratos A&B/lavandería…' }
+    ]}]
+  },
+  h_negociacion: {
+    titulo: '🤝 7. Negociación, estructuración, cierre y transición',
+    sub: 'Formaliza la oferta, protege el cierre y planifica los primeros 90 días.',
+    secciones: [{ f: [
+      { id: 'estructura_jur', l: 'Estructura de la operación', ph: 'Compra de activo / Compra acciones / Arriendo con opción' },
+      { id: 'loi_fecha', l: 'Fecha LOI y fin de exclusividad', type: 'date' },
+      { id: 'precio_final', l: 'Precio final negociado (COP)', type: 'cop', ph: '0' },
+      { id: 'escrow', l: 'Escrow / Retención por contingencias (COP)', type: 'cop', ph: '0' },
+      { id: 'fecha_cierre', l: 'Fecha estimada de cierre y entrega', type: 'date' },
+      { id: 'plan_90', l: 'Plan de transición Día 1 – Día 90 y ajustes negociados', type: 'textarea', full: true, ph: 'Traspaso RNT, cuentas OTAs, cambio de bancos, comunicación al equipo…' }
+    ]}]
+  },
+  h_operacion: {
+    titulo: '🚀 8. Operación, mejora continua y captación comercial',
+    sub: 'Estandariza el servicio, optimiza tarifas y escala las reservas directas.',
+    secciones: [{ f: [
+      { id: 'gmaps', l: 'Ficha Google Maps optimizada', type: 'url', act: 'link', ph: 'https://maps.google.com/…' },
+      { id: 'wa_reservas', l: 'WhatsApp Ventas / Reservas directas', type: 'tel', act: 'wa', ph: 'Ej: 3001234567' },
+      { id: 'web_motor', l: 'Sitio web y motor de reservas', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'meta_directa', l: 'Meta % Reserva directa vs OTAs', ph: 'Ej: Subir de 15% a 40% en 6 meses' },
+      { id: 'meta_resenas', l: 'Meta calificación reseñas', ph: 'Ej: 4.7 ★ en Google y 8.8 en Booking' },
+      { id: 'plan_comercial', l: 'Plan de Revenue, convenios corporativos, campañas y fidelización', type: 'textarea', full: true, ph: 'Tarifas dinámicas, paquetes corporativos, Google/Meta Ads, club GoHotels…' }
+    ]}]
+  }
+};
+
+function pnAllCats() { return PN_AREAS.concat(PN_AREAS_HOTEL); }
+function pnFichaSpec(k) { return PN_FICHAS[k] || PN_FICHAS_HOTEL[k] || null; }
+function pnAreasHotelCrear(conPasos) {
+  return PN_AREAS_HOTEL.map(c => ({
+    k: c.k,
+    estado: c.estIni || 'pendiente',
+    dep: c.dep.slice(),
+    bit: [],
+    enlaces: [],
+    archivos: [],
+    notas: ''
+  }));
+}
+function pnAplicarHotel(mid) {
+  const m = modPorId(mid); if (!m) return;
+  if (!m.panel || !Array.isArray(m.panel.areas)) m.panel = { plantilla: 'hotel', areas: [] };
+  const tieneOtras = m.panel.areas.some(a => !PN_AREAS_HOTEL.some(h => h.k === a.k) && ((a.archivos || []).length || (a.bit || []).length > 0 || a.ficha));
+  if (tieneOtras && !confirm('Este proyecto tiene áreas de otra plantilla con datos. ¿Cambiar a las 8 áreas de Línea de Hoteles (se conservan tareas y datos previos si coinciden)?')) return;
+  const por = {}; m.panel.areas.forEach(a => { por[a.k] = a; });
+  m.panel.plantilla = 'hotel';
+  m.panel.areas = PN_AREAS_HOTEL.map(c => por[c.k] || { k: c.k, estado: c.estIni || 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' });
+  m.origenGoHotels = true;
+  closeModal(); pnGuardar(mid);
+  showToast('🏨 8 áreas de Línea de Hoteles activadas');
+}
 let pnAbierta = {}, pnUrlCache = {};
 function pnDe(m) {
   if (!m || !m.panel || !Array.isArray(m.panel.areas)) return null;
-  if (!m.panel.v2areas && m.panel.areas.length >= 13) {
+  if (!m.panel.v2areas && m.panel.plantilla !== 'hotel' && m.panel.areas.length >= 13) {
     const por = {}; m.panel.areas.forEach(a => { por[a.k] = a; });
     const extras = m.panel.areas.filter(a => !PN_AREAS.some(x => x.k === a.k));
     m.panel.areas = PN_AREAS.map(c => por[c.k] || { k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' }).concat(extras);
@@ -3961,7 +4165,7 @@ function pnDe(m) {
   return m.panel;
 }
 function pnArea(m, k) { const p = pnDe(m); return p ? p.areas.find(a => a.k === k) : null; }
-function pnCat(a) { return PN_AREAS.find(x => x.k === a.k) || { k: a.k, n: a.n || a.k, i: a.i || '📌', dep: [], pasos: [] }; }
+function pnCat(a) { return pnAllCats().find(x => x.k === a.k) || { k: a.k, n: a.n || a.k, i: a.i || '📌', dep: [], pasos: [] }; }
 function pnTareas(m, k) { return (m.tasks || []).filter(t => t.area === k); }
 function pnFichaPrellenar(m, a) {
   const f = (a && a.ficha && typeof a.ficha === 'object') ? { ...a.ficha } : {};
@@ -3993,7 +4197,7 @@ function pnAvance(m, a) {
   if (a.estado === 'lista') return 100;
   const t = pnTareas(m, a.k);
   if (t.length) return Math.round(t.filter(x => x.done).length / t.length * 100);
-  const spec = PN_FICHAS[a.k], f = a.ficha || {};
+  const spec = pnFichaSpec(a.k), f = a.ficha || {};
   if (spec) {
     const campos = spec.secciones.flatMap(s => s.f);
     const llenos = campos.filter(c => c.type === 'checks' ? Array.isArray(f[c.id]) && f[c.id].length : !!String(f[c.id] || '').trim()).length;
@@ -4020,8 +4224,8 @@ function pnRefrescar(mid, irArriba) {
 function pnHtml(m) {
   const mid = embAttr(m.id), p = pnDe(m), otros = Object.keys((profilesData && profilesData.profiles) || {}).length > 1;
   const origen = (m.origenNombre ? `<span class="pn-tag">📥 Viene de ${escHtml(m.origenNombre)}</span>` : '') + (m.pasoA ? `<span class="pn-tag">➡️ Pasó a ${escHtml(m.pasoA.nombre)}</span>` : '');
-  const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button>${otros ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
-  if (!p || !p.areas.length) return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo</div><div class="so-sub">Activa las áreas que trabajas para este cliente (datos del cliente, página web, redes, campañas…) y mira cómo va cada una.</div></div><div class="so-btns"><button type="button" class="btn-add" onclick="pnElegir('${mid}')">Activar áreas</button></div></div>${origen}</div>`;
+  const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button>${(!p || p.plantilla !== 'hotel') ? `<button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 8 áreas Hotel</button>` : ''}${otros ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
+  if (!p || !p.areas.length) return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo</div><div class="so-sub">Activa las áreas de trabajo (Línea de Hoteles de 8 áreas o Agencia/Comercial) y lleva el avance por cada una.</div></div><div class="so-btns"><button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 Activar 8 áreas Hotel</button><button type="button" class="btn-add" onclick="pnElegir('${mid}')">Activar áreas</button></div></div>${origen}</div>`;
   const abierta = p.areas.find(a => a.k === pnAbierta[m.id]);
   if (abierta) {
     return `<div class="card pn-card" id="pn-${mid}">${pnDetalle(m, abierta, true)}</div>`;
@@ -4043,7 +4247,7 @@ function pnAccionCampo(f, val) {
   return '';
 }
 function pnFichaHtml(m, a) {
-  const spec = PN_FICHAS[a.k], mid = embAttr(m.id), k = embAttr(a.k);
+  const spec = pnFichaSpec(a.k), mid = embAttr(m.id), k = embAttr(a.k);
   if (!spec) return '';
   const datos = pnFichaPrellenar(m, a), esDatos = a.k === 'datos';
   const renderCampo = f => {
@@ -4074,7 +4278,7 @@ function pnFichaHtml(m, a) {
   </div>`;
 }
 function pnFichaLeerDOM(k) {
-  const spec = PN_FICHAS[k], data = {};
+  const spec = pnFichaSpec(k), data = {};
   if (!spec) return data;
   spec.secciones.forEach(s => s.f.forEach(f => {
     if (f.type === 'checks') {
@@ -4087,7 +4291,7 @@ function pnFichaLeerDOM(k) {
   return data;
 }
 function pnFichaGuardar(mid, k, marcarLista) {
-  const m = modPorId(mid), a = m && pnArea(m, k), spec = PN_FICHAS[k];
+  const m = modPorId(mid), a = m && pnArea(m, k), spec = pnFichaSpec(k);
   if (!m || !a || !spec) return;
   const data = pnFichaLeerDOM(k);
   if (k === 'datos' && marcarLista && !data.empresa && !data.contacto) {
@@ -4176,7 +4380,7 @@ function pnDetalle(m, a, solo) {
 function pnAbrir(mid, k) { pnAbierta[mid] = (pnAbierta[mid] === k) ? '' : k; pnRefrescar(mid, true); }
 function pnGuardar(mid) {
   const w = document.getElementById('pnf-wrap');
-  if (w && w.dataset.mid === mid && PN_FICHAS[w.dataset.k]) {
+  if (w && w.dataset.mid === mid && pnFichaSpec(w.dataset.k)) {
     const m = modPorId(mid), ar = m && pnArea(m, w.dataset.k);
     if (ar) ar.ficha = pnFichaLeerDOM(w.dataset.k);
   }
@@ -4225,13 +4429,20 @@ function pnEnlaceQuitar(mid, k, eid) { const m = modPorId(mid), a = m && pnArea(
 // ── Áreas activas y dependencias ──
 function pnElegir(mid) {
   const m = modPorId(mid); if (!m) return;
-  const act = new Set((pnDe(m) ? m.panel.areas : []).map(a => a.k));
-  const cust = (pnDe(m) ? m.panel.areas : []).filter(a => !PN_AREAS.some(x => x.k === a.k));
+  const p = pnDe(m);
+  const esHotel = (p && p.plantilla === 'hotel') || (p && p.areas.some(a => PN_AREAS_HOTEL.some(h => h.k === a.k))) || /gohotel/i.test(state.company || '');
+  const baseCats = esHotel ? PN_AREAS_HOTEL : PN_AREAS;
+  const act = new Set((p ? p.areas : []).map(a => a.k));
+  const cust = (p ? p.areas : []).filter(a => !baseCats.some(x => x.k === a.k));
   const fila = (k, i, n) => `<label class="rt-fila"><input type="checkbox" class="pn-ck" value="${embAttr(k)}"${act.has(k) ? ' checked' : ''}><span>${i} ${escHtml(n)}</span></label>`;
-  setModal(`<h3>Áreas de trabajo de ${escHtml(m.name)}</h3><p class="so-sub" style="margin:0 0 8px">Marca solo las que este cliente contrató.</p>
-    ${PN_AREAS.map(a => fila(a.k, a.i, a.n)).join('')}${cust.map(a => fila(a.k, a.i || '📌', a.n || a.k)).join('')}
-    <div class="modal-field" style="margin-top:10px"><label>Crear un área propia (opcional)</label><input type="text" id="pn-nueva" maxlength="50" placeholder="Ej: Logística"></div>
-    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="pnElegirGuardar('${embAttr(mid)}')">Guardar</button></div>`, 520);
+  setModal(`<h3>Áreas de trabajo de ${escHtml(m.name)}</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <p class="so-sub" style="margin:0">${esHotel ? 'Plantilla 🏨 Línea de Hoteles (8 áreas)' : 'Plantilla 🧩 Agencia / Comercial'}</p>
+      <button type="button" class="edit-btn" onclick="pnAplicarHotel('${embAttr(mid)}')">🏨 Usar las 8 áreas Línea de Hoteles</button>
+    </div>
+    ${baseCats.map(a => fila(a.k, a.i, a.n)).join('')}${cust.map(a => fila(a.k, a.i || '📌', pnCat(a).n || a.k)).join('')}
+    <div class="modal-field" style="margin-top:10px"><label>Crear un área propia (opcional)</label><input type="text" id="pn-nueva" maxlength="50" placeholder="Ej: Alimentos y Bebidas"></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="pnElegirGuardar('${embAttr(mid)}')">Guardar</button></div>`, 540);
   modalFijo(true);
 }
 function pnElegirGuardar(mid) {
@@ -4243,11 +4454,14 @@ function pnElegirGuardar(mid) {
   const quitar = m.panel.areas.filter(a => sel.indexOf(a.k) < 0 && ((a.archivos || []).length || (a.bit || []).length > 1));
   if (quitar.length && !confirm('Vas a quitar ' + quitar.length + ' área(s) con registro o archivos (' + quitar.map(a => pnCat(a).n).join(', ') + '). Las tareas se conservan, pero el registro y las referencias a archivos se pierden. ¿Continuar?')) return;
   const nuevas = [];
-  PN_AREAS.concat(m.panel.areas.filter(a => !PN_AREAS.some(x => x.k === a.k))).forEach(c => {
+  const esHotel = m.panel.plantilla === 'hotel' || sel.some(k => PN_AREAS_HOTEL.some(h => h.k === k));
+  const cats = pnAllCats().concat(m.panel.areas.filter(a => !pnAllCats().some(x => x.k === a.k)));
+  cats.forEach(c => {
     if (sel.indexOf(c.k) < 0) return;
-    nuevas.push(por[c.k] || { k: c.k, estado: 'pendiente', dep: (c.dep || []).slice(), bit: [], enlaces: [], archivos: [], notas: '' });
+    nuevas.push(por[c.k] || { k: c.k, estado: c.estIni || 'pendiente', dep: (c.dep || []).slice(), bit: [], enlaces: [], archivos: [], notas: '' });
   });
   if (nueva) { const k = 'x_' + Math.random().toString(36).slice(2, 7); nuevas.push({ k, n: nueva, i: '📌', estado: 'pendiente', dep: [], bit: [], enlaces: [], archivos: [], notas: '' }); }
+  if (esHotel) m.panel.plantilla = 'hotel';
   m.panel.areas = nuevas;
   closeModal(); pnGuardar(mid);
 }
@@ -4336,7 +4550,8 @@ function renderTablero() {
   const mods = (state.modules || []).filter(m => pnDe(m) && m.panel.areas.length);
   const cols = [];
   mods.forEach(m => m.panel.areas.forEach(a => { if (!cols.some(c => c.k === a.k)) cols.push({ k: a.k, c: pnCat(a) }); }));
-  cols.sort((x, y) => { const ix = PN_AREAS.findIndex(a => a.k === x.k), iy = PN_AREAS.findIndex(a => a.k === y.k); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy); });
+  const allC = pnAllCats();
+  cols.sort((x, y) => { const ix = allC.findIndex(a => a.k === x.k), iy = allC.findIndex(a => a.k === y.k); return (ix < 0 ? 999 : ix) - (iy < 0 ? 999 : iy); });
   if (!mods.length) { document.getElementById('page-content').innerHTML = '<div class="card"><div class="card-title">🧩 Tablero de clientes</div><p class="so-sub">Aquí verás todos tus clientes con sus áreas de trabajo y cómo va cada una. Abre un proyecto y pulsa <b>Activar áreas</b> para empezar.</p></div>'; return; }
   const filas = mods.slice().sort((a, b) => pnPct(a) - pnPct(b)).map(m => `<tr><th><button type="button" class="pn-lnk" onclick="goPage('mod_${embAttr(m.id)}')">${escHtml(modTxt(m))}</button></th>${cols.map(c => {
     const a = pnArea(m, c.k); if (!a) return '<td class="pn-na">—</td>';
