@@ -1056,6 +1056,74 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
 .dark .pn-fopts { color:var(--gray-300); }
 .pn-fopts label { display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
 .pn-fbtns { display:flex; flex-wrap:wrap; gap:8px; }
+
+/* ── Consolidado primera tarjeta, Tarjetas de Trabajo, Negocios 1-200, Vendedoras y Contratos GoMart ── */
+.dash-consol-card { border-left: 4px solid var(--blue-600); }
+.dash-consol-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 10px; margin-top:4px; }
+.dash-consol-item { background:var(--gray-100); border-radius:8px; padding:6px 8px; min-width:0; }
+.dark .dash-consol-item { background:var(--gray-700); }
+.dash-consol-item span { display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.3px; color:var(--gray-400); }
+.dash-consol-item b { display:block; font-size:13px; font-weight:800; color:var(--gray-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dash-consol-item small { display:block; font-size:10px; color:var(--gray-400); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (max-width:760px) { .dash-consol-grid { gap:4px 6px; } .dash-consol-item { padding:5px 6px; } .dash-consol-item b { font-size:11.5px; } }
+
+.tt-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:14px; margin-bottom:24px; }
+.tt-card { background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); cursor:pointer; transition:border-color .15s, box-shadow .15s; display:flex; flex-direction:column; gap:10px; position:relative; }
+.tt-card:hover { border-color:var(--blue-500); box-shadow:0 4px 14px rgba(15,23,42,0.10); }
+.tt-card.tt-cerrada { opacity:.72; border-style:dashed; }
+.tt-top { display:flex; align-items:flex-start; gap:10px; }
+.tt-ic { width:38px; height:38px; border-radius:10px; background:var(--blue-50); color:var(--blue-700); display:flex; align-items:center; justify-content:center; flex:none; }
+.dark .tt-ic { background:rgba(59,130,246,0.14); color:#93C5FD; }
+.tt-head { flex:1; min-width:0; }
+.tt-nom { font-size:14px; font-weight:800; color:var(--gray-900); line-height:1.25; overflow-wrap:anywhere; }
+.tt-desc { font-size:12px; color:var(--gray-400); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tt-pill { display:inline-block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.4px; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+.tt-st-activo { background:#D1FAE5; color:#065F46; }
+.tt-st-desarrollo { background:#DBEAFE; color:#1E40AF; }
+.tt-st-planificacion { background:#FEF3C7; color:#92400E; }
+.tt-st-pausada { background:#FFEDD5; color:#9A3412; }
+.tt-st-cerrada { background:#E2E8F0; color:#475569; }
+.tt-nums { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; background:var(--gray-100); border-radius:8px; padding:8px; }
+.dark .tt-nums { background:var(--gray-700); }
+.tt-nums div span { display:block; font-size:10px; color:var(--gray-400); text-transform:uppercase; }
+.tt-nums div b { display:block; font-size:12px; color:var(--gray-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tt-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; color:var(--gray-400); flex-wrap:wrap; }
+.tt-link-badge { font-size:10.5px; font-weight:700; color:var(--blue-700); background:var(--blue-50); padding:2px 7px; border-radius:999px; }
+.dark .tt-link-badge { background:rgba(96,165,250,.15); color:#93C5FD; }
+
+.neg-top12-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-bottom:20px; }
+.neg-top-card { background:var(--white); border:1px solid var(--gray-200); border-radius:10px; padding:14px; box-shadow:var(--shadow); cursor:pointer; transition:border-color .15s, box-shadow .15s; display:flex; flex-direction:column; gap:8px; }
+.neg-top-card:hover { border-color:var(--blue-500); box-shadow:0 4px 14px rgba(15,23,42,0.10); }
+.neg-top-card.imp { border-top:3px solid var(--gold); }
+.neg-top-h { display:flex; align-items:center; gap:8px; }
+.neg-num { display:inline-flex; align-items:center; justify-content:center; font-family:ui-monospace,Consolas,monospace; font-size:11px; font-weight:800; background:var(--blue-50); color:var(--blue-700); padding:2px 7px; border-radius:6px; flex:none; }
+.dark .neg-num { background:rgba(96,165,250,.15); color:#93C5FD; }
+.neg-top-nom { flex:1; min-width:0; font-size:14px; font-weight:700; color:var(--gray-900); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.neg-top-nom.vacio { color:var(--gray-400); font-weight:500; font-style:italic; }
+.neg-star { background:none; border:none; font-size:16px; cursor:pointer; line-height:1; padding:0 2px; color:var(--gray-400); flex:none; }
+.neg-star.on { color:var(--gold); }
+.neg-st { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+.neg-st-sin_iniciar { background:#E2E8F0; color:#475569; }
+.neg-st-prospecto { background:#FEF3C7; color:#92400E; }
+.neg-st-gestion { background:#DBEAFE; color:#1E40AF; }
+.neg-st-activo { background:#DCFCE7; color:#166534; }
+.neg-st-pausado { background:#FFEDD5; color:#9A3412; }
+.neg-row-click { cursor:pointer; }
+.neg-row-click:hover td { background:var(--blue-50) !important; }
+.dark .neg-row-click:hover td { background:rgba(59,130,246,0.12) !important; }
+
+.vg-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(285px,1fr)); gap:14px; margin-top:14px; }
+.vg-card { background:var(--white); border:1px solid var(--gray-200); border-radius:10px; padding:16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; }
+.vg-st-activa { background:#DCFCE7; color:#166534; }
+.vg-st-prueba { background:#DBEAFE; color:#1E40AF; }
+.vg-st-pausada { background:#FEF3C7; color:#92400E; }
+.vg-st-retirada { background:#E2E8F0; color:#475569; }
+.cg-st-vigente { background:#DCFCE7; color:#166534; }
+.cg-st-por_vencer { background:#FEF3C7; color:#92400E; }
+.cg-st-vencido { background:#FEE2E2; color:#991B1B; }
+.cg-st-borrador { background:#E2E8F0; color:#475569; }
+.cg-st-renovado { background:#DBEAFE; color:#1E40AF; }
+.cg-st-cancelado { background:#FFEDD5; color:#9A3412; }
 </style>
 <body>
 
@@ -1182,6 +1250,11 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="goPage('listados')" id="nav-listados"><span class="ni" data-i="list"></span><span class="nn">Listados</span></div>
       <div class="nav-item" onclick="goPage('tablero')" id="nav-tablero"><span class="ni" data-i="list"></span><span class="nn">Tablero de clientes</span></div>
       <div class="nav-item" onclick="goPage('contactos')" id="nav-contactos"><span class="ni" data-i="users"></span><span class="nn">Contactos</span></div>
+      <div class="nav-section">GoMart &amp; Negocios</div>
+      <div class="nav-item" onclick="goPage('tarjetas')" id="nav-tarjetas"><span class="ni" data-i="briefcase"></span><span class="nn">Tarjetas de trabajo</span></div>
+      <div class="nav-item" onclick="goPage('negocios')" id="nav-negocios"><span class="ni" data-i="store"></span><span class="nn">NEGOCIOS (1–200)</span></div>
+      <div class="nav-item" onclick="goPage('vendedoras')" id="nav-vendedoras"><span class="ni" data-i="users"></span><span class="nn">Vendedoras GoMart</span></div>
+      <div class="nav-item" onclick="goPage('contratos')" id="nav-contratos"><span class="ni" data-i="note"></span><span class="nn">Contratos GoMart</span></div>
       <div class="nav-section">Módulos</div>
       <div id="sb-modules"></div>
       <div class="nav-section">Gestión</div>
@@ -1698,6 +1771,7 @@ function ensureDefaults() {
   if (!Array.isArray(state.soportes)) state.soportes = [];
   if (!state.modules) state.modules = [];
   if (state.dark === undefined) state.dark = false;
+  if (typeof ensureExtensionDefaults === 'function') ensureExtensionDefaults();
 }
 
 // ═══════════════════════════════════════════
@@ -2460,6 +2534,7 @@ function anVisorHtml(d) {
 }
 
 function goPage(page) {
+  ensureDefaults();
   const cambio = page !== currentPage;
   currentPage = page;
   closeSidebar();
@@ -2487,6 +2562,10 @@ function goPage(page) {
   else if (page === 'contactos') renderContactos();
   else if (page === 'embudo') renderEmbudo();
   else if (page === 'tablero') renderTablero();
+  else if (page === 'tarjetas') renderTarjetasTrabajo();
+  else if (page === 'negocios') renderNegociosPage();
+  else if (page === 'vendedoras') renderVendedorasPage();
+  else if (page === 'contratos') renderContratosPage();
   else if (page === 'sync') renderSync();
   else if (page === 'backup') renderBackup();
   else if (page === 'config') renderConfig();
@@ -2503,6 +2582,10 @@ function getPageTitle(page) {
   if (page === 'notas') return 'Notas';
   if (page === 'soportes') return 'Soportes';
   if (page === 'tablero') return 'Tablero de clientes';
+  if (page === 'tarjetas') return 'Tarjetas de trabajo';
+  if (page === 'negocios') return 'NEGOCIOS · Fase 1 (1–200)';
+  if (page === 'vendedoras') return 'Vendedoras GoMart';
+  if (page === 'contratos') return 'Contratos GoMart';
   if (page === 'plan') return 'Plan';
   if (page === 'calendario') return 'Calendario';
   if (page === 'analisis') return 'Análisis';
@@ -2543,6 +2626,7 @@ function getAllTasks() {
 }
 
 function renderDashboard() {
+  ensureDefaults();
   const today = new Date(); today.setHours(0,0,0,0);
   const in7 = new Date(today); in7.setDate(in7.getDate() + 7);
   const in30 = new Date(today); in30.setDate(in30.getDate() + 30);
@@ -2581,6 +2665,11 @@ function renderDashboard() {
       <div class="dash-ver">Abrir embudo ›</div>
     </div>`;
   const cards = [
+    dashConsolidadoCard(),
+    dashNegociosCard(),
+    dashVendedorasCard(),
+    dashContratosCard(),
+    dashTarjetasCard(),
     tarjeta('hoy', '📅 Tareas de hoy', paraHoy.length, overdue.length + ' vencidas · ' + hechasHoy.length + ' cumplidas hoy', 'var(--blue-600)'),
     (() => { const rd = rtDelDia(hoyS), rh = rd.filter(r => rtHecha(r, hoyS)).length; return tarjeta('rut', '🔁 Rutinas de hoy', rd.length ? rh + '/' + rd.length : '—', rd.length ? (rh === rd.length ? '¡Todas marcadas!' : (rd.length - rh) + ' sin marcar') : (rtList().length ? 'Hoy no toca ninguna' : 'Crea tu primera rutina'), rd.length && rh === rd.length ? '#059669' : 'var(--blue-600)'); })(),
     tarjeta('pend', 'Tareas pendientes', all.filter(t=>!t.done).length, soon.length + ' por vencer esta semana', 'var(--orange)'),
@@ -2614,6 +2703,8 @@ function renderDashboard() {
   </div>`;
 
   html += `<div class="card" id="rt-dash" style="margin-top:14px">${rtDashInner()}</div>`;
+  html += dashTarjetasSectionHtml();
+  html += dashTop12NegociosSectionHtml();
   // Modules grid
   html += `<div class="section-header">
     <div class="section-title">Módulos del Ecosistema</div>
@@ -2720,6 +2811,7 @@ function dashAbrir(clave) {
   const all = getAllTasks();
   const porFecha = (x, y) => (x.date || '9999').localeCompare(y.date || '9999');
   let titulo = '', cuerpo = '';
+  if (clave === 'consolidado') { dashConsolidado(); return; }
   if (clave === 'rut') { calIrDia(embToday()); return; }
   if (clave === 'ali') { aliLista(); return; }
   if (clave === 'meta') { dashMeta(); return; }
@@ -3547,7 +3639,11 @@ function openModuleModal(mod = null) {
     <div class="modal-field"><label>Nombre</label><input type="text" id="mf-name" value="${mod ? embAttr(mod.name) : ''}" placeholder="Nombre del proyecto"></div>
     ${isEdit && !AUTH_ON ? `<div class="modal-field"><label>Número del proyecto <span class="emb-hint">Ej: P-013. Si ya lo tiene otro proyecto, se intercambian.</span></label><input type="text" id="mf-cod" value="${embAttr(mod.cod || '')}" placeholder="P-001" maxlength="8" autocomplete="off"></div>` : ''}
     <div class="modal-field"><label>Descripción corta</label><input type="text" id="mf-desc" value="${mod ? mod.desc : ''}" placeholder="Ej: Red Comercial & Retail"></div>
-    <div class="modal-field"><label>Objetivo (COP)</label><input type="text" id="mf-meta" value="${mod && mod.meta ? mod.meta.toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="modal-field"><label>Objetivo / Precio (COP)</label><input type="text" id="mf-meta" value="${mod && mod.meta ? mod.meta.toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Recaudado directo (COP) <span class="emb-hint">se suma a Ingresos vinculados</span></label><input type="text" id="mf-recaudado" value="${mod && mod.recaudado ? Number(mod.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="mf-vencimiento" value="${mod && mod.fechaVencimiento ? embAttr(mod.fechaVencimiento) : ''}"></div>
+    </div>
     <div class="modal-field"><label>Tipo de cifra</label><select id="mf-tipo" onchange="modTipoAyuda()">${Object.keys(MOD_TIPOS).map(k => `<option value="${k}" ${selTipo === k ? 'selected' : ''}>${MOD_TIPOS[k].n}</option>`).join('')}</select><div id="mf-tipo-ayuda" class="emb-hint" style="margin:6px 0 0">${MOD_TIPOS[selTipo].ayuda}</div></div>
     <div class="modal-field"><label>Phase</label><select id="mf-status">${STATUSES.map(s => `<option value="${s.key}" ${selStatus===s.key?'selected':''}>${s.label}</option>`).join('')}</select></div>
     <div class="modal-field"><label>Ícono</label><div class="emoji-grid" id="eg">${ICON_KEYS.map(e => `<button type="button" class="emoji-btn ${e===selEmoji?'selected':''}" data-k="${e}" onclick="selectEmoji('${e}')" title="${e}">${ico(e, 20)}</button>`).join('')}</div></div>
@@ -3572,6 +3668,10 @@ function saveModule(id) {
   const name = document.getElementById('mf-name').value.trim();
   if (!name) { showToast('Ingresa un nombre'); return; }
   const meta = parseCOP(document.getElementById('mf-meta').value);
+  const recaudadoEl = document.getElementById('mf-recaudado');
+  const recaudado = recaudadoEl ? parseCOP(recaudadoEl.value) : 0;
+  const vencEl = document.getElementById('mf-vencimiento');
+  const fechaVencimiento = vencEl ? vencEl.value : '';
   const desc = document.getElementById('mf-desc').value.trim();
   const status = document.getElementById('mf-status').value;
   const tipo = MOD_TIPOS[document.getElementById('mf-tipo').value] ? document.getElementById('mf-tipo').value : 'ingreso';
@@ -3589,9 +3689,9 @@ function saveModule(id) {
       }
       m.cod = nuevo;
     }
-    Object.assign(m, { name, desc, icon: window._selEmoji, status, meta, tipo });
+    Object.assign(m, { name, desc, icon: window._selEmoji, status, meta, tipo, recaudado, fechaVencimiento });
   } else {
-    const nuevo = { id: 'mod_' + Date.now(), name, desc, icon: window._selEmoji, status, meta, tipo, tasks: [] };
+    const nuevo = { id: 'mod_' + Date.now(), name, desc, icon: window._selEmoji, status, meta, tipo, recaudado, fechaVencimiento, tasks: [] };
     if (tipo !== 'capital') nuevo.panel = { areas: PN_AREAS.map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' })) };
     state.modules.push(nuevo);
   }
@@ -7077,6 +7177,7 @@ async function syncDown() {
       const syncCfg = state.sync;
       const cid = state.clientId;
       state = { ...remote, sync: syncCfg, clientId: cid };
+      ensureDefaults();
       state.lastSync = new Date().toISOString();
       state.cambiosSinSubir = false;
       saveLocal(true); renderSidebar(); goPage(currentPage);
@@ -7247,6 +7348,7 @@ function importBackup(e) {
       if (d && d.atochaTodos && d.profiles) { importarTodos(d); return; }
       snapGuardar('Antes de importar', true);
       state = d;
+      ensureDefaults();
       saveLocal(); renderSidebar(); goPage('dashboard');
       showToast('✅ Backup importado');
     } catch { showToast('❌ Archivo inválido'); }
@@ -7881,6 +7983,10 @@ function buscarRender() {
   add('Aliados', aliList().filter(a => has(a.nombre, a.contacto, a.notas, a.email)).map(a => it(a.nombre, (ALI_TIPOS[a.tipo] || {}).n || '', `aliOpen('${embAttr(a.id)}')`)));
   add('Notas', (state.notes || []).filter(n => has(n.title, n.body)).map(n => it(n.title || 'Sin título', String(n.body || '').slice(0, 80), `goPage('notas')`)));
   add('Ingresos', ingList().filter(i => has(i.concepto)).map(i => it(i.concepto, formatDate(i.fecha) + ' · ' + fmtCOP(i.monto), `dashAbrir('ing')`)));
+  add('Tarjetas de trabajo', ttList().filter(t => has(t.nombre, t.desc, t.responsable, t.notas)).map(t => it(t.nombre, (TT_ESTADOS[t.estado] ? TT_ESTADOS[t.estado].n : '') + (t.responsable ? ' · ' + t.responsable : ''), `ttAbrir('${embAttr(t.id)}')`)));
+  add('Negocios (1–200)', negList().filter(n => has('#' + n.num, String(n.num), n.nombre, n.rubro, n.contacto, n.ciudad, n.vendedora)).map(n => it('#' + String(n.num).padStart(3, '0') + ' · ' + (n.nombre || 'Sin nombre'), (NEG_ESTADOS[n.estado] ? NEG_ESTADOS[n.estado].n : '') + (n.rubro ? ' · ' + n.rubro : ''), `negAbrir(${n.num})`)));
+  add('Vendedoras GoMart', vgList().filter(v => has(v.nombre, v.zona, v.telefono, v.email)).map(v => it(v.nombre, (VG_ESTADOS[v.estado] ? VG_ESTADOS[v.estado].n : '') + (v.zona ? ' · ' + v.zona : ''), `goPage('vendedoras');vgAbrir('${embAttr(v.id)}')`)));
+  add('Contratos GoMart', cgList().filter(c => has(c.cod, c.cliente, c.titulo, c.vendedora)).map(c => it((c.cod ? c.cod + ' · ' : '') + (c.cliente || 'Contrato'), (c.titulo || '') + (c.vencimiento ? ' · Vence ' + formatDate(c.vencimiento) : ''), `goPage('contratos');cgForm('${embAttr(c.id)}')`)));
   const total = grupos.reduce((t, g) => t + g.items.length, 0);
   if (!total) { box.innerHTML = '<div class="bus-vacio">Sin resultados para "' + escHtml(inp.value.trim()) + '".</div>'; return; }
   box.innerHTML = grupos.map(g => `<div class="bus-g">${g.titulo} <span>${g.items.length}</span></div>` +
@@ -9127,6 +9233,1264 @@ function parteCambiar(tipo, ref) {
   parteAbrir(tipo || _parte.tipo, ref || _parte.ref);
 }
 function parteImprimir() { parteGuardar(); impLanzar(parteHtml(_parte.tipo, _parte.ref)); }
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  EXTENSIONES ATOCHA: Consolidado Proyectos, Tarjetas de Trabajo,
+//  NEGOCIOS (1-200 + Top 12), Vendedoras GoMart y Contratos GoMart
+// ═══════════════════════════════════════════════════════════════════════════
+
+const TT_DEFAULTS = [
+  { id: 'tt_smart_supply', nombre: 'SMART SUPPLY', icono: 'truck', estado: 'activo', desc: 'Abastecimiento y suministro inteligente' },
+  { id: 'tt_gomart_app', nombre: 'GOMART APP-DESARROLLO TECNOLOGICO', icono: 'phone', estado: 'desarrollo', desc: 'Desarrollo tecnológico y plataforma GoMart App' },
+  { id: 'tt_wcf', nombre: 'WCF', icono: 'globe', estado: 'activo', desc: 'Operación y gestión WCF' },
+  { id: 'tt_gohotels', nombre: 'GOHOTELS', icono: 'hotel', estado: 'activo', desc: 'Plataforma y red hotelera GoHotels' },
+  { id: 'tt_mesolandia', nombre: 'CENTRO PRODUCCION MESOLANDIA', icono: 'factory', estado: 'activo', desc: 'Centro de producción Mesolandia' },
+  { id: 'tt_token_mart', nombre: 'TOKEN-MART', icono: 'coin', estado: 'desarrollo', desc: 'Ecosistema Token-Mart' },
+  { id: 'tt_oficina_digital', nombre: 'OFICINA DIGITAL -YA CERRADA', icono: 'building', estado: 'cerrada', desc: 'Unidad cerrada · histórico y archivo' },
+  { id: 'tt_revista_gomart', nombre: 'REVISTA GOMART', icono: 'note', estado: 'activo', desc: 'Revista digital e impresa GoMart' }
+];
+const TT_ESTADOS = {
+  activo: { n: 'Activa', cls: 'tt-st-activo' },
+  desarrollo: { n: 'En desarrollo', cls: 'tt-st-desarrollo' },
+  planificacion: { n: 'Planificación', cls: 'tt-st-planificacion' },
+  pausada: { n: 'Pausada', cls: 'tt-st-pausada' },
+  cerrada: { n: 'Ya cerrada', cls: 'tt-st-cerrada' }
+};
+const NEG_ESTADOS = {
+  sin_iniciar: { n: 'Sin iniciar', cls: 'neg-st-sin_iniciar' },
+  prospecto: { n: 'Prospecto', cls: 'neg-st-prospecto' },
+  gestion: { n: 'En gestión', cls: 'neg-st-gestion' },
+  activo: { n: 'Activo', cls: 'neg-st-activo' },
+  pausado: { n: 'Pausado', cls: 'neg-st-pausado' }
+};
+const VG_ESTADOS = {
+  activa: { n: 'Activa', cls: 'vg-st-activa' },
+  prueba: { n: 'En prueba', cls: 'vg-st-prueba' },
+  pausada: { n: 'Pausada', cls: 'vg-st-pausada' },
+  retirada: { n: 'Retirada', cls: 'vg-st-retirada' }
+};
+const CG_ESTADOS = {
+  borrador: { n: 'Borrador', cls: 'cg-st-borrador' },
+  vigente: { n: 'Vigente', cls: 'cg-st-vigente' },
+  por_vencer: { n: 'Por vencer', cls: 'cg-st-por_vencer' },
+  vencido: { n: 'Vencido', cls: 'cg-st-vencido' },
+  renovado: { n: 'Renovado', cls: 'cg-st-renovado' },
+  cancelado: { n: 'Cancelado', cls: 'cg-st-cancelado' }
+};
+
+function ensureExtensionDefaults() {
+  if (!state) return;
+  if (!Array.isArray(state.tarjetasTrabajo)) {
+    state.tarjetasTrabajo = state.tarjetasTrabajoInit ? [] : TT_DEFAULTS.map(d => ({
+      id: d.id, nombre: d.nombre, icono: d.icono, estado: d.estado, desc: d.desc,
+      responsable: '', precio: 0, recaudado: 0, vencimiento: '', profileId: '', notas: '',
+      tareas: [], bitacora: [], enlaces: []
+    }));
+    state.tarjetasTrabajoInit = true;
+  } else {
+    state.tarjetasTrabajoInit = true;
+    state.tarjetasTrabajo.forEach(c => {
+      if (!Array.isArray(c.tareas)) c.tareas = [];
+      if (!Array.isArray(c.bitacora)) c.bitacora = [];
+      if (!Array.isArray(c.enlaces)) c.enlaces = [];
+    });
+  }
+  if (!Array.isArray(state.negocios200)) state.negocios200 = [];
+  const porNum = {};
+  state.negocios200.forEach(n => {
+    const k = Number(n && n.num);
+    if (k >= 1 && k <= 200 && !porNum[k]) {
+      if (!Array.isArray(n.tareas)) n.tareas = [];
+      if (!Array.isArray(n.gestiones)) n.gestiones = [];
+      if (!n.fase) n.fase = 'Primera fase';
+      if (!NEG_ESTADOS[n.estado]) n.estado = 'sin_iniciar';
+      porNum[k] = n;
+    }
+  });
+  const lista200 = [];
+  for (let i = 1; i <= 200; i++) {
+    lista200.push(porNum[i] || {
+      id: 'neg_' + i, num: i, fase: 'Primera fase', nombre: '', rubro: '', ciudad: '',
+      contacto: '', telefono: '', email: '', estado: 'sin_iniciar', importante: false,
+      precio: 0, recaudado: 0, vencimiento: '', vendedora: '', avance: 0, notas: '',
+      tareas: [], gestiones: []
+    });
+  }
+  state.negocios200 = lista200;
+  if (!Array.isArray(state.vendedorasGomart)) state.vendedorasGomart = [];
+  state.vendedorasGomart.forEach(v => { if (!Array.isArray(v.ventas)) v.ventas = []; });
+  if (!Array.isArray(state.contratosGomart)) state.contratosGomart = [];
+}
+
+function extCsvCel(v) {
+  let s = String(v == null ? '' : v);
+  if (/^[=@]|^[+\-](?!\d)/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function extDescargarCsv(nombreArchivo, cab, filas) {
+  const csv = '\uFEFF' + [cab].concat(filas).map(f => f.map(extCsvCel).join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = nombreArchivo;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast('📥 Descargado: ' + nombreArchivo);
+}
+
+// ── 1. CONSOLIDADO DE PROYECTOS (Primera tarjeta del Dashboard) ──
+function modVencimientoEfectivo(m) {
+  if (!m) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(m.fechaVencimiento || '')) return m.fechaVencimiento;
+  const fac = m.panel && Array.isArray(m.panel.areas) ? m.panel.areas.find(a => a.k === 'facturacion') : null;
+  if (fac && fac.ficha && /^\d{4}-\d{2}-\d{2}$/.test(fac.ficha.proximo || '')) return fac.ficha.proximo;
+  const fechas = (m.tasks || []).filter(t => !t.done && /^\d{4}-\d{2}-\d{2}$/.test(t.date || '')).map(t => t.date).sort();
+  return fechas[0] || '';
+}
+function modRecaudadoTotal(m, ingresos) {
+  const ing = Array.isArray(ingresos) ? ingresos : ingList();
+  const dir = Number(m && m.recaudado) || 0;
+  const vinc = ing.filter(i => i.pid === m.id).reduce((s, i) => s + (Number(i.monto) || 0), 0);
+  return dir + vinc;
+}
+function consolidadoResumen(st) {
+  const s = st || state || {};
+  const mods = Array.isArray(s.modules) ? s.modules : [];
+  const ings = Array.isArray(s.ingresos) ? s.ingresos : [];
+  const hoy = embToday();
+  const f30 = fechaMasDias(30);
+  let precioTotal = 0, recaudadoMods = 0, vencidos = 0, proximos = 0, conFecha = 0;
+  const fechas = [];
+  mods.forEach(m => {
+    precioTotal += Number(m.meta) || 0;
+    recaudadoMods += Number(m.recaudado) || 0;
+    const fv = modVencimientoEfectivo(m);
+    if (fv) {
+      conFecha++;
+      fechas.push(fv);
+      if (fv < hoy) vencidos++;
+      else if (fv <= f30) proximos++;
+    }
+  });
+  const recaudadoIng = ings.reduce((t, i) => t + (Number(i.monto) || 0), 0);
+  const recaudadoTotal = recaudadoMods + recaudadoIng;
+  fechas.sort();
+  const proximaFecha = fechas.find(f => f >= hoy) || fechas[0] || '';
+  return {
+    proyectosTotal: mods.length,
+    proyectosActivos: mods.filter(m => sitActivo(m)).length,
+    precioTotal,
+    recaudadoTotal,
+    pendiente: Math.max(0, precioTotal - recaudadoTotal),
+    vencidos,
+    proximos,
+    conFecha,
+    proximaFecha
+  };
+}
+function dashConsolidadoCard() {
+  const r = consolidadoResumen(state);
+  const vencTxt = r.vencidos > 0
+    ? `${r.vencidos} venc.`
+    : (r.proximos > 0 ? `${r.proximos} próx.` : `${r.conFecha} fechas`);
+  const vencColor = r.vencidos > 0 ? 'var(--red)' : (r.proximos > 0 ? 'var(--orange)' : 'var(--gray-900)');
+  const proxSub = r.proximaFecha ? 'Próx: ' + formatDate(r.proximaFecha) : 'Sin fechas';
+  return `<div class="stat-card dash-click dash-consol-card" role="button" tabindex="0" onclick="dashAbrir('consolidado')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dashAbrir('consolidado')}">
+    <div class="stat-label">${ico('chart', 15)}<span>Consolidado Proyectos</span></div>
+    <div class="dash-consol-grid">
+      <div class="dash-consol-item"><span>Proyectos</span><b>${r.proyectosTotal}</b><small>${r.proyectosActivos} activos</small></div>
+      <div class="dash-consol-item"><span>Precio</span><b style="color:var(--blue-600)">${fmtCOP(r.precioTotal)}</b><small>${r.proyectosTotal ? 'total proyectos' : 'sin proyectos'}</small></div>
+      <div class="dash-consol-item"><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(r.recaudadoTotal)}</b><small>${r.precioTotal ? Math.round(r.recaudadoTotal / r.precioTotal * 100) + '% recaudo' : 'ingresos'}</small></div>
+      <div class="dash-consol-item"><span>Vencimientos</span><b style="color:${vencColor}">${vencTxt}</b><small>${escHtml(proxSub)}</small></div>
+    </div>
+    <div class="dash-ver">Ver consolidado ›</div>
+  </div>`;
+}
+let consolidadoScope = 'actual';
+function dashConsolidado(scope) {
+  if (scope) consolidadoScope = scope;
+  const ids = Object.keys((profilesData && profilesData.profiles) || {});
+  const hayVarios = ids.length > 1;
+  const esTodos = consolidadoScope === 'todos' && hayVarios;
+  const hoy = embToday(), f30 = fechaMasDias(30);
+  const filas = [];
+  let totProy = 0, totPrecio = 0, totRec = 0, totVenc = 0, totProx = 0;
+  const fuentes = esTodos ? ids.map(id => ({ id, st: profilesData.profiles[id] })) : [{ id: profilesData.activeId || 'actual', st: state }];
+  fuentes.forEach(({ id, st }) => {
+    if (!st) return;
+    const rs = consolidadoResumen(st);
+    totProy += rs.proyectosTotal; totPrecio += rs.precioTotal; totRec += rs.recaudadoTotal; totVenc += rs.vencidos; totProx += rs.proximos;
+    const mods = Array.isArray(st.modules) ? st.modules : [];
+    const ings = Array.isArray(st.ingresos) ? st.ingresos : [];
+    mods.forEach(m => {
+      const precio = Number(m.meta) || 0;
+      const rec = modRecaudadoTotal(m, ings);
+      const fv = modVencimientoEfectivo(m);
+      const estF = !fv ? 'sin' : (fv < hoy ? 'venc' : (fv <= f30 ? 'prox' : 'ok'));
+      filas.push({ pid: id, biz: st.company || 'Negocio', m, precio, rec, pend: Math.max(0, precio - rec), fv, estF });
+    });
+  });
+  const pct = totPrecio ? Math.round(totRec / totPrecio * 100) : 0;
+  const badgeF = r => !r.fv ? '<span class="so-mut">Sin fecha</span>'
+    : `<span style="font-weight:700;color:${r.estF === 'venc' ? 'var(--red)' : r.estF === 'prox' ? 'var(--orange)' : 'var(--gray-700)'}">${formatDate(r.fv)}${r.estF === 'venc' ? ' (vencido)' : r.estF === 'prox' ? ' (próx.)' : ''}</span>`;
+  setModal(`<h3>📊 Consolidado de Proyectos</h3>
+    ${hayVarios ? `<div class="pt-tabs">
+      <button type="button" class="pt-tab${!esTodos ? ' act' : ''}" onclick="dashConsolidado('actual')">Este negocio (${escHtml(state.company || 'Actual')})</button>
+      <button type="button" class="pt-tab${esTodos ? ' act' : ''}" onclick="dashConsolidado('todos')">Todos los negocios (${ids.length})</button>
+    </div>` : ''}
+    <div class="dash-resumen dash-resumen4">
+      <div><span>Proyectos</span><b>${totProy}</b></div>
+      <div><span>Precio total</span><b style="color:var(--blue-600)">${fmtCOP(totPrecio)}</b></div>
+      <div><span>Recaudado (${pct}%)</span><b style="color:var(--green)">${fmtCOP(totRec)}</b></div>
+      <div><span>Vencimientos</span><b style="color:${totVenc ? 'var(--red)' : 'var(--orange)'}">${totVenc} venc. · ${totProx} próx.</b></div>
+    </div>
+    <div class="dash-prog"><div style="width:${Math.min(100, pct)}%;background:var(--green)"></div></div>
+    <div class="dash-prog-txt">Saldo pendiente por recaudar: <b>${fmtCOP(Math.max(0, totPrecio - totRec))}</b></div>
+    ${filas.length ? `<div class="so-scroll" style="margin-top:10px"><table class="so-tabla ls-tabla">
+      <thead><tr>${esTodos ? '<th>Negocio</th>' : ''}<th>Proyecto</th><th class="n">Precio</th><th class="n">Recaudado</th><th class="n">Saldo</th><th>Vencimiento</th><th></th></tr></thead>
+      <tbody>${filas.map(r => `<tr>
+        ${esTodos ? `<td><button type="button" class="pn-lnk" onclick="closeModal();switchProfile('${embAttr(r.pid)}')">${escHtml(r.biz)}</button></td>` : ''}
+        <td class="ls-nom" title="${embAttr(r.m.name)}"><button type="button" class="pn-lnk" onclick="closeModal();${esTodos && r.pid !== profilesData.activeId ? `switchProfile('${embAttr(r.pid)}');goPage('mod_${embAttr(r.m.id)}')` : `goPage('mod_${embAttr(r.m.id)}')`}">${modChip(r.m)}${escHtml(r.m.name)}</button></td>
+        <td class="n"><b>${fmtCOP(r.precio)}</b></td>
+        <td class="n" style="color:var(--green)"><b>${fmtCOP(r.rec)}</b></td>
+        <td class="n">${fmtCOP(r.pend)}</td>
+        <td>${badgeF(r)}</td>
+        <td class="so-ac">${!esTodos || r.pid === profilesData.activeId ? `<button type="button" class="dt-btn" title="Editar precio, recaudo y fecha" onclick="consolidadoEditMod('${embAttr(r.m.id)}')">✏️</button>` : ''}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>` : '<div class="empty-panel">No hay proyectos registrados todavía.</div>'}
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cerrar</button>
+      <button class="btn-confirm" onclick="closeModal();openAddModule()">+ Nuevo proyecto</button>
+    </div>`, 820);
+}
+function consolidadoEditMod(mid) {
+  const m = modPorId(mid); if (!m) return;
+  setModal(`<h3>✏️ Editar cifras · ${escHtml(modTxt(m))}</h3>
+    <div class="modal-field"><label>Precio / Objetivo (COP)</label><input type="text" id="cm-meta" value="${m.meta ? Number(m.meta).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="modal-field"><label>Recaudado directo (COP) <span class="emb-hint">se suma a Ingresos vinculados (${fmtCOP(ingList().filter(i => i.pid === m.id).reduce((s, i) => s + (Number(i.monto) || 0), 0))})</span></label><input type="text" id="cm-rec" value="${m.recaudado ? Number(m.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="cm-fv" value="${embAttr(m.fechaVencimiento || '')}"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="dashConsolidado()">Volver</button>
+      <button class="btn-confirm" onclick="consolidadoGuardarMod('${embAttr(mid)}')">Guardar</button>
+    </div>`, 460);
+  modalFijo(true);
+}
+function consolidadoGuardarMod(mid) {
+  const m = modPorId(mid); if (!m) return;
+  m.meta = parseCOP(document.getElementById('cm-meta').value);
+  m.recaudado = parseCOP(document.getElementById('cm-rec').value);
+  m.fechaVencimiento = document.getElementById('cm-fv').value;
+  saveLocal(); renderSidebar();
+  if (currentPage === 'dashboard') renderDashboard();
+  showToast('💾 Proyecto actualizado');
+  dashConsolidado();
+}
+
+// ── 2. TARJETAS DE TRABAJO DE LOS DIFERENTES NEGOCIOS ──
+function ttList() { ensureDefaults(); return state.tarjetasTrabajo; }
+function ttPerfilVinculado(c) {
+  const ps = (profilesData && profilesData.profiles) || {};
+  if (c.profileId && ps[c.profileId]) return { id: c.profileId, p: ps[c.profileId] };
+  const norm = s => normTxt(s).replace(/[^a-z0-9]/g, '');
+  const cn = norm(c.nombre);
+  if (!cn) return null;
+  for (const id of Object.keys(ps)) {
+    const pn = norm(ps[id].company || '');
+    if (pn && (pn === cn || pn.indexOf(cn) >= 0 || cn.indexOf(pn) >= 0)) return { id, p: ps[id] };
+  }
+  return null;
+}
+function ttCardHtml(c) {
+  const st = TT_ESTADOS[c.estado] || TT_ESTADOS.activo;
+  const pend = (c.tareas || []).filter(t => !t.hecha).length;
+  const hechas = (c.tareas || []).filter(t => t.hecha).length;
+  const vinc = ttPerfilVinculado(c);
+  const esCerrada = c.estado === 'cerrada';
+  const hoy = embToday();
+  const venc = c.vencimiento && c.vencimiento < hoy && !esCerrada;
+  return `<div class="tt-card${esCerrada ? ' tt-cerrada' : ''}" onclick="ttAbrir('${embAttr(c.id)}')">
+    <div class="tt-top">
+      <div class="tt-ic">${ico(c.icono || 'briefcase', 20)}</div>
+      <div class="tt-head">
+        <div class="tt-nom">${escHtml(c.nombre)}</div>
+        <div class="tt-desc">${escHtml(c.desc || c.responsable || 'Tarjeta de trabajo')}</div>
+      </div>
+      <span class="tt-pill ${st.cls}">${escHtml(st.n)}</span>
+    </div>
+    <div class="tt-nums">
+      <div><span>Precio</span><b>${fmtCOP(c.precio || 0)}</b></div>
+      <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(c.recaudado || 0)}</b></div>
+      <div><span>Vence</span><b style="${venc ? 'color:var(--red)' : ''}">${c.vencimiento ? formatDate(c.vencimiento) : '—'}</b></div>
+    </div>
+    <div class="tt-foot">
+      <span>${c.responsable ? '👤 ' + escHtml(c.responsable) + ' · ' : ''}${pend} pend. / ${hechas} hechas</span>
+      ${vinc ? `<span class="tt-link-badge" onclick="event.stopPropagation();switchProfile('${embAttr(vinc.id)}')" title="Cambiar a este negocio en Atocha">🔗 ${escHtml(vinc.p.company || 'Abrir negocio')}</span>` : '<span>Abrir tarjeta ›</span>'}
+    </div>
+  </div>`;
+}
+function dashTarjetasCard() {
+  const l = ttList();
+  const act = l.filter(x => x.estado !== 'cerrada' && x.estado !== 'pausada').length;
+  const cer = l.filter(x => x.estado === 'cerrada').length;
+  const pend = l.reduce((s, x) => s + (x.tareas || []).filter(t => !t.hecha).length, 0);
+  return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('tarjetas')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('tarjetas')}">
+    <div class="stat-label">${ico('briefcase', 15)}<span>Tarjetas de trabajo</span></div>
+    <div class="stat-value" style="color:var(--blue-600)">${l.length}</div>
+    <div class="stat-sub">${act} activas · ${cer} cerrada${cer === 1 ? '' : 's'} · ${pend} tareas</div>
+    <div class="dash-ver">Abrir tarjetas ›</div>
+  </div>`;
+}
+function dashTarjetasSectionHtml() {
+  const l = ttList();
+  return `<div class="section-header" style="margin-top:20px">
+    <div class="section-title">Tarjetas de trabajo · Negocios (${l.length})</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="edit-btn" onclick="goPage('tarjetas')">Ver todas</button>
+      <button type="button" class="add-module-btn" onclick="ttForm('')">+ Nueva tarjeta</button>
+    </div>
+  </div>
+  <div class="tt-grid">${l.map(ttCardHtml).join('')}</div>`;
+}
+let ttFiltro = '';
+function renderTarjetasTrabajo() {
+  const l = ttList();
+  const filt = ttFiltro ? l.filter(c => c.estado === ttFiltro) : l;
+  const totPrecio = l.reduce((s, c) => s + (Number(c.precio) || 0), 0);
+  const totRec = l.reduce((s, c) => s + (Number(c.recaudado) || 0), 0);
+  const totPend = l.reduce((s, c) => s + (c.tareas || []).filter(t => !t.hecha).length, 0);
+  document.getElementById('page-content').innerHTML = `
+    <div class="card so-card">
+      <div class="so-cab">
+        <div>
+          <div class="card-title" style="margin:0">💼 Tarjetas de trabajo de los negocios <span class="plan-n">${l.length}</span></div>
+          <div class="so-sub">Gestión operativa de cada unidad de negocio: tareas, precios, recaudo, fechas de vencimiento, enlaces y bitácora.</div>
+        </div>
+        <div class="so-btns">
+          <button type="button" class="btn-add" onclick="ttForm('')">+ Nueva tarjeta</button>
+        </div>
+      </div>
+      <div class="dash-resumen dash-resumen4">
+        <div><span>Total negocios</span><b>${l.length}</b></div>
+        <div><span>Precio acumulado</span><b style="color:var(--blue-600)">${fmtCOP(totPrecio)}</b></div>
+        <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(totRec)}</b></div>
+        <div><span>Tareas pendientes</span><b style="color:var(--orange)">${totPend}</b></div>
+      </div>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn ${ttFiltro === '' ? 'active' : ''}" onclick="ttFiltro='';renderTarjetasTrabajo()">Todas (${l.length})</button>
+        ${Object.keys(TT_ESTADOS).map(k => {
+          const n = l.filter(c => c.estado === k).length;
+          return `<button type="button" class="filter-btn ${ttFiltro === k ? 'active' : ''}" onclick="ttFiltro='${k}';renderTarjetasTrabajo()">${TT_ESTADOS[k].n} (${n})</button>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="tt-grid">${filt.length ? filt.map(ttCardHtml).join('') : '<div class="empty-panel" style="grid-column:1/-1">No hay tarjetas en este estado.</div>'}</div>`;
+}
+function ttAbrir(id) {
+  const c = ttList().find(x => x.id === id); if (!c) return;
+  const st = TT_ESTADOS[c.estado] || TT_ESTADOS.activo;
+  const vinc = ttPerfilVinculado(c);
+  const tid = embAttr(c.id);
+  const tareas = (c.tareas || []).slice().sort((a, b) => (a.hecha - b.hecha) || String(a.fecha || '9999').localeCompare(String(b.fecha || '9999')));
+  const hoy = embToday();
+  setModal(`<div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px">
+      <div class="tt-ic">${ico(c.icono || 'briefcase', 22)}</div>
+      <div style="flex:1;min-width:0">
+        <h3 style="margin:0 0 4px">${escHtml(c.nombre)}</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tt-pill ${st.cls}">${escHtml(st.n)}</span>
+          ${c.responsable ? `<span class="pn-tag">👤 ${escHtml(c.responsable)}</span>` : ''}
+          ${vinc ? `<button type="button" class="edit-btn" style="padding:3px 10px;font-size:12px" onclick="closeModal();switchProfile('${embAttr(vinc.id)}')">🔗 Abrir perfil: ${escHtml(vinc.p.company || 'Negocio')}</button>` : ''}
+        </div>
+      </div>
+      <button type="button" class="edit-btn" onclick="ttForm('${tid}')">✏️ Editar</button>
+    </div>
+    ${c.desc ? `<p class="so-sub" style="margin-bottom:12px">${escHtml(c.desc)}</p>` : ''}
+    <div class="dash-resumen dash-resumen4">
+      <div><span>Precio / Meta</span><b style="color:var(--blue-600)">${fmtCOP(c.precio || 0)}</b></div>
+      <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(c.recaudado || 0)}</b></div>
+      <div><span>Pendiente</span><b>${fmtCOP(Math.max(0, (Number(c.precio) || 0) - (Number(c.recaudado) || 0)))}</b></div>
+      <div><span>Vencimiento</span><b style="${c.vencimiento && c.vencimiento < hoy && c.estado !== 'cerrada' ? 'color:var(--red)' : ''}">${c.vencimiento ? formatDate(c.vencimiento) : 'Sin fecha'}</b></div>
+    </div>
+    <div class="pn-cols">
+      <div>
+        <div class="pn-h">Tareas de trabajo (${tareas.filter(t => !t.hecha).length} pend.)</div>
+        ${tareas.length ? tareas.map(t => `<div class="pn-t${t.hecha ? ' hecha' : ''}">
+          <input type="checkbox" ${t.hecha ? 'checked' : ''} onchange="ttTareaToggle('${tid}','${embAttr(t.id)}')">
+          <span class="pn-tx">${escHtml(t.texto)}</span>
+          ${t.fecha ? `<small style="${!t.hecha && t.fecha < hoy ? 'color:var(--red);font-weight:700' : ''}">${formatDate(t.fecha)}</small>` : ''}
+          <button type="button" class="pn-x" onclick="ttTareaDel('${tid}','${embAttr(t.id)}')">×</button>
+        </div>`).join('') : '<div class="so-sub" style="padding:6px 0">Sin tareas todavía.</div>'}
+        <div class="pn-form">
+          <input type="text" id="tt-tn" placeholder="Nueva tarea…" maxlength="160" onkeydown="if(event.key==='Enter')ttTareaAdd('${tid}')">
+          <input type="date" id="tt-td">
+          <button type="button" class="btn-add" onclick="ttTareaAdd('${tid}')">+ Tarea</button>
+        </div>
+      </div>
+      <div>
+        <div class="pn-h">Bitácora de trabajo (${(c.bitacora || []).length})</div>
+        <div style="max-height:190px;overflow:auto">
+          ${(c.bitacora || []).length ? c.bitacora.slice(0, 15).map(b => `<div class="pn-b"><span>${pnFechaHora(b.f)}</span> ${escHtml(b.t)}</div>`).join('') : '<div class="so-sub">Sin novedades todavía.</div>'}
+        </div>
+        <div class="pn-form">
+          <input type="text" id="tt-bn" placeholder="Anotar avance o gestión…" maxlength="300" onkeydown="if(event.key==='Enter')ttBitAdd('${tid}')">
+          <button type="button" class="btn-add" onclick="ttBitAdd('${tid}')">Anotar</button>
+        </div>
+      </div>
+    </div>
+    <div class="pn-h">Enlaces (${(c.enlaces || []).length})</div>
+    ${(c.enlaces || []).map(e => {
+      const u = embUrlSegura(e.url);
+      return `<div class="pn-e">${u ? `<a href="${embAttr(u)}" target="_blank" rel="noopener noreferrer">🔗 ${escHtml(e.t || u)}</a>` : `<span>${escHtml(e.t || e.url)}</span>`}<button type="button" class="pn-x" onclick="ttEnlDel('${tid}','${embAttr(e.id)}')">×</button></div>`;
+    }).join('')}
+    <div class="pn-form">
+      <input type="text" id="tt-et" placeholder="Nombre del enlace" maxlength="60">
+      <input type="text" id="tt-eu" placeholder="https://…" maxlength="400" onkeydown="if(event.key==='Enter')ttEnlAdd('${tid}')">
+      <button type="button" class="btn-add" onclick="ttEnlAdd('${tid}')">+ Enlace</button>
+    </div>
+    <div class="pn-h">Notas generales</div>
+    <textarea class="pn-notas" rows="3" maxlength="5000" placeholder="Notas, acuerdos, pendientes clave…" onchange="ttNotasGuardar('${tid}',this.value)">${escHtml(c.notas || '')}</textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cerrar</button>
+    </div>`, 760);
+  modalFijo(true);
+}
+function ttForm(id) {
+  const c = id ? ttList().find(x => x.id === id) : null;
+  const ps = (profilesData && profilesData.profiles) || {};
+  const profOpts = Object.keys(ps).map(pid => `<option value="${embAttr(pid)}"${c && c.profileId === pid ? ' selected' : ''}>${escHtml(ps[pid].company || pid)}</option>`).join('');
+  const icSel = (c && c.icono) || 'briefcase';
+  setModal(`<h3>${c ? 'Editar tarjeta de trabajo' : 'Nueva tarjeta de trabajo'}</h3>
+    <div class="modal-field"><label>Nombre del negocio</label><input type="text" id="ttf-nom" value="${embAttr(c ? c.nombre : '')}" placeholder="Ej: SMART SUPPLY" autocomplete="off"></div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Estado</label><select id="ttf-est">${Object.keys(TT_ESTADOS).map(k => `<option value="${k}"${(c ? c.estado : 'activo') === k ? ' selected' : ''}>${TT_ESTADOS[k].n}</option>`).join('')}</select></div>
+      <div class="modal-field"><label>Responsable</label><input type="text" id="ttf-resp" value="${embAttr(c ? c.responsable || '' : '')}" placeholder="Nombre del responsable"></div>
+    </div>
+    <div class="modal-field"><label>Descripción</label><input type="text" id="ttf-desc" value="${embAttr(c ? c.desc || '' : '')}" placeholder="Resumen operativo"></div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Precio / Meta (COP)</label><input type="text" id="ttf-pre" value="${c && c.precio ? Number(c.precio).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Recaudado (COP)</label><input type="text" id="ttf-rec" value="${c && c.recaudado ? Number(c.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="ttf-ven" value="${embAttr(c ? c.vencimiento || '' : '')}"></div>
+      <div class="modal-field"><label>Vincular a perfil Atocha (opcional)</label><select id="ttf-prof"><option value="">Detectar automáticamente / ninguno</option>${profOpts}</select></div>
+    </div>
+    <div class="modal-field"><label>Ícono</label><select id="ttf-ico">${ICON_KEYS.map(k => `<option value="${k}"${icSel === k ? ' selected' : ''}>${k}</option>`).join('')}</select></div>
+    ${c ? `<button type="button" onclick="ttEliminar('${embAttr(c.id)}')" style="width:100%;padding:10px;background:#FEE2E2;color:var(--red);border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">🗑 Eliminar tarjeta</button>` : ''}
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="${c ? `ttAbrir('${embAttr(c.id)}')` : 'closeModal()'}">Cancelar</button>
+      <button class="btn-confirm" onclick="ttGuardar('${embAttr(c ? c.id : '')}')">Guardar</button>
+    </div>`, 560);
+  modalFijo(true);
+}
+function ttGuardar(id) {
+  const nombre = document.getElementById('ttf-nom').value.trim();
+  if (!nombre) { showToast('⚠️ Escribe el nombre de la tarjeta'); return; }
+  const data = {
+    nombre,
+    estado: TT_ESTADOS[document.getElementById('ttf-est').value] ? document.getElementById('ttf-est').value : 'activo',
+    responsable: document.getElementById('ttf-resp').value.trim(),
+    desc: document.getElementById('ttf-desc').value.trim(),
+    precio: parseCOP(document.getElementById('ttf-pre').value),
+    recaudado: parseCOP(document.getElementById('ttf-rec').value),
+    vencimiento: document.getElementById('ttf-ven').value,
+    profileId: document.getElementById('ttf-prof').value,
+    icono: document.getElementById('ttf-ico').value || 'briefcase'
+  };
+  let targetId = id;
+  if (id) {
+    const c = ttList().find(x => x.id === id);
+    if (c) Object.assign(c, data);
+  } else {
+    targetId = 'tt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+    ttList().push(Object.assign({ id: targetId, notas: '', tareas: [], bitacora: [], enlaces: [] }, data));
+  }
+  saveLocal();
+  if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'tarjetas') renderTarjetasTrabajo();
+  showToast('💾 Tarjeta guardada');
+  ttAbrir(targetId);
+}
+function ttEliminar(id) {
+  if (!confirm('¿Eliminar esta tarjeta de trabajo?')) return;
+  state.tarjetasTrabajo = ttList().filter(x => x.id !== id);
+  closeModal(); saveLocal();
+  if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'tarjetas') renderTarjetasTrabajo();
+  showToast('🗑 Tarjeta eliminada');
+}
+function ttTareaAdd(id) {
+  const c = ttList().find(x => x.id === id), inp = document.getElementById('tt-tn'); if (!c || !inp) return;
+  const texto = inp.value.trim(); if (!texto) { showToast('Escribe la tarea'); return; }
+  const fecha = (document.getElementById('tt-td') || {}).value || '';
+  c.tareas.push({ id: embId('tt'), texto, fecha, hecha: false });
+  c.bitacora.unshift({ id: embId('b'), f: new Date().toISOString(), t: 'Nueva tarea: ' + texto });
+  saveLocal(); if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'tarjetas') renderTarjetasTrabajo();
+  ttAbrir(id);
+}
+function ttTareaToggle(id, tid) {
+  const c = ttList().find(x => x.id === id), t = c && c.tareas.find(x => x.id === tid); if (!t) return;
+  t.hecha = !t.hecha;
+  c.bitacora.unshift({ id: embId('b'), f: new Date().toISOString(), t: (t.hecha ? '✔ Cumplida: ' : '↩ Reabierta: ') + t.texto });
+  saveLocal(); if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'tarjetas') renderTarjetasTrabajo();
+  ttAbrir(id);
+}
+function ttTareaDel(id, tid) {
+  const c = ttList().find(x => x.id === id); if (!c) return;
+  c.tareas = c.tareas.filter(x => x.id !== tid);
+  saveLocal(); if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'tarjetas') renderTarjetasTrabajo();
+  ttAbrir(id);
+}
+function ttBitAdd(id) {
+  const c = ttList().find(x => x.id === id), inp = document.getElementById('tt-bn'); if (!c || !inp) return;
+  const t = inp.value.trim(); if (!t) return;
+  c.bitacora.unshift({ id: embId('b'), f: new Date().toISOString(), t });
+  if (c.bitacora.length > 100) c.bitacora.length = 100;
+  saveLocal(); ttAbrir(id);
+}
+function ttEnlAdd(id) {
+  const c = ttList().find(x => x.id === id); if (!c) return;
+  let u = (document.getElementById('tt-eu').value || '').trim();
+  const t = (document.getElementById('tt-et').value || '').trim();
+  if (!u) { showToast('Pega el enlace'); return; }
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  const ok = embUrlSegura(u); if (!ok) { showToast('⚠️ Enlace inválido'); return; }
+  c.enlaces.push({ id: embId('e'), t: t || ok.replace(/^https?:\/\//i, '').slice(0, 60), url: ok });
+  saveLocal(); ttAbrir(id);
+}
+function ttEnlDel(id, eid) {
+  const c = ttList().find(x => x.id === id); if (!c) return;
+  c.enlaces = c.enlaces.filter(x => x.id !== eid);
+  saveLocal(); ttAbrir(id);
+}
+function ttNotasGuardar(id, v) {
+  const c = ttList().find(x => x.id === id); if (!c) return;
+  c.notas = String(v || '').slice(0, 5000);
+  saveLocal();
+}
+
+// ── 3. NEGOCIOS: LISTA 1 AL 200 (PRIMERA FASE) + DASHBOARD TOP 12 ──
+function negList() { ensureDefaults(); return state.negocios200; }
+function negScore(n) {
+  let sc = n.importante ? 100000 : 0;
+  sc += { activo: 5000, gestion: 4000, prospecto: 2500, pausado: 500, sin_iniciar: 0 }[n.estado] || 0;
+  sc += (n.gestiones ? n.gestiones.length * 120 : 0) + (n.tareas ? n.tareas.length * 40 : 0);
+  if (Number(n.recaudado) > 0) sc += 800;
+  if (Number(n.precio) > 0) sc += 400;
+  if ((n.nombre || '').trim()) sc += 300;
+  return sc;
+}
+function negTop12() {
+  return negList().slice().sort((a, b) => (negScore(b) - negScore(a)) || (a.num - b.num)).slice(0, 12);
+}
+function negCardTopHtml(n) {
+  const st = NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar;
+  const numS = '#' + String(n.num).padStart(3, '0');
+  const nom = (n.nombre || '').trim();
+  const gest = (n.gestiones || []).length + (n.tareas || []).length;
+  return `<div class="neg-top-card${n.importante ? ' imp' : ''}" onclick="negAbrir(${n.num})">
+    <div class="neg-top-h">
+      <span class="neg-num">${numS}</span>
+      <span class="neg-top-nom${nom ? '' : ' vacio'}" title="${embAttr(nom || 'Negocio ' + n.num)}">${escHtml(nom || 'Negocio ' + numS)}</span>
+      <button type="button" class="neg-star${n.importante ? ' on' : ''}" title="${n.importante ? 'Quitar de Top 12' : 'Fijar en Top 12'}" onclick="event.stopPropagation();negToggleImp(${n.num})">${n.importante ? '★' : '☆'}</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+      <span class="neg-st ${st.cls}">${st.n}</span>
+      <span style="font-size:11px;color:var(--gray-400)">${n.rubro ? escHtml(n.rubro) : 'Primera fase'}</span>
+    </div>
+    <div class="tt-nums">
+      <div><span>Precio</span><b>${fmtCOP(n.precio || 0)}</b></div>
+      <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(n.recaudado || 0)}</b></div>
+      <div><span>Gestiones</span><b>${gest}</b></div>
+    </div>
+    <div class="tt-foot">
+      <span>${n.vendedora ? '👤 ' + escHtml(n.vendedora) : (n.contacto ? '📞 ' + escHtml(n.contacto) : 'Toca para gestionar')}</span>
+      <span>${n.vencimiento ? '📅 ' + formatDate(n.vencimiento) : 'Abrir ›'}</span>
+    </div>
+  </div>`;
+}
+function dashNegociosCard() {
+  const l = negList();
+  const nombrados = l.filter(n => (n.nombre || '').trim()).length;
+  const gestionados = l.filter(n => n.estado === 'gestion' || n.estado === 'activo' || (n.gestiones || []).length > 0).length;
+  const rec = l.reduce((s, n) => s + (Number(n.recaudado) || 0), 0);
+  return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('negocios')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('negocios')}">
+    <div class="stat-label">${ico('store', 15)}<span>NEGOCIOS</span></div>
+    <div class="stat-value" style="color:var(--blue-600)">1–200</div>
+    <div class="stat-sub">${nombrados} con nombre · ${gestionados} gestionados · Top 12${rec ? ' · ' + fmtCOP(rec) : ''}</div>
+    <div class="dash-ver">Abrir 1–200 y Top 12 ›</div>
+  </div>`;
+}
+function dashTop12NegociosSectionHtml() {
+  const top = negTop12();
+  return `<div class="section-header" style="margin-top:8px">
+    <div class="section-title">Top 12 Negocios · Más importantes o gestionados</div>
+    <button type="button" class="edit-btn" onclick="goPage('negocios')">Ver lista completa 1–200 →</button>
+  </div>
+  <div class="neg-top12-grid">${top.map(negCardTopHtml).join('')}</div>`;
+}
+let negF = { q: '', est: '' };
+function negFiltrados() {
+  const q = normTxt(negF.q);
+  return negList().filter(n => {
+    if (negF.est === 'con_nombre' && !(n.nombre || '').trim()) return false;
+    else if (negF.est === 'sin_nombre' && (n.nombre || '').trim()) return false;
+    else if (negF.est === 'imp' && !n.importante) return false;
+    else if (negF.est === 'venc' && !n.vencimiento) return false;
+    else if (negF.est && ['con_nombre', 'sin_nombre', 'imp', 'venc'].indexOf(negF.est) < 0 && n.estado !== negF.est) return false;
+    if (q) {
+      const txt = normTxt([n.num, '#' + n.num, String(n.num).padStart(3, '0'), n.nombre, n.rubro, n.contacto, n.ciudad, n.vendedora, (NEG_ESTADOS[n.estado] || {}).n].join(' '));
+      if (txt.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+function negPintarLista() {
+  const el = document.getElementById('neg-lista-wrap'); if (!el) return;
+  const filas = negFiltrados();
+  if (!filas.length) { el.innerHTML = '<div class="empty-panel">Ningún negocio coincide con el filtro.</div>'; return; }
+  el.innerHTML = `<div class="so-scroll"><table class="so-tabla ls-tabla">
+    <thead><tr><th>N°</th><th>★</th><th>Nombre del negocio</th><th>Estado</th><th>Contacto / Ciudad</th><th>Vendedora</th><th class="n">Precio</th><th class="n">Recaudado</th><th>Vencimiento</th><th class="n">Gest.</th></tr></thead>
+    <tbody>${filas.map(n => {
+      const st = NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar;
+      const nom = (n.nombre || '').trim();
+      const gest = (n.gestiones || []).length + (n.tareas || []).length;
+      return `<tr class="neg-row-click" onclick="negAbrir(${n.num})">
+        <td><span class="neg-num">#${String(n.num).padStart(3, '0')}</span></td>
+        <td><button type="button" class="neg-star${n.importante ? ' on' : ''}" onclick="event.stopPropagation();negToggleImp(${n.num})" title="Importante Top 12">${n.importante ? '★' : '☆'}</button></td>
+        <td class="ls-nom">${nom ? `<b>${escHtml(nom)}</b>` : `<span class="so-mut">Negocio #${String(n.num).padStart(3, '0')} (clic para nombrar)</span>`}${n.rubro ? `<div style="font-size:11px;color:var(--gray-400)">${escHtml(n.rubro)}</div>` : ''}</td>
+        <td><span class="neg-st ${st.cls}">${st.n}</span></td>
+        <td>${escHtml([n.contacto, n.ciudad].filter(Boolean).join(' · ') || '—')}</td>
+        <td>${escHtml(n.vendedora || '—')}</td>
+        <td class="n">${fmtCOP(n.precio || 0)}</td>
+        <td class="n" style="color:var(--green)"><b>${fmtCOP(n.recaudado || 0)}</b></td>
+        <td>${n.vencimiento ? formatDate(n.vencimiento) : '—'}</td>
+        <td class="n">${gest}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div><div class="so-total">Mostrando ${filas.length} de 200 negocios · Primera fase</div>`;
+}
+function renderNegociosPage() {
+  const l = negList(), top = negTop12();
+  const nombrados = l.filter(n => (n.nombre || '').trim()).length;
+  const activos = l.filter(n => n.estado === 'activo' || n.estado === 'gestion').length;
+  const totPre = l.reduce((s, n) => s + (Number(n.precio) || 0), 0);
+  const totRec = l.reduce((s, n) => s + (Number(n.recaudado) || 0), 0);
+  document.getElementById('page-content').innerHTML = `
+    <div class="card so-card">
+      <div class="so-cab">
+        <div>
+          <div class="card-title" style="margin:0">🏪 NEGOCIOS · Primera Fase (1 al 200)</div>
+          <div class="so-sub">Dashboard de los 12 negocios más importantes o gestionados y listado numerado del 1 al 200. Haz clic en cualquiera para abrir su tarjeta.</div>
+        </div>
+        <div class="so-btns">
+          <button type="button" class="edit-btn" onclick="negImportarAbrir()">📋 Cargar nombres en bloque</button>
+          <button type="button" class="edit-btn" onclick="negExportarCsv()">📥 Exportar CSV</button>
+        </div>
+      </div>
+      <div class="dash-resumen dash-resumen4">
+        <div><span>Total Fase 1</span><b>200 negocios</b></div>
+        <div><span>Con nombre / Activos</span><b>${nombrados} / ${activos}</b></div>
+        <div><span>Precio total</span><b style="color:var(--blue-600)">${fmtCOP(totPre)}</b></div>
+        <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(totRec)}</b></div>
+      </div>
+    </div>
+    <div class="section-header" style="margin-top:8px">
+      <div class="section-title">⭐ Dashboard · 12 Negocios más importantes o gestionados</div>
+    </div>
+    <div class="neg-top12-grid">${top.map(negCardTopHtml).join('')}</div>
+    <div class="card so-card">
+      <div class="so-cab" style="margin-bottom:10px">
+        <div><div class="card-title" style="margin:0">Listado numerado 1 al 200 · Primera fase</div></div>
+      </div>
+      <div class="so-filtros">
+        <input type="text" id="neg-q" placeholder="Buscar por número (1-200), nombre, rubro, ciudad o vendedora…" value="${embAttr(negF.q)}" oninput="negF.q=this.value;negPintarLista()">
+        <select onchange="negF.est=this.value;negPintarLista()">
+          <option value="">Todos (1–200)</option>
+          <option value="con_nombre"${negF.est === 'con_nombre' ? ' selected' : ''}>Con nombre registrado</option>
+          <option value="sin_nombre"${negF.est === 'sin_nombre' ? ' selected' : ''}>Sin nombre aún</option>
+          <option value="imp"${negF.est === 'imp' ? ' selected' : ''}>⭐ Marcados importantes</option>
+          <option value="venc"${negF.est === 'venc' ? ' selected' : ''}>Con fecha de vencimiento</option>
+          ${Object.keys(NEG_ESTADOS).map(k => `<option value="${k}"${negF.est === k ? ' selected' : ''}>${NEG_ESTADOS[k].n}</option>`).join('')}
+        </select>
+      </div>
+      <div id="neg-lista-wrap"></div>
+    </div>`;
+  negPintarLista();
+}
+function negToggleImp(num) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  n.importante = !n.importante;
+  saveLocal();
+  if (currentPage === 'negocios') renderNegociosPage();
+  else if (currentPage === 'dashboard') renderDashboard();
+  showToast(n.importante ? '⭐ Marcado en Top 12' : 'Quitado de favoritos');
+}
+function negAbrir(num) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  const numS = '#' + String(n.num).padStart(3, '0');
+  const vendOpts = vgList().map(v => `<option value="${embAttr(v.nombre)}">`).join('');
+  const wa = embWa(n.telefono);
+  const tareas = (n.tareas || []).slice().sort((a, b) => a.hecha - b.hecha);
+  setModal(`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        <span class="neg-num" style="font-size:13px;padding:4px 10px">${numS}</span>
+        <h3 style="margin:0;overflow-wrap:anywhere">${escHtml((n.nombre || '').trim() || 'Negocio ' + numS)}</h3>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;cursor:pointer">
+        <input type="checkbox" id="nf-imp"${n.importante ? ' checked' : ''}> ⭐ Top 12
+      </label>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Nombre del negocio</label><input type="text" id="nf-nom" value="${embAttr(n.nombre || '')}" placeholder="Nombre comercial del negocio" autocomplete="off"></div>
+      <div class="modal-field"><label>Estado</label><select id="nf-est">${Object.keys(NEG_ESTADOS).map(k => `<option value="${k}"${n.estado === k ? ' selected' : ''}>${NEG_ESTADOS[k].n}</option>`).join('')}</select></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Categoría / Rubro</label><input type="text" id="nf-rubro" value="${embAttr(n.rubro || '')}" placeholder="Ej: Restaurante, Tienda, Hotel"></div>
+      <div class="modal-field"><label>Ciudad / Zona</label><input type="text" id="nf-ciu" value="${embAttr(n.ciudad || '')}" placeholder="Ej: Bogotá"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Contacto</label><input type="text" id="nf-con" value="${embAttr(n.contacto || '')}" placeholder="Persona de contacto"></div>
+      <div class="modal-field"><label>Teléfono / WhatsApp ${wa ? `<a class="pn-qlink" href="${embAttr(wa)}" target="_blank" rel="noopener noreferrer">💬 Abrir</a>` : ''}</label><input type="text" id="nf-tel" value="${embAttr(n.telefono || '')}" placeholder="3001234567"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Correo</label><input type="email" id="nf-mail" value="${embAttr(n.email || '')}" placeholder="correo@negocio.com"></div>
+      <div class="modal-field"><label>Vendedora asignada</label><input type="text" id="nf-vend" list="nf-vends" value="${embAttr(n.vendedora || '')}" placeholder="Nombre de vendedora"><datalist id="nf-vends">${vendOpts}</datalist></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Precio / Valor (COP)</label><input type="text" id="nf-pre" value="${n.precio ? Number(n.precio).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Recaudado (COP)</label><input type="text" id="nf-rec" value="${n.recaudado ? Number(n.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="nf-ven" value="${embAttr(n.vencimiento || '')}"></div>
+      <div class="modal-field"><label>Notas rápidas</label><input type="text" id="nf-not" value="${embAttr(n.notas || '')}" placeholder="Observaciones clave"></div>
+    </div>
+    <div class="modal-actions" style="margin-top:6px;margin-bottom:12px">
+      <button class="btn-cancel" onclick="closeModal()">Cerrar</button>
+      <button class="btn-confirm" onclick="negGuardar(${n.num},true)">Guardar datos</button>
+    </div>
+    <div class="pn-cols" style="border-top:1px solid var(--gray-200);padding-top:12px">
+      <div>
+        <div class="pn-h">Tareas del negocio (${tareas.filter(t => !t.hecha).length} pend.)</div>
+        ${tareas.length ? tareas.map(t => `<div class="pn-t${t.hecha ? ' hecha' : ''}">
+          <input type="checkbox" ${t.hecha ? 'checked' : ''} onchange="negTareaToggle(${n.num},'${embAttr(t.id)}')">
+          <span class="pn-tx">${escHtml(t.texto)}</span>
+          <button type="button" class="pn-x" onclick="negTareaDel(${n.num},'${embAttr(t.id)}')">×</button>
+        </div>`).join('') : '<div class="so-sub">Sin tareas todavía.</div>'}
+        <div class="pn-form">
+          <input type="text" id="neg-tn" placeholder="Nueva tarea…" maxlength="160" onkeydown="if(event.key==='Enter'){event.preventDefault();negTareaAdd(${n.num});}">
+          <button type="button" class="btn-add" onclick="negTareaAdd(${n.num})">+ Tarea</button>
+        </div>
+      </div>
+      <div>
+        <div class="pn-h">Historial de gestiones (${(n.gestiones || []).length})</div>
+        <div style="max-height:150px;overflow:auto">
+          ${(n.gestiones || []).length ? n.gestiones.slice(0, 12).map(g => `<div class="pn-b"><span>${pnFechaHora(g.f)}</span> ${escHtml(g.t)}</div>`).join('') : '<div class="so-sub">Sin gestiones registradas.</div>'}
+        </div>
+        <div class="pn-form">
+          <input type="text" id="neg-gn" placeholder="Registrar llamada, visita o gestión…" maxlength="250" onkeydown="if(event.key==='Enter'){event.preventDefault();negGestAdd(${n.num});}">
+          <button type="button" class="btn-add" onclick="negGestAdd(${n.num})">Anotar</button>
+        </div>
+      </div>
+    </div>`, 760);
+  modalFijo(true);
+}
+function negGuardar(num, cerrarAlFinal) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  n.nombre = document.getElementById('nf-nom').value.trim();
+  n.estado = NEG_ESTADOS[document.getElementById('nf-est').value] ? document.getElementById('nf-est').value : 'sin_iniciar';
+  n.rubro = document.getElementById('nf-rubro').value.trim();
+  n.ciudad = document.getElementById('nf-ciu').value.trim();
+  n.contacto = document.getElementById('nf-con').value.trim();
+  n.telefono = document.getElementById('nf-tel').value.trim();
+  n.email = document.getElementById('nf-mail').value.trim();
+  n.vendedora = document.getElementById('nf-vend').value.trim();
+  n.precio = parseCOP(document.getElementById('nf-pre').value);
+  n.recaudado = parseCOP(document.getElementById('nf-rec').value);
+  n.vencimiento = document.getElementById('nf-ven').value;
+  n.notas = document.getElementById('nf-not').value.trim();
+  n.importante = !!document.getElementById('nf-imp').checked;
+  saveLocal();
+  if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard();
+  showToast('💾 Negocio #' + String(num).padStart(3, '0') + ' guardado');
+  if (cerrarAlFinal) closeModal();
+}
+function negTareaAdd(num) {
+  const n = negList().find(x => x.num === Number(num)), inp = document.getElementById('neg-tn'); if (!n || !inp) return;
+  const texto = inp.value.trim(); if (!texto) return;
+  n.tareas.push({ id: embId('nt'), texto, hecha: false });
+  n.gestiones.unshift({ id: embId('ng'), f: new Date().toISOString(), t: 'Tarea: ' + texto });
+  if (n.estado === 'sin_iniciar') n.estado = 'gestion';
+  saveLocal(); if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard();
+  negAbrir(num);
+}
+function negTareaToggle(num, tid) {
+  const n = negList().find(x => x.num === Number(num)), t = n && n.tareas.find(x => x.id === tid); if (!t) return;
+  t.hecha = !t.hecha;
+  n.gestiones.unshift({ id: embId('ng'), f: new Date().toISOString(), t: (t.hecha ? '✔ Hecha: ' : '↩ Reabierta: ') + t.texto });
+  saveLocal(); if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard();
+  negAbrir(num);
+}
+function negTareaDel(num, tid) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  n.tareas = n.tareas.filter(x => x.id !== tid);
+  saveLocal(); negAbrir(num);
+}
+function negGestAdd(num) {
+  const n = negList().find(x => x.num === Number(num)), inp = document.getElementById('neg-gn'); if (!n || !inp) return;
+  const t = inp.value.trim(); if (!t) return;
+  n.gestiones.unshift({ id: embId('ng'), f: new Date().toISOString(), t });
+  if (n.estado === 'sin_iniciar') n.estado = 'gestion';
+  saveLocal(); if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard();
+  negAbrir(num);
+}
+function negImportarAbrir() {
+  setModal(`<h3>📋 Cargar nombres en bloque (1–200)</h3>
+    <p class="so-sub" style="margin-bottom:10px">Pega un nombre de negocio por línea (o formato <code>1. Nombre</code>). Se guardarán del número inicial hacia adelante sin borrar tareas ni montos existentes.</p>
+    <div class="modal-field"><label>Empezar desde el número (1–200)</label><input type="number" id="ni-desde" min="1" max="200" value="1"></div>
+    <div class="modal-field"><label>Lista de nombres (uno por línea)</label><textarea id="ni-lista" rows="9" placeholder="Restaurante El Sabor&#10;Hotel Centro&#10;Ferretería Norte"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="negImportarGuardar()">Aplicar nombres</button>
+    </div>`, 560);
+  modalFijo(true);
+}
+function negImportarGuardar() {
+  const desde = Math.max(1, Math.min(200, parseInt(document.getElementById('ni-desde').value, 10) || 1));
+  const lineas = document.getElementById('ni-lista').value.split(/\r?\n/).map(s => s.replace(/^\s*\d{1,3}[\.\)\-:\s]+/, '').trim()).filter(Boolean);
+  if (!lineas.length) { showToast('⚠️ Escribe al menos un nombre'); return; }
+  const l = negList();
+  let n = 0;
+  lineas.forEach((nom, idx) => {
+    const num = desde + idx;
+    if (num > 200) return;
+    const item = l.find(x => x.num === num);
+    if (item) { item.nombre = nom; n++; }
+  });
+  saveLocal(); closeModal(); renderNegociosPage();
+  showToast('✅ ' + n + ' nombres actualizados en Primera Fase');
+}
+function negExportarCsv() {
+  const filas = negList().map(n => [
+    '#' + String(n.num).padStart(3, '0'), n.fase || 'Primera fase', n.nombre || '', (NEG_ESTADOS[n.estado] || {}).n || '',
+    n.importante ? 'Sí' : 'No', n.rubro || '', n.ciudad || '', n.contacto || '', n.telefono || '', n.vendedora || '',
+    n.precio || 0, n.recaudado || 0, n.vencimiento || '', (n.gestiones || []).length
+  ]);
+  extDescargarCsv(`negocios_fase1_1_200_${embToday()}.csv`, ['N°', 'Fase', 'Nombre', 'Estado', 'Top 12', 'Rubro', 'Ciudad', 'Contacto', 'Teléfono', 'Vendedora', 'Precio', 'Recaudado', 'Vencimiento', 'Gestiones'], filas);
+}
+
+// ── 4. GESTIÓN DE VENDEDORAS DE GOMART ──
+function vgList() { ensureDefaults(); return state.vendedorasGomart; }
+function vgTotales(v) {
+  const ventas = Array.isArray(v.ventas) ? v.ventas : [];
+  const logMonto = ventas.reduce((s, x) => s + (Number(x.monto) || 0), 0);
+  const logRec = ventas.reduce((s, x) => s + (Number(x.recaudado) || 0), 0);
+  const ventasTotal = Math.max(Number(v.ventasBase) || 0, 0) + logMonto;
+  const recaudadoTotal = Math.max(Number(v.recaudadoBase) || 0, 0) + logRec;
+  const pct = Number(v.comisionPct) || 0;
+  const comision = Math.round(recaudadoTotal * pct / 100);
+  return { ventasTotal, recaudadoTotal, comision, cantidad: ventas.length };
+}
+function dashVendedorasCard() {
+  const l = vgList();
+  const act = l.filter(v => v.estado === 'activa').length;
+  const totV = l.reduce((s, v) => s + vgTotales(v).ventasTotal, 0);
+  const totC = l.reduce((s, v) => s + vgTotales(v).comision, 0);
+  return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('vendedoras')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('vendedoras')}">
+    <div class="stat-label">${ico('users', 15)}<span>Vendedoras GoMart</span></div>
+    <div class="stat-value" style="color:var(--blue-600)">${act}<span style="font-size:14px;color:var(--gray-400);font-weight:600"> / ${l.length}</span></div>
+    <div class="stat-sub">Ventas: ${fmtCOP(totV)} · Com.: ${fmtCOP(totC)}</div>
+    <div class="dash-ver">Gestionar vendedoras ›</div>
+  </div>`;
+}
+let vgFiltro = '';
+function renderVendedorasPage() {
+  const l = vgList();
+  const filt = vgFiltro ? l.filter(v => v.estado === vgFiltro) : l;
+  const act = l.filter(v => v.estado === 'activa').length;
+  const totMeta = l.reduce((s, v) => s + (Number(v.meta) || 0), 0);
+  const totVentas = l.reduce((s, v) => s + vgTotales(v).ventasTotal, 0);
+  const totRec = l.reduce((s, v) => s + vgTotales(v).recaudadoTotal, 0);
+  const totCom = l.reduce((s, v) => s + vgTotales(v).comision, 0);
+  document.getElementById('page-content').innerHTML = `
+    <div class="card so-card">
+      <div class="so-cab">
+        <div>
+          <div class="card-title" style="margin:0">👩‍💼 Gestión de Vendedoras GoMart <span class="plan-n">${l.length}</span></div>
+          <div class="so-sub">Control de equipo comercial: metas mensuales, ventas cerradas, recaudo, comisiones y negocios asignados.</div>
+        </div>
+        <div class="so-btns">
+          <button type="button" class="edit-btn" onclick="vgExportarCsv()">📥 Exportar CSV</button>
+          <button type="button" class="btn-add" onclick="vgForm('')">+ Nueva vendedora</button>
+        </div>
+      </div>
+      <div class="dash-resumen dash-resumen4">
+        <div><span>Activas / Total</span><b>${act} / ${l.length}</b></div>
+        <div><span>Meta grupal</span><b>${fmtCOP(totMeta)}</b></div>
+        <div><span>Ventas / Recaudado</span><b style="color:var(--green)">${fmtCOP(totVentas)} / ${fmtCOP(totRec)}</b></div>
+        <div><span>Comisiones calc.</span><b style="color:var(--blue-600)">${fmtCOP(totCom)}</b></div>
+      </div>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn ${vgFiltro === '' ? 'active' : ''}" onclick="vgFiltro='';renderVendedorasPage()">Todas (${l.length})</button>
+        ${Object.keys(VG_ESTADOS).map(k => `<button type="button" class="filter-btn ${vgFiltro === k ? 'active' : ''}" onclick="vgFiltro='${k}';renderVendedorasPage()">${VG_ESTADOS[k].n} (${l.filter(v => v.estado === k).length})</button>`).join('')}
+      </div>
+    </div>
+    <div class="vg-grid">
+      ${filt.length ? filt.map(v => {
+        const st = VG_ESTADOS[v.estado] || VG_ESTADOS.activa;
+        const t = vgTotales(v), meta = Number(v.meta) || 0, av = meta ? Math.min(100, Math.round(t.ventasTotal / meta * 100)) : 0;
+        const wa = embWa(v.telefono);
+        const asigNeg = negList().filter(n => normTxt(n.vendedora) && normTxt(n.vendedora) === normTxt(v.nombre)).length;
+        return `<div class="vg-card">
+          <div class="tt-top">
+            <div class="tt-ic">${ico('users', 20)}</div>
+            <div class="tt-head">
+              <div class="tt-nom">${escHtml(v.nombre)}</div>
+              <div class="tt-desc">${escHtml([v.zona, v.documento].filter(Boolean).join(' · ') || 'Equipo GoMart')}</div>
+            </div>
+            <span class="tt-pill ${st.cls}">${st.n}</span>
+          </div>
+          <div class="tt-nums">
+            <div><span>Ventas</span><b>${fmtCOP(t.ventasTotal)}</b></div>
+            <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(t.recaudadoTotal)}</b></div>
+            <div><span>Com. (${Number(v.comisionPct) || 0}%)</span><b style="color:var(--blue-600)">${fmtCOP(t.comision)}</b></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--gray-400);margin-bottom:3px"><span>Meta: ${fmtCOP(meta)}</span><b>${av}%</b></div>
+            <div class="pn-bar"><i style="width:${av}%"></i></div>
+          </div>
+          <div class="tt-foot">
+            <span>${t.cantidad} reg. · ${asigNeg} negocios${wa ? ` · <a class="pn-qlink" href="${embAttr(wa)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : ''}</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="edit-btn" style="padding:4px 9px;font-size:12px" onclick="vgVentaAbrir('${embAttr(v.id)}')">+ Venta</button>
+              <button type="button" class="edit-btn" style="padding:4px 9px;font-size:12px" onclick="vgAbrir('${embAttr(v.id)}')">Detalle</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('') : '<div class="empty-panel" style="grid-column:1/-1">Aún no hay vendedoras registradas. Pulsa "+ Nueva vendedora".</div>'}
+    </div>`;
+}
+function vgForm(id) {
+  const v = id ? vgList().find(x => x.id === id) : null;
+  setModal(`<h3>${v ? 'Editar vendedora GoMart' : 'Nueva vendedora GoMart'}</h3>
+    <div class="emb-row">
+      <div class="modal-field"><label>Nombre completo *</label><input type="text" id="vgf-nom" value="${embAttr(v ? v.nombre : '')}" placeholder="Nombre de la vendedora" autocomplete="off"></div>
+      <div class="modal-field"><label>Estado</label><select id="vgf-est">${Object.keys(VG_ESTADOS).map(k => `<option value="${k}"${(v ? v.estado : 'activa') === k ? ' selected' : ''}>${VG_ESTADOS[k].n}</option>`).join('')}</select></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Cédula / Documento</label><input type="text" id="vgf-doc" value="${embAttr(v ? v.documento || '' : '')}"></div>
+      <div class="modal-field"><label>Teléfono / WhatsApp</label><input type="text" id="vgf-tel" value="${embAttr(v ? v.telefono || '' : '')}" placeholder="3001234567"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Correo</label><input type="email" id="vgf-mail" value="${embAttr(v ? v.email || '' : '')}"></div>
+      <div class="modal-field"><label>Ciudad / Zona</label><input type="text" id="vgf-zona" value="${embAttr(v ? v.zona || '' : '')}" placeholder="Ej: Zona Norte"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Meta mensual (COP)</label><input type="text" id="vgf-meta" value="${v && v.meta ? Number(v.meta).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>% Comisión</label><input type="number" id="vgf-com" min="0" max="100" step="0.5" value="${v && v.comisionPct != null ? v.comisionPct : 10}"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Ventas base previas (COP)</label><input type="text" id="vgf-vb" value="${v && v.ventasBase ? Number(v.ventasBase).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Recaudado base previo (COP)</label><input type="text" id="vgf-rb" value="${v && v.recaudadoBase ? Number(v.recaudadoBase).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    </div>
+    <div class="modal-field"><label>Notas</label><textarea id="vgf-not" rows="2">${escHtml(v ? v.notas || '' : '')}</textarea></div>
+    ${v ? `<button type="button" onclick="vgEliminar('${embAttr(v.id)}')" style="width:100%;padding:10px;background:#FEE2E2;color:var(--red);border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">🗑 Eliminar vendedora</button>` : ''}
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="vgGuardar('${embAttr(v ? v.id : '')}')">Guardar</button>
+    </div>`, 580);
+  modalFijo(true);
+}
+function vgGuardar(id) {
+  const nombre = document.getElementById('vgf-nom').value.trim();
+  if (!nombre) { showToast('⚠️ Escribe el nombre de la vendedora'); return; }
+  const data = {
+    nombre,
+    estado: VG_ESTADOS[document.getElementById('vgf-est').value] ? document.getElementById('vgf-est').value : 'activa',
+    documento: document.getElementById('vgf-doc').value.trim(),
+    telefono: document.getElementById('vgf-tel').value.trim(),
+    email: document.getElementById('vgf-mail').value.trim(),
+    zona: document.getElementById('vgf-zona').value.trim(),
+    meta: parseCOP(document.getElementById('vgf-meta').value),
+    comisionPct: Math.max(0, Math.min(100, parseFloat(document.getElementById('vgf-com').value) || 0)),
+    ventasBase: parseCOP(document.getElementById('vgf-vb').value),
+    recaudadoBase: parseCOP(document.getElementById('vgf-rb').value),
+    notas: document.getElementById('vgf-not').value.trim()
+  };
+  if (id) {
+    const v = vgList().find(x => x.id === id);
+    if (v) Object.assign(v, data);
+  } else {
+    vgList().push(Object.assign({ id: embId('vg'), creada: embToday(), ventas: [] }, data));
+  }
+  saveLocal(); closeModal(); renderVendedorasPage();
+  showToast('💾 Vendedora guardada');
+}
+function vgEliminar(id) {
+  if (!confirm('¿Eliminar esta vendedora?')) return;
+  state.vendedorasGomart = vgList().filter(x => x.id !== id);
+  saveLocal(); closeModal(); renderVendedorasPage();
+  showToast('🗑 Vendedora eliminada');
+}
+function vgAbrir(id) {
+  const v = vgList().find(x => x.id === id); if (!v) return;
+  const t = vgTotales(v);
+  const ventas = (v.ventas || []).slice().sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
+  setModal(`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+      <h3 style="margin:0">${escHtml(v.nombre)}</h3>
+      <button type="button" class="edit-btn" onclick="vgForm('${embAttr(v.id)}')">✏️ Editar</button>
+    </div>
+    <div class="dash-resumen dash-resumen4">
+      <div><span>Ventas totales</span><b>${fmtCOP(t.ventasTotal)}</b></div>
+      <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(t.recaudadoTotal)}</b></div>
+      <div><span>Comisión (${Number(v.comisionPct) || 0}%)</span><b style="color:var(--blue-600)">${fmtCOP(t.comision)}</b></div>
+      <div><span>Meta mensual</span><b>${fmtCOP(v.meta || 0)}</b></div>
+    </div>
+    <div class="pn-h">Historial de ventas (${ventas.length})</div>
+    ${ventas.length ? `<div class="so-scroll"><table class="so-tabla ls-tabla"><thead><tr><th>Fecha</th><th>Cliente / Negocio</th><th class="n">Valor venta</th><th class="n">Recaudado</th></tr></thead>
+      <tbody>${ventas.map(x => `<tr><td>${formatDate(x.fecha)}</td><td>${escHtml(x.cliente || '—')}</td><td class="n">${fmtCOP(x.monto)}</td><td class="n" style="color:var(--green)"><b>${fmtCOP(x.recaudado)}</b></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty-panel">Sin ventas registradas todavía.</div>'}
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cerrar</button>
+      <button class="btn-confirm" onclick="vgVentaAbrir('${embAttr(v.id)}')">+ Registrar venta</button>
+    </div>`, 660);
+}
+function vgVentaAbrir(id) {
+  const v = vgList().find(x => x.id === id); if (!v) return;
+  setModal(`<h3>+ Registrar venta · ${escHtml(v.nombre)}</h3>
+    <div class="modal-field"><label>Fecha</label><input type="date" id="vgv-f" value="${embToday()}"></div>
+    <div class="modal-field"><label>Cliente o Negocio</label><input type="text" id="vgv-c" placeholder="Nombre del comercio o cliente" autocomplete="off"></div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Valor de la venta (COP)</label><input type="text" id="vgv-m" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Recaudado (COP)</label><input type="text" id="vgv-r" placeholder="0" oninput="formatCOPInput(this)"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="vgAbrir('${embAttr(v.id)}')">Cancelar</button>
+      <button class="btn-confirm" onclick="vgVentaGuardar('${embAttr(v.id)}')">Guardar venta</button>
+    </div>`, 460);
+  modalFijo(true);
+}
+function vgVentaGuardar(id) {
+  const v = vgList().find(x => x.id === id); if (!v) return;
+  const monto = parseCOP(document.getElementById('vgv-m').value);
+  const recaudado = parseCOP(document.getElementById('vgv-r').value);
+  if (!(monto > 0) && !(recaudado > 0)) { showToast('⚠️ Ingresa el valor de la venta o recaudo'); return; }
+  v.ventas.push({
+    id: embId('vv'),
+    fecha: document.getElementById('vgv-f').value || embToday(),
+    cliente: document.getElementById('vgv-c').value.trim(),
+    monto,
+    recaudado
+  });
+  saveLocal();
+  if (currentPage === 'vendedoras') renderVendedorasPage(); else if (currentPage === 'dashboard') renderDashboard();
+  showToast('💰 Venta registrada');
+  vgAbrir(id);
+}
+function vgExportarCsv() {
+  const filas = vgList().map(v => {
+    const t = vgTotales(v);
+    return [v.nombre, (VG_ESTADOS[v.estado] || {}).n || '', v.documento || '', v.telefono || '', v.zona || '', v.meta || 0, v.comisionPct || 0, t.ventasTotal, t.recaudadoTotal, t.comision];
+  });
+  extDescargarCsv(`vendedoras_gomart_${embToday()}.csv`, ['Nombre', 'Estado', 'Documento', 'Teléfono', 'Zona', 'Meta', '% Comisión', 'Ventas', 'Recaudado', 'Comisión'], filas);
+}
+
+// ── 5. CONTRATOS GOMART ──
+function cgList() { ensureDefaults(); return state.contratosGomart; }
+function cgEstadoReal(c) {
+  const raw = c && c.estado ? c.estado : 'vigente';
+  if (raw === 'borrador' || raw === 'renovado' || raw === 'cancelado') return raw;
+  const fv = c && c.vencimiento ? c.vencimiento : '';
+  if (!fv) return raw === 'vencido' ? 'vencido' : 'vigente';
+  const hoy = embToday(), f30 = fechaMasDias(30);
+  if (fv < hoy) return 'vencido';
+  if (fv <= f30) return 'por_vencer';
+  return 'vigente';
+}
+function dashContratosCard() {
+  const l = cgList();
+  const vig = l.filter(c => { const e = cgEstadoReal(c); return e === 'vigente' || e === 'por_vencer' || e === 'renovado'; }).length;
+  const pv = l.filter(c => cgEstadoReal(c) === 'por_vencer').length;
+  const ven = l.filter(c => cgEstadoReal(c) === 'vencido').length;
+  const val = l.reduce((s, c) => s + (Number(c.valor) || 0), 0);
+  return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('contratos')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('contratos')}">
+    <div class="stat-label">${ico('note', 15)}<span>Contratos GoMart</span></div>
+    <div class="stat-value" style="color:${ven ? 'var(--red)' : 'var(--blue-600)'}">${vig}<span style="font-size:14px;color:var(--gray-400);font-weight:600"> / ${l.length}</span></div>
+    <div class="stat-sub">${fmtCOP(val)} · ${pv} por vencer · ${ven} venc.</div>
+    <div class="dash-ver">Abrir contratos ›</div>
+  </div>`;
+}
+let cgF = { q: '', est: '' };
+function renderContratosPage() {
+  const l = cgList();
+  const q = normTxt(cgF.q);
+  const filt = l.filter(c => {
+    const er = cgEstadoReal(c);
+    if (cgF.est && er !== cgF.est) return false;
+    if (q && normTxt([c.cod, c.cliente, c.titulo, c.vendedora, (CG_ESTADOS[er] || {}).n].join(' ')).indexOf(q) < 0) return false;
+    return true;
+  }).sort((a, b) => String(a.vencimiento || '9999').localeCompare(String(b.vencimiento || '9999')));
+  const vig = l.filter(c => { const e = cgEstadoReal(c); return e === 'vigente' || e === 'por_vencer' || e === 'renovado'; }).length;
+  const pv = l.filter(c => cgEstadoReal(c) === 'por_vencer').length;
+  const ven = l.filter(c => cgEstadoReal(c) === 'vencido').length;
+  const totVal = l.reduce((s, c) => s + (Number(c.valor) || 0), 0);
+  const totRec = l.reduce((s, c) => s + (Number(c.recaudado) || 0), 0);
+  document.getElementById('page-content').innerHTML = `
+    <div class="card so-card">
+      <div class="so-cab">
+        <div>
+          <div class="card-title" style="margin:0">📄 Contratos GoMart <span class="plan-n">${l.length}</span></div>
+          <div class="so-sub">Gestión de contratos comerciales: cliente o negocio, vendedora, valor, recaudo, vigencia y alertas de vencimiento.</div>
+        </div>
+        <div class="so-btns">
+          <button type="button" class="edit-btn" onclick="cgExportarCsv()">📥 Exportar CSV</button>
+          <button type="button" class="btn-add" onclick="cgForm('')">+ Nuevo contrato</button>
+        </div>
+      </div>
+      <div class="dash-resumen dash-resumen4">
+        <div><span>Vigentes / Total</span><b>${vig} / ${l.length}</b></div>
+        <div><span>Alertas vencimiento</span><b style="color:${ven ? 'var(--red)' : 'var(--orange)'}">${ven} venc. · ${pv} próx.</b></div>
+        <div><span>Valor contratado</span><b style="color:var(--blue-600)">${fmtCOP(totVal)}</b></div>
+        <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(totRec)}</b></div>
+      </div>
+      <div class="so-filtros">
+        <input type="text" placeholder="Buscar por código, cliente, plan o vendedora…" value="${embAttr(cgF.q)}" oninput="cgF.q=this.value;renderContratosPage()">
+        <select onchange="cgF.est=this.value;renderContratosPage()">
+          <option value="">Todos los estados</option>
+          ${Object.keys(CG_ESTADOS).map(k => `<option value="${k}"${cgF.est === k ? ' selected' : ''}>${CG_ESTADOS[k].n}</option>`).join('')}
+        </select>
+      </div>
+      ${filt.length ? `<div class="so-scroll"><table class="so-tabla ls-tabla">
+        <thead><tr><th>Código</th><th>Cliente / Negocio</th><th>Plan / Servicio</th><th>Vendedora</th><th class="n">Valor</th><th class="n">Recaudado</th><th>Inicio</th><th>Vencimiento</th><th>Estado</th><th></th></tr></thead>
+        <tbody>${filt.map(c => {
+          const er = cgEstadoReal(c), st = CG_ESTADOS[er] || CG_ESTADOS.vigente;
+          const u = c.url ? embUrlSegura(c.url) : '';
+          return `<tr>
+            <td><span class="neg-num">${escHtml(c.cod || 'CG')}</span></td>
+            <td class="ls-nom"><b>${escHtml(c.cliente || '—')}</b></td>
+            <td class="ls-nom">${escHtml(c.titulo || '—')}${u ? ` <a class="pn-qlink" href="${embAttr(u)}" target="_blank" rel="noopener noreferrer">📎 Doc</a>` : ''}</td>
+            <td>${escHtml(c.vendedora || '—')}</td>
+            <td class="n"><b>${fmtCOP(c.valor || 0)}</b></td>
+            <td class="n" style="color:var(--green)"><b>${fmtCOP(c.recaudado || 0)}</b></td>
+            <td>${c.inicio ? formatDate(c.inicio) : '—'}</td>
+            <td style="${er === 'vencido' ? 'color:var(--red);font-weight:700' : er === 'por_vencer' ? 'color:var(--orange);font-weight:700' : ''}">${c.vencimiento ? formatDate(c.vencimiento) : '—'}</td>
+            <td><span class="tt-pill ${st.cls}">${st.n}</span></td>
+            <td class="so-ac">
+              <button type="button" class="dt-btn" title="Registrar pago" onclick="cgPagoAbrir('${embAttr(c.id)}')">💰</button>
+              <button type="button" class="dt-btn" title="Editar" onclick="cgForm('${embAttr(c.id)}')">✏️</button>
+            </td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table></div>` : '<div class="empty-panel">Aún no hay contratos GoMart. Pulsa "+ Nuevo contrato" para crear el primero.</div>'}
+    </div>`;
+}
+function cgForm(id) {
+  const c = id ? cgList().find(x => x.id === id) : null;
+  const negOpts = negList().filter(n => (n.nombre || '').trim()).map(n => `<option value="${embAttr(n.nombre)}">`).join('');
+  const vendOpts = vgList().map(v => `<option value="${embAttr(v.nombre)}">`).join('');
+  const proxCod = 'CG-' + String(cgList().length + 1).padStart(3, '0');
+  setModal(`<h3>${c ? 'Editar contrato GoMart' : 'Nuevo contrato GoMart'}</h3>
+    <div class="emb-row">
+      <div class="modal-field"><label>Código contrato</label><input type="text" id="cgf-cod" value="${embAttr(c ? c.cod || '' : proxCod)}" placeholder="CG-001"></div>
+      <div class="modal-field"><label>Estado</label><select id="cgf-est">${['vigente', 'borrador', 'renovado', 'cancelado'].map(k => `<option value="${k}"${(c ? (c.estado === 'por_vencer' || c.estado === 'vencido' ? 'vigente' : c.estado) : 'vigente') === k ? ' selected' : ''}>${CG_ESTADOS[k].n}</option>`).join('')}</select></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Cliente / Negocio *</label><input type="text" id="cgf-cli" list="cg-clis" value="${embAttr(c ? c.cliente || '' : '')}" placeholder="Nombre del comercio o cliente"><datalist id="cg-clis">${negOpts}</datalist></div>
+      <div class="modal-field"><label>Vendedora responsable</label><input type="text" id="cgf-ven" list="cg-vends" value="${embAttr(c ? c.vendedora || '' : '')}" placeholder="Nombre de vendedora"><datalist id="cg-vends">${vendOpts}</datalist></div>
+    </div>
+    <div class="modal-field"><label>Plan / Servicio contratado</label><input type="text" id="cgf-tit" value="${embAttr(c ? c.titulo || '' : '')}" placeholder="Ej: Plan GoMart Anual + Pauta Revista"></div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Valor del contrato (COP)</label><input type="text" id="cgf-val" value="${c && c.valor ? Number(c.valor).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Recaudado (COP)</label><input type="text" id="cgf-rec" value="${c && c.recaudado ? Number(c.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Fecha de inicio</label><input type="date" id="cgf-ini" value="${embAttr(c ? c.inicio || embToday() : embToday())}"></div>
+      <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="cgf-fv" value="${embAttr(c ? c.vencimiento || '' : '')}"></div>
+    </div>
+    <div class="modal-field"><label>Enlace del contrato (Drive / PDF)</label><input type="url" id="cgf-url" value="${embAttr(c ? c.url || '' : '')}" placeholder="https://drive.google.com/…"></div>
+    <div class="modal-field"><label>Cláusulas / Notas</label><textarea id="cgf-not" rows="3">${escHtml(c ? c.notas || '' : '')}</textarea></div>
+    ${c ? `<button type="button" onclick="cgEliminar('${embAttr(c.id)}')" style="width:100%;padding:10px;background:#FEE2E2;color:var(--red);border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">🗑 Eliminar contrato</button>` : ''}
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="cgGuardar('${embAttr(c ? c.id : '')}')">Guardar</button>
+    </div>`, 600);
+  modalFijo(true);
+}
+function cgGuardar(id) {
+  const cliente = document.getElementById('cgf-cli').value.trim();
+  if (!cliente) { showToast('⚠️ Escribe el cliente o negocio del contrato'); return; }
+  let url = document.getElementById('cgf-url').value.trim();
+  if (url) {
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    const ok = embUrlSegura(url);
+    if (!ok) { showToast('⚠️ El enlace del contrato no es válido'); return; }
+    url = ok;
+  }
+  const data = {
+    cod: document.getElementById('cgf-cod').value.trim() || ('CG-' + String(cgList().length + 1).padStart(3, '0')),
+    estado: document.getElementById('cgf-est').value || 'vigente',
+    cliente,
+    vendedora: document.getElementById('cgf-ven').value.trim(),
+    titulo: document.getElementById('cgf-tit').value.trim(),
+    valor: parseCOP(document.getElementById('cgf-val').value),
+    recaudado: parseCOP(document.getElementById('cgf-rec').value),
+    inicio: document.getElementById('cgf-ini').value,
+    vencimiento: document.getElementById('cgf-fv').value,
+    url,
+    notas: document.getElementById('cgf-not').value.trim()
+  };
+  if (id) {
+    const c = cgList().find(x => x.id === id);
+    if (c) Object.assign(c, data);
+  } else {
+    cgList().push(Object.assign({ id: embId('cg') }, data));
+  }
+  saveLocal(); closeModal(); renderContratosPage();
+  showToast('💾 Contrato guardado');
+}
+function cgEliminar(id) {
+  if (!confirm('¿Eliminar este contrato?')) return;
+  state.contratosGomart = cgList().filter(x => x.id !== id);
+  saveLocal(); closeModal(); renderContratosPage();
+  showToast('🗑 Contrato eliminado');
+}
+function cgPagoAbrir(id) {
+  const c = cgList().find(x => x.id === id); if (!c) return;
+  const saldo = Math.max(0, (Number(c.valor) || 0) - (Number(c.recaudado) || 0));
+  setModal(`<h3>💰 Registrar pago · ${escHtml(c.cod || '')} ${escHtml(c.cliente || '')}</h3>
+    <div class="dash-resumen">
+      <div><span>Valor contrato</span><b>${fmtCOP(c.valor || 0)}</b></div>
+      <div><span>Ya recaudado</span><b style="color:var(--green)">${fmtCOP(c.recaudado || 0)}</b></div>
+      <div><span>Saldo pendiente</span><b>${fmtCOP(saldo)}</b></div>
+    </div>
+    <div class="modal-field"><label>Monto del abono / pago (COP)</label><input type="text" id="cgp-m" value="${saldo ? saldo.toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="modal-field"><label>Fecha</label><input type="date" id="cgp-f" value="${embToday()}"></div>
+    <label class="rt-fila"><input type="checkbox" id="cgp-ing" checked><span>Registrar también en Ingresos del negocio</span></label>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="cgPagoGuardar('${embAttr(c.id)}')">Registrar pago</button>
+    </div>`, 480);
+  modalFijo(true);
+}
+function cgPagoGuardar(id) {
+  const c = cgList().find(x => x.id === id); if (!c) return;
+  const monto = parseCOP(document.getElementById('cgp-m').value);
+  if (!(monto > 0)) { showToast('⚠️ Ingresa un monto mayor que cero'); return; }
+  c.recaudado = (Number(c.recaudado) || 0) + monto;
+  if (document.getElementById('cgp-ing').checked) {
+    ingList().push({
+      id: embId('g'),
+      fecha: document.getElementById('cgp-f').value || embToday(),
+      pid: '',
+      concepto: `Contrato ${c.cod || 'GoMart'} · ${c.cliente || ''}`.trim(),
+      monto
+    });
+  }
+  saveLocal(); closeModal(); renderContratosPage();
+  showToast('💰 Pago registrado');
+}
+function cgExportarCsv() {
+  const filas = cgList().map(c => {
+    const er = cgEstadoReal(c);
+    return [c.cod || '', c.cliente || '', c.titulo || '', c.vendedora || '', c.valor || 0, c.recaudado || 0, Math.max(0, (Number(c.valor) || 0) - (Number(c.recaudado) || 0)), c.inicio || '', c.vencimiento || '', (CG_ESTADOS[er] || {}).n || '', c.url || ''];
+  });
+  extDescargarCsv(`contratos_gomart_${embToday()}.csv`, ['Código', 'Cliente', 'Plan/Servicio', 'Vendedora', 'Valor', 'Recaudado', 'Saldo', 'Inicio', 'Vencimiento', 'Estado', 'Enlace'], filas);
+}
 
 </script>
 </body>
