@@ -3614,17 +3614,22 @@ function deleteModule(id) {
 // ═══════════════════════════════════════════════════════════
 const PN_AREAS = [
   { k: 'datos', n: 'Datos del cliente', i: '👥', dep: [], pasos: ['Registrar datos del negocio y contactos', 'Recibir logo, textos y fotos', 'Definir los servicios contratados'] },
+  { k: 'catalogo', n: 'Catálogo y precios', i: '🛍️', dep: ['datos'], pasos: ['Listar productos o servicios estrella', 'Definir precios, combos y márgenes', 'Recopilar fotos y descripciones aprobadas', 'Documentar objeciones y argumentos de venta'] },
+  { k: 'whatsapp_ventas', n: 'WhatsApp Ventas y cierre', i: '💬', dep: ['datos'], pasos: ['Configurar WhatsApp Business y catálogo', 'Crear enlace wa.me con mensaje de entrada', 'Definir guión de cierre y respuestas rápidas', 'Activar seguimiento a cotizaciones sin respuesta'] },
   { k: 'web', n: 'Página web y aterrizaje', i: '🌐', dep: ['datos'], pasos: ['Recibir el contenido del cliente', 'Diseño de la página', 'Revisión del cliente', 'Ajustes', 'Publicación', 'Dominio apuntado'] },
   { k: 'app', n: 'App móvil', i: '📱', dep: ['datos'], pasos: ['Definir funciones', 'Diseño de pantallas', 'Desarrollo', 'Pruebas', 'Publicación en tiendas'] },
   { k: 'redes', n: 'Redes sociales', i: '📣', dep: ['datos'], pasos: ['Crear perfiles en redes', 'Diseñar publicaciones', 'Programar contenido', 'Revisar resultados'] },
   { k: 'contenido', n: 'Creación de contenido', i: '🎬', dep: ['datos'], pasos: ['Plan de contenido', 'Fotos y videos', 'Edición', 'Aprobación del cliente'] },
+  { k: 'google_maps', n: 'Google Maps y reseñas', i: '📍', dep: ['datos'], pasos: ['Verificar o reclamar perfil en Google Maps', 'Completar horarios, categorías y servicios', 'Subir fotos del negocio y productos', 'Crear enlace corto para pedir reseñas'] },
   { k: 'campanas', n: 'Campañas de marketing', i: '📢', dep: ['web', 'redes'], pasos: ['Definir objetivo y público', 'Crear las piezas', 'Lanzar la campaña', 'Medir resultados', 'Informe al cliente'] },
   { k: 'ofertas', n: 'Ofertas', i: '🏷️', dep: [], pasos: ['Definir la oferta', 'Condiciones y vigencia', 'Publicar en GoMart', 'Medir resultados'] },
   { k: 'bonos', n: 'Bonos promocionales', i: '🎟️', dep: ['ofertas'], pasos: ['Diseñar el bono', 'Reglas y vigencia', 'Emitir los bonos', 'Control de redenciones'] },
+  { k: 'vendedores', n: 'Red de vendedores y referidos', i: '🏃', dep: [], pasos: ['Definir esquema de comisiones o incentivo', 'Crear enlaces o códigos por vendedor', 'Entregar kit de ventas (catálogo, piezas, guión)', 'Llevar control de referidos y liquidación'] },
   { k: 'eventos', n: 'Eventos', i: '📅', dep: [], pasos: ['Definir evento y fecha', 'Logística', 'Convocatoria', 'Realización', 'Resultados'] },
   { k: 'patrocinadores', n: 'Patrocinadores comerciales', i: '🤝', dep: [], pasos: ['Identificar patrocinadores', 'Contactar', 'Enviar propuesta', 'Cierre y pago'] },
   { k: 'revista', n: 'Revista digital e impresa', i: '📖', dep: ['datos'], pasos: ['Contenido para la revista', 'Diseño', 'Aprobación', 'Publicación o impresión'] },
-  { k: 'ferias', n: 'Ferias de descuento', i: '🛍️', dep: [], pasos: ['Definir feria y fecha', 'Inscripción de negocios', 'Promoción', 'Realización', 'Resultados'] },
+  { k: 'ferias', n: 'Ferias de descuento', i: '🎪', dep: [], pasos: ['Definir feria y fecha', 'Inscripción de negocios', 'Promoción', 'Realización', 'Resultados'] },
+  { k: 'resultados', n: 'Resultados y ventas (ROI)', i: '📈', dep: [], pasos: ['Definir meta mensual de leads y ventas', 'Registrar leads y cotizaciones del mes', 'Confirmar ventas cerradas con el cliente', 'Enviar reporte mensual de resultados'] },
   { k: 'facturacion', n: 'Facturación y cobros', i: '🧾', dep: [], pasos: ['Definir valor y forma de pago', 'Emitir factura o cuenta de cobro', 'Confirmar el pago'] }
 ];
 const PN_ESTADOS = { pendiente: 'Pendiente', en_curso: 'En curso', espera: 'Esperando al cliente', lista: 'Lista', bloqueada: 'Bloqueada' };
@@ -3788,10 +3793,73 @@ const PN_FICHAS = {
       { id: 'enlace', l: 'Enlace factura / soporte Drive', type: 'url', act: 'link', ph: 'https://…' },
       { id: 'notas', l: 'Notas de facturación', type: 'textarea', full: true, ph: 'Datos tributarios, retenciones, observaciones…' }
     ]}]
+  },
+  catalogo: {
+    titulo: '🛍️ Catálogo, precios y oferta comercial',
+    sub: 'Ten claros los productos estrella, precios y argumentos para que todo tu equipo venda igual.',
+    secciones: [{ f: [
+      { id: 'estrella', l: 'Producto o servicio estrella', ph: 'El más rentable o más pedido' },
+      { id: 'rango', l: 'Rango de precios (COP)', ph: 'Ej: Desde $45.000 hasta $320.000' },
+      { id: 'combos', l: 'Combos o paquetes principales', ph: 'Ej: Plan familiar + traslado' },
+      { id: 'drive', l: 'Carpeta Drive / PDF de catálogo', type: 'url', act: 'link', ph: 'https://drive.google.com/…' },
+      { id: 'argumentos', l: 'Diferenciadores, garantías y manejo de objeciones', type: 'textarea', full: true, ph: 'Por qué compran aquí, objeciones comunes y cómo responderlas…' }
+    ]}]
+  },
+  whatsapp_ventas: {
+    titulo: '💬 Canal de cierre (WhatsApp Ventas)',
+    sub: 'Convierte los mensajes de redes y campañas en ventas cerradas.',
+    secciones: [{ f: [
+      { id: 'numero', l: 'WhatsApp de ventas', type: 'tel', act: 'wa', ph: 'Ej: 3001234567' },
+      { id: 'link', l: 'Enlace directo wa.me / campaña', type: 'url', act: 'link', ph: 'https://wa.me/57…' },
+      { id: 'responsable', l: 'Quién atiende y horario', ph: 'Ej: María · Lun-Sáb 8am-6pm' },
+      { id: 'meta_resp', l: 'Tiempo objetivo de respuesta', ph: 'Ej: Menos de 10 minutos' },
+      { id: 'guion', l: 'Guión de bienvenida, cierre y respuestas rápidas', type: 'textarea', full: true, ph: 'Mensaje de bienvenida, preguntas filtro, cierre y seguimiento…' }
+    ]}]
+  },
+  google_maps: {
+    titulo: '📍 Google Maps y reseñas (SEO local)',
+    secciones: [{ f: [
+      { id: 'perfil', l: 'Enlace a ficha en Google Maps', type: 'url', act: 'link', ph: 'https://maps.google.com/…' },
+      { id: 'resenas_link', l: 'Enlace directo para pedir reseñas', type: 'url', act: 'link', ph: 'https://g.page/r/…/review' },
+      { id: 'calificacion', l: 'Calificación actual y N° de reseñas', ph: 'Ej: 4.7 ★ · 42 reseñas' },
+      { id: 'palabras', l: 'Palabras clave locales y horarios', type: 'textarea', full: true, ph: 'Términos por los que buscan el negocio en su ciudad…' }
+    ]}]
+  },
+  vendedores: {
+    titulo: '🏃 Red de vendedores y referidos',
+    sub: 'Escala las ventas del cliente con promotores, aliados o referidos comisionables.',
+    secciones: [{ f: [
+      { id: 'esquema', l: 'Esquema de comisión o incentivo', ph: 'Ej: 10% primera venta / $25.000 por referido' },
+      { id: 'activos', l: 'Vendedores / promotores activos', ph: 'Cantidad o nombres clave' },
+      { id: 'kit', l: 'Enlace al kit de ventas (Drive)', type: 'url', act: 'link', ph: 'https://drive.google.com/…' },
+      { id: 'reglas', l: 'Reglas de atribución, códigos y pagos', type: 'textarea', full: true, ph: 'Cómo se registra el referido, cuándo se liquida la comisión…' }
+    ]}]
+  },
+  resultados: {
+    titulo: '📈 Resultados y ventas generadas (ROI)',
+    sub: 'Mide lo que le estás haciendo vender al cliente para demostrar valor y retenerlo.',
+    secciones: [{ f: [
+      { id: 'periodo', l: 'Mes / Periodo medido', ph: 'Ej: Diciembre 2026' },
+      { id: 'leads', l: 'Leads / mensajes recibidos', ph: 'Ej: 140' },
+      { id: 'cotizaciones', l: 'Cotizaciones o cierres en proceso', ph: 'Ej: 35' },
+      { id: 'ventas_n', l: 'Ventas cerradas atribuibles', ph: 'Ej: 18' },
+      { id: 'ventas_cop', l: 'Total vendido al cliente (COP)', type: 'cop', ph: '0' },
+      { id: 'reporte', l: 'Enlace a informe o tablero', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'conclusiones', l: 'Resumen ejecutivo y próximos pasos', type: 'textarea', full: true, ph: 'Qué funcionó mejor este mes y qué se ajusta el próximo…' }
+    ]}]
   }
 };
 let pnAbierta = {}, pnUrlCache = {};
-function pnDe(m) { return m && m.panel && Array.isArray(m.panel.areas) ? m.panel : null; }
+function pnDe(m) {
+  if (!m || !m.panel || !Array.isArray(m.panel.areas)) return null;
+  if (!m.panel.v2areas && m.panel.areas.length >= 13) {
+    const por = {}; m.panel.areas.forEach(a => { por[a.k] = a; });
+    const extras = m.panel.areas.filter(a => !PN_AREAS.some(x => x.k === a.k));
+    m.panel.areas = PN_AREAS.map(c => por[c.k] || { k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' }).concat(extras);
+    m.panel.v2areas = true;
+  }
+  return m.panel;
+}
 function pnArea(m, k) { const p = pnDe(m); return p ? p.areas.find(a => a.k === k) : null; }
 function pnCat(a) { return PN_AREAS.find(x => x.k === a.k) || { k: a.k, n: a.n || a.k, i: a.i || '📌', dep: [], pasos: [] }; }
 function pnTareas(m, k) { return (m.tasks || []).filter(t => t.area === k); }
@@ -3815,6 +3883,9 @@ function pnFichaPrellenar(m, a) {
     }
   } else if (a.k === 'facturacion' && !f.valor) {
     f.valor = (p && (Number(p.mensualidad) || Number(p.valorProyecto))) || Number(m.meta) || '';
+  } else if (a.k === 'whatsapp_ventas' && !f.numero) {
+    const da = pnArea(m, 'datos');
+    f.numero = (da && da.ficha && da.ficha.telefono) || (p && p.telefono) || '';
   }
   return f;
 }
