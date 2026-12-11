@@ -1027,6 +1027,35 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
 .pn-notas { width:100%; margin-top:6px; padding:8px 10px; border:1px solid var(--gray-200); border-radius:8px; font-family:inherit; font-size:14px; resize:vertical; box-sizing:border-box; }
 .pn-scroll { overflow-x:auto; } .pn-tabla { border-collapse:separate; border-spacing:4px; width:100%; font-size:13px; } .pn-tabla th { font-weight:700; text-align:center; vertical-align:bottom; padding:4px; } .pn-tabla thead th span { display:block; font-size:10px; font-weight:600; color:var(--gray-500); max-width:90px; margin:0 auto; } .pn-tabla tbody th { text-align:left; } .pn-lnk { border:none; background:none; font-weight:700; cursor:pointer; color:var(--blue-700); font-family:inherit; font-size:13px; text-align:left; }
 .pn-cel { width:100%; min-width:54px; border:none; border-radius:8px; padding:8px 4px; font-weight:800; font-size:12px; cursor:pointer; font-family:inherit; } .pn-na { text-align:center; color:var(--gray-300,#CBD5E1); } .pn-tot { text-align:center; } .pn-leyenda { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+.pn-det.pn-solo { margin-top:0; border-top:none; padding-top:0; }
+.pn-back { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--gray-200); background:var(--gray-100); color:var(--gray-700); border-radius:8px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+.pn-back:hover { background:var(--blue-50); border-color:var(--blue-500); color:var(--blue-700); }
+.dark .pn-back { background:var(--gray-700); border-color:var(--gray-600); color:var(--gray-100); }
+.pn-ficha { background:var(--gray-50,#F8FAFC); border:1px solid var(--gray-200); border-radius:12px; padding:14px; margin:10px 0 14px; }
+.dark .pn-ficha { background:var(--gray-900,#0F172A); border-color:var(--gray-700); }
+.pn-fsec { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; color:var(--blue-700); margin:12px 0 8px; padding-top:10px; border-top:1px dashed var(--gray-200); }
+.pn-fsec:first-child { margin-top:0; padding-top:0; border-top:none; }
+.dark .pn-fsec { color:#93C5FD; border-color:var(--gray-700); }
+.pn-fgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+@media (max-width:680px) { .pn-fgrid { grid-template-columns:1fr; } }
+.pn-fld { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.pn-fld.full { grid-column:1 / -1; }
+.pn-fld label { font-size:12px; font-weight:700; color:var(--gray-700); display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.dark .pn-fld label { color:var(--gray-200); }
+.pn-fld input, .pn-fld select, .pn-fld textarea { width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid var(--gray-200); border-radius:8px; font-family:inherit; font-size:13.5px; background:var(--white,#fff); color:var(--gray-900); }
+.dark .pn-fld input, .dark .pn-fld select, .dark .pn-fld textarea { background:var(--gray-800); border-color:var(--gray-600); color:var(--gray-100); }
+.pn-fld input:focus, .pn-fld select:focus, .pn-fld textarea:focus { border-color:var(--blue-600); outline:none; }
+.pn-qlink { font-size:11px; font-weight:700; color:var(--blue-600); text-decoration:none; }
+.pn-qlink:hover { text-decoration:underline; }
+.pn-chks { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+.pn-chk { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; background:var(--white,#fff); border:1px solid var(--gray-200); border-radius:999px; padding:5px 11px; cursor:pointer; }
+.dark .pn-chk { background:var(--gray-800); border-color:var(--gray-600); }
+.pn-fbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding-top:12px; border-top:1px solid var(--gray-200); }
+.dark .pn-fbar { border-color:var(--gray-700); }
+.pn-fopts { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:12.5px; color:var(--gray-600); }
+.dark .pn-fopts { color:var(--gray-300); }
+.pn-fopts label { display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
+.pn-fbtns { display:flex; flex-wrap:wrap; gap:8px; }
 </style>
 <body>
 
@@ -3562,7 +3591,9 @@ function saveModule(id) {
     }
     Object.assign(m, { name, desc, icon: window._selEmoji, status, meta, tipo });
   } else {
-    state.modules.push({ id: 'mod_' + Date.now(), name, desc, icon: window._selEmoji, status, meta, tipo, tasks: [] });
+    const nuevo = { id: 'mod_' + Date.now(), name, desc, icon: window._selEmoji, status, meta, tipo, tasks: [] };
+    if (tipo !== 'capital') nuevo.panel = { areas: PN_AREAS.map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' })) };
+    state.modules.push(nuevo);
   }
   closeModal(); saveLocal(); renderSidebar(); goPage(currentPage);
 }
@@ -3599,12 +3630,206 @@ const PN_AREAS = [
 const PN_ESTADOS = { pendiente: 'Pendiente', en_curso: 'En curso', espera: 'Esperando al cliente', lista: 'Lista', bloqueada: 'Bloqueada' };
 const PN_REDES = ['YouTube', 'Facebook', 'TikTok', 'Instagram', 'WhatsApp'];
 const PN_MAX_BYTES = 50 * 1024 * 1024;
+const PN_INSUMOS = ['Logo en buena calidad', 'Textos / portafolio', 'Fotos y videos', 'Accesos / dominio'];
+const PN_FICHAS = {
+  datos: {
+    titulo: '📋 Ficha completa del cliente',
+    sub: 'Registra toda la información del negocio para arrancar y desbloquear las demás áreas de trabajo.',
+    secciones: [
+      { t: '🏢 Datos del negocio', f: [
+        { id: 'empresa', l: 'Nombre comercial / Empresa *', ph: 'Ej: Funeraria Recordar' },
+        { id: 'razon', l: 'Razón social', ph: 'Ej: Inversiones Recordar S.A.S.' },
+        { id: 'nit', l: 'NIT / RUT / Documento', ph: 'Ej: 900.123.456-7' },
+        { id: 'rubro', l: 'Sector o qué fabrica / vende', ph: 'Ej: Planes exequiales y previsión' },
+        { id: 'ciudad', l: 'Ciudad / País', ph: 'Ej: Bogotá, Colombia' },
+        { id: 'direccion', l: 'Dirección', ph: 'Dirección principal o sede' }
+      ]},
+      { t: '👤 Contacto principal', f: [
+        { id: 'contacto', l: 'Nombre del contacto *', ph: 'Quién toma decisiones o aprueba' },
+        { id: 'cargo', l: 'Cargo', ph: 'Ej: Gerente comercial' },
+        { id: 'telefono', l: 'WhatsApp / Teléfono', type: 'tel', act: 'wa', ph: 'Ej: 3001234567' },
+        { id: 'email', l: 'Correo electrónico', type: 'email', act: 'mail', ph: 'correo@empresa.com' }
+      ]},
+      { t: '👥 Contacto secundario / Facturación', f: [
+        { id: 'contacto2', l: 'Nombre secundario / Pagos', ph: 'Opcional' },
+        { id: 'tel2', l: 'Teléfono secundario', type: 'tel', act: 'wa', ph: 'Opcional' },
+        { id: 'email2', l: 'Correo de facturación', type: 'email', act: 'mail', ph: 'facturacion@empresa.com' }
+      ]},
+      { t: '🌐 Presencia digital y materiales', f: [
+        { id: 'web', l: 'Sitio web actual', type: 'url', act: 'link', ph: 'https://…' },
+        { id: 'drive', l: 'Carpeta Drive (logo, fotos, textos)', type: 'url', act: 'link', ph: 'https://drive.google.com/…' },
+        { id: 'instagram', l: 'Instagram', ph: '@usuario o enlace' },
+        { id: 'facebook', l: 'Facebook', ph: 'Nombre de página o enlace' },
+        { id: 'tiktok', l: 'TikTok / YouTube', ph: '@usuario o canal' },
+        { id: 'insumos', l: 'Materiales recibidos del cliente', type: 'checks', opts: PN_INSUMOS, full: true }
+      ]},
+      { t: '💼 Acuerdo comercial', f: [
+        { id: 'valor', l: 'Mensualidad / Valor acordado (COP)', type: 'cop', ph: '0' },
+        { id: 'inicio', l: 'Fecha de inicio', type: 'date' },
+        { id: 'corte', l: 'Día de cobro / frecuencia', ph: 'Ej: Mensual día 5' },
+        { id: 'responsable', l: 'Responsable interno', ph: 'Quién lleva la cuenta' },
+        { id: 'alcance', l: 'Servicios contratados y observaciones', type: 'textarea', full: true, ph: 'Alcance del servicio, horarios de atención, detalles clave…' }
+      ]}
+    ]
+  },
+  web: {
+    titulo: '🌐 Ficha técnica de Página web',
+    secciones: [{ f: [
+      { id: 'url', l: 'Dominio / URL final', type: 'url', act: 'link', ph: 'https://cliente.com' },
+      { id: 'proveedor', l: 'Proveedor dominio / hosting', ph: 'Ej: Hostinger, GoDaddy, Cloudflare' },
+      { id: 'preview', l: 'Enlace borrador / vista previa', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'objetivo', l: 'Objetivo y secciones clave', type: 'textarea', full: true, ph: 'Captar leads por WhatsApp, catálogo, formulario…' }
+    ]}]
+  },
+  app: {
+    titulo: '📱 Ficha técnica de App móvil',
+    secciones: [{ f: [
+      { id: 'nombre', l: 'Nombre de la App', ph: 'Nombre en tiendas' },
+      { id: 'plataformas', l: 'Plataformas', ph: 'Ej: Android, iOS, PWA' },
+      { id: 'enlace', l: 'Enlace tienda / APK / prueba', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'version', l: 'Versión y funcionalidades', type: 'textarea', full: true, ph: 'Módulos clave, acceso, notificaciones…' }
+    ]}]
+  },
+  redes: {
+    titulo: '📣 Canales de Redes sociales',
+    secciones: [{ f: [
+      { id: 'instagram', l: 'Instagram', ph: '@usuario o URL' },
+      { id: 'facebook', l: 'Facebook', ph: 'Página o URL' },
+      { id: 'tiktok', l: 'TikTok', ph: '@usuario o URL' },
+      { id: 'youtube', l: 'YouTube', ph: 'Canal o URL' },
+      { id: 'whatsapp', l: 'WhatsApp Business', type: 'tel', act: 'wa', ph: 'Número de atención' },
+      { id: 'frecuencia', l: 'Frecuencia de publicación', ph: 'Ej: 3 posts + 2 reels / semana' },
+      { id: 'estilo', l: 'Tono y lineamientos de marca', type: 'textarea', full: true, ph: 'Colores, estilo visual, palabras prohibidas…' }
+    ]}]
+  },
+  contenido: {
+    titulo: '🎬 Plan de Creación de contenido',
+    secciones: [{ f: [
+      { id: 'pilares', l: 'Pilares de contenido', ph: 'Ej: Educativo, testimonios, ofertas' },
+      { id: 'formato', l: 'Formatos principales', ph: 'Ej: Reels, carruseles, fotos' },
+      { id: 'drive', l: 'Carpeta Drive de piezas / brutos', type: 'url', act: 'link', ph: 'https://drive.google.com/…' },
+      { id: 'cantidad', l: 'Entregables por mes', ph: 'Ej: 12 piezas + 4 videos' }
+    ]}]
+  },
+  campanas: {
+    titulo: '📢 Ficha de Campañas de marketing',
+    secciones: [{ f: [
+      { id: 'plataforma', l: 'Plataforma de pauta', ph: 'Ej: Meta Ads, Google Ads, TikTok Ads' },
+      { id: 'presupuesto', l: 'Presupuesto mensual (COP)', type: 'cop', ph: '0' },
+      { id: 'objetivo', l: 'Objetivo de campaña', ph: 'Ej: Mensajes WhatsApp, registros, ventas' },
+      { id: 'enlace', l: 'Enlace a cuenta / reporte', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'publico', l: 'Segmentación y notas', type: 'textarea', full: true, ph: 'Ciudades, edades, intereses, resultados…' }
+    ]}]
+  },
+  ofertas: {
+    titulo: '🏷️ Ficha de Oferta',
+    secciones: [{ f: [
+      { id: 'titulo', l: 'Nombre de la oferta', ph: 'Ej: 20% dto plan familiar' },
+      { id: 'precio', l: 'Precio / Descuento', ph: 'Ej: $49.900 o 2x1' },
+      { id: 'vigencia', l: 'Vigente hasta', type: 'date' },
+      { id: 'enlace', l: 'Enlace de publicación', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'condiciones', l: 'Condiciones y vigencia', type: 'textarea', full: true, ph: 'Términos de la oferta…' }
+    ]}]
+  },
+  bonos: {
+    titulo: '🎟️ Ficha de Bonos promocionales',
+    secciones: [{ f: [
+      { id: 'nombre', l: 'Nombre del bono', ph: 'Ej: Bono bienvenida $30.000' },
+      { id: 'valor', l: 'Valor o beneficio', ph: 'Ej: $30.000 COP / 15% dto' },
+      { id: 'vigencia', l: 'Válido hasta', type: 'date' },
+      { id: 'reglas', l: 'Reglas de redención y control', type: 'textarea', full: true, ph: 'Dónde aplica, límite por cliente…' }
+    ]}]
+  },
+  eventos: {
+    titulo: '📅 Ficha del Evento',
+    secciones: [{ f: [
+      { id: 'nombre', l: 'Nombre del evento', ph: 'Nombre o tema' },
+      { id: 'fecha', l: 'Fecha del evento', type: 'date' },
+      { id: 'lugar', l: 'Lugar o enlace virtual', ph: 'Dirección o URL Zoom/Meet' },
+      { id: 'meta', l: 'Meta de asistentes y logística', type: 'textarea', full: true, ph: 'Convocatoria, responsables, materiales…' }
+    ]}]
+  },
+  patrocinadores: {
+    titulo: '🤝 Ficha de Patrocinadores',
+    secciones: [{ f: [
+      { id: 'meta', l: 'Meta de patrocinios (COP)', type: 'cop', ph: '0' },
+      { id: 'paquetes', l: 'Paquetes / Categorías', ph: 'Ej: Oro, Plata, Bronce' },
+      { id: 'enlace', l: 'Enlace propuesta comercial', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'notas', l: 'Prospectos clave y acuerdos', type: 'textarea', full: true, ph: 'Empresas contactadas y condiciones…' }
+    ]}]
+  },
+  revista: {
+    titulo: '📖 Ficha de Revista',
+    secciones: [{ f: [
+      { id: 'edicion', l: 'Edición / Número', ph: 'Ej: Edición #4 · Dic 2026' },
+      { id: 'cierre', l: 'Fecha de cierre editorial', type: 'date' },
+      { id: 'formato', l: 'Formato', ph: 'Digital, impresa o ambas' },
+      { id: 'enlace', l: 'Enlace diseño / PDF', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'notas', l: 'Notas editoriales y pauta', type: 'textarea', full: true, ph: 'Artículos, anunciantes, tiraje…' }
+    ]}]
+  },
+  ferias: {
+    titulo: '🛍️ Ficha de Feria de descuento',
+    secciones: [{ f: [
+      { id: 'nombre', l: 'Nombre de la feria', ph: 'Nombre de la jornada' },
+      { id: 'fecha', l: 'Fecha de realización', type: 'date' },
+      { id: 'lugar', l: 'Lugar / Ciudad', ph: 'Centro comercial, plaza o virtual' },
+      { id: 'meta', l: 'Meta de comercios inscritos', ph: 'Ej: 30 marcas participantes' },
+      { id: 'notas', l: 'Logística y condiciones', type: 'textarea', full: true, ph: 'Requisitos, stands, difusión…' }
+    ]}]
+  },
+  facturacion: {
+    titulo: '🧾 Ficha de Facturación y cobros',
+    secciones: [{ f: [
+      { id: 'valor', l: 'Valor a cobrar (COP)', type: 'cop', ph: '0' },
+      { id: 'periodicidad', l: 'Periodicidad', ph: 'Ej: Mensual, Pago único, Quincenal' },
+      { id: 'proximo', l: 'Próxima fecha de cobro', type: 'date' },
+      { id: 'metodo', l: 'Método / Cuenta de pago', ph: 'Ej: Bancolombia, Nequi, Transferencia' },
+      { id: 'enlace', l: 'Enlace factura / soporte Drive', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'notas', l: 'Notas de facturación', type: 'textarea', full: true, ph: 'Datos tributarios, retenciones, observaciones…' }
+    ]}]
+  }
+};
 let pnAbierta = {}, pnUrlCache = {};
 function pnDe(m) { return m && m.panel && Array.isArray(m.panel.areas) ? m.panel : null; }
 function pnArea(m, k) { const p = pnDe(m); return p ? p.areas.find(a => a.k === k) : null; }
 function pnCat(a) { return PN_AREAS.find(x => x.k === a.k) || { k: a.k, n: a.n || a.k, i: a.i || '📌', dep: [], pasos: [] }; }
 function pnTareas(m, k) { return (m.tasks || []).filter(t => t.area === k); }
-function pnAvance(m, a) { if (a.estado === 'lista') return 100; const t = pnTareas(m, a.k); return t.length ? Math.round(t.filter(x => x.done).length / t.length * 100) : 0; }
+function pnFichaPrellenar(m, a) {
+  const f = (a && a.ficha && typeof a.ficha === 'object') ? { ...a.ficha } : {};
+  const p = embDeProyecto(m.id)[0] || null;
+  if (a.k === 'datos') {
+    const ct = ctList().find(c => (c.proyectos || []).indexOf(m.id) >= 0) || null;
+    if (!f.empresa) f.empresa = (p && p.nombre) || m.name || '';
+    if (!f.rubro) f.rubro = (p && p.rubro) || m.desc || '';
+    if (!f.contacto) f.contacto = (p && p.contacto) || (ct && ct.nombre) || '';
+    if (!f.cargo && ct && ct.cargo) f.cargo = ct.cargo;
+    if (!f.telefono) f.telefono = (p && p.telefono) || (ct && ct.telefono) || '';
+    if (!f.email) f.email = (p && p.email) || (ct && ct.email) || '';
+    if (!f.ciudad) f.ciudad = (p && p.ciudad) || (ct && ct.ciudad) || '';
+    if (!f.responsable && p && p.responsable) f.responsable = p.responsable;
+    if (!f.valor) f.valor = (p && (Number(p.mensualidad) || Number(p.valorProyecto))) || Number(m.meta) || '';
+    if (!f.alcance && p) {
+      const sv = (p.servicios || []).length ? 'Servicios: ' + p.servicios.join(', ') : '';
+      f.alcance = [sv, p.notas || ''].filter(Boolean).join('\n');
+    }
+  } else if (a.k === 'facturacion' && !f.valor) {
+    f.valor = (p && (Number(p.mensualidad) || Number(p.valorProyecto))) || Number(m.meta) || '';
+  }
+  return f;
+}
+function pnAvance(m, a) {
+  if (a.estado === 'lista') return 100;
+  const t = pnTareas(m, a.k);
+  if (t.length) return Math.round(t.filter(x => x.done).length / t.length * 100);
+  const spec = PN_FICHAS[a.k], f = a.ficha || {};
+  if (spec) {
+    const campos = spec.secciones.flatMap(s => s.f);
+    const llenos = campos.filter(c => c.type === 'checks' ? Array.isArray(f[c.id]) && f[c.id].length : !!String(f[c.id] || '').trim()).length;
+    if (llenos) return Math.min(90, Math.round(llenos / campos.length * 100));
+  }
+  return 0;
+}
 function pnBloqueo(m, a) { if (a.estado === 'lista') return []; return (a.dep || []).map(k => pnArea(m, k)).filter(x => x && x.estado !== 'lista').map(x => pnCat(x).n); }
 function pnEstadoVis(m, a) {
   if (pnBloqueo(m, a).length) return 'bloqueada';
@@ -3615,8 +3840,9 @@ function pnLog(a, texto) { if (!Array.isArray(a.bit)) a.bit = []; a.bit.unshift(
 function pnPct(m) { const p = pnDe(m); if (!p || !p.areas.length) return 0; return Math.round(p.areas.reduce((s, a) => s + pnAvance(m, a), 0) / p.areas.length); }
 function pnFechaHora(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
 function pnBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
-function pnRefrescar(mid) {
-  const y = window.scrollY, pc = document.getElementById('page-content'), sy = pc ? pc.scrollTop : 0;
+function pnRefrescar(mid, irArriba) {
+  const pc = document.getElementById('page-content');
+  const y = irArriba ? 0 : window.scrollY, sy = irArriba ? 0 : (pc ? pc.scrollTop : 0);
   if (currentPage === 'mod_' + mid) renderModule(mid); else if (currentPage === 'tablero') renderTablero();
   window.scrollTo(0, y); if (pc) pc.scrollTop = sy;
 }
@@ -3624,19 +3850,128 @@ function pnHtml(m) {
   const mid = embAttr(m.id), p = pnDe(m), otros = Object.keys((profilesData && profilesData.profiles) || {}).length > 1;
   const origen = (m.origenNombre ? `<span class="pn-tag">📥 Viene de ${escHtml(m.origenNombre)}</span>` : '') + (m.pasoA ? `<span class="pn-tag">➡️ Pasó a ${escHtml(m.pasoA.nombre)}</span>` : '');
   const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button>${otros ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
-  if (!p || !p.areas.length) return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo</div><div class="so-sub">Activa las áreas que trabajas para este cliente (página web, redes, campañas…) y mira cómo va cada una.</div></div><div class="so-btns"><button type="button" class="btn-add" onclick="pnElegir('${mid}')">Activar áreas</button></div></div>${origen}</div>`;
+  if (!p || !p.areas.length) return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo</div><div class="so-sub">Activa las áreas que trabajas para este cliente (datos del cliente, página web, redes, campañas…) y mira cómo va cada una.</div></div><div class="so-btns"><button type="button" class="btn-add" onclick="pnElegir('${mid}')">Activar áreas</button></div></div>${origen}</div>`;
+  const abierta = p.areas.find(a => a.k === pnAbierta[m.id]);
+  if (abierta) {
+    return `<div class="card pn-card" id="pn-${mid}">${pnDetalle(m, abierta, true)}</div>`;
+  }
   const tiles = p.areas.map(a => {
     const c = pnCat(a), e = pnEstadoVis(m, a), av = pnAvance(m, a);
-    return `<button type="button" class="pn-tile${pnAbierta[m.id] === a.k ? ' on' : ''}" onclick="pnAbrir('${mid}','${embAttr(a.k)}')"><span class="pn-ic">${c.i}</span><span class="pn-tn"><b>${escHtml(c.n)}</b><span class="pn-bar"><i style="width:${av}%"></i></span><small>${av}%</small></span><span class="pn-chip pn-s-${e}">${PN_ESTADOS[e]}</span></button>`;
+    return `<button type="button" class="pn-tile" onclick="pnAbrir('${mid}','${embAttr(a.k)}')"><span class="pn-ic">${c.i}</span><span class="pn-tn"><b>${escHtml(c.n)}</b><span class="pn-bar"><i style="width:${av}%"></i></span><small>${av}%</small></span><span class="pn-chip pn-s-${e}">${PN_ESTADOS[e]}</span></button>`;
   }).join('');
   const rec = p.areas.flatMap(a => (a.bit || []).map(b => ({ ...b, an: pnCat(a).n }))).sort((x, y) => String(y.f).localeCompare(String(x.f))).slice(0, 4);
-  const abierta = p.areas.find(a => a.k === pnAbierta[m.id]);
-  return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo <span class="plan-n">${p.areas.length} áreas · ${pnPct(m)}%</span></div><div class="so-sub">Toca un área para ver cómo va: tareas, actividad, archivos, enlaces y notas.</div></div><div class="so-btns">${btns}</div></div>${origen ? `<div class="pn-tags">${origen}</div>` : ''}
+  return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo <span class="plan-n">${p.areas.length} áreas · ${pnPct(m)}%</span></div><div class="so-sub">Toca una tarjeta para abrirla y trabajar: formularios, tareas, archivos, enlaces y actividad.</div></div><div class="so-btns">${btns}</div></div>${origen ? `<div class="pn-tags">${origen}</div>` : ''}
     <div class="pn-grid">${tiles}</div>
-    ${rec.length && !abierta ? `<div class="pn-rec"><b>Actividad reciente</b>${rec.map(b => `<div><span>${pnFechaHora(b.f)}</span> · <em>${escHtml(b.an)}</em> · ${escHtml(b.t)}</div>`).join('')}</div>` : ''}
-    ${abierta ? pnDetalle(m, abierta) : ''}</div>`;
+    ${rec.length ? `<div class="pn-rec"><b>Actividad reciente</b>${rec.map(b => `<div><span>${pnFechaHora(b.f)}</span> · <em>${escHtml(b.an)}</em> · ${escHtml(b.t)}</div>`).join('')}</div>` : ''}</div>`;
 }
-function pnDetalle(m, a) {
+function pnAccionCampo(f, val) {
+  const s = String(val || '').trim(); if (!s) return '';
+  if (f.act === 'wa') { const u = embWa(s); return u ? `<a class="pn-qlink" href="${embAttr(u)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : ''; }
+  if (f.act === 'mail') return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(s) ? `<a class="pn-qlink" href="mailto:${embAttr(s)}">✉️ Correo</a>` : '';
+  if (f.act === 'link') { const u = embUrlSegura(/^https?:\/\//i.test(s) ? s : 'https://' + s); return u ? `<a class="pn-qlink" href="${embAttr(u)}" target="_blank" rel="noopener noreferrer">🔗 Abrir</a>` : ''; }
+  return '';
+}
+function pnFichaHtml(m, a) {
+  const spec = PN_FICHAS[a.k], mid = embAttr(m.id), k = embAttr(a.k);
+  if (!spec) return '';
+  const datos = pnFichaPrellenar(m, a), esDatos = a.k === 'datos';
+  const renderCampo = f => {
+    const val = datos[f.id], eid = 'pnf-' + embAttr(f.id);
+    if (f.type === 'checks') {
+      const sel = new Set(Array.isArray(val) ? val : []);
+      return `<div class="pn-fld full"><label>${escHtml(f.l)}</label><div class="pn-chks">${f.opts.map(op => `<label class="pn-chk"><input type="checkbox" class="pnf-ck" data-f="${embAttr(f.id)}" value="${embAttr(op)}"${sel.has(op) ? ' checked' : ''}><span>${escHtml(op)}</span></label>`).join('')}</div></div>`;
+    }
+    if (f.type === 'textarea') {
+      return `<div class="pn-fld full"><label for="${eid}">${escHtml(f.l)}</label><textarea id="${eid}" rows="3" maxlength="4000" placeholder="${embAttr(f.ph || '')}">${escHtml(val || '')}</textarea></div>`;
+    }
+    const vAttr = f.type === 'cop' ? (Number(val) ? Number(val).toLocaleString('es-CO') : '') : String(val || '');
+    const inpType = (f.type === 'date' || f.type === 'email' || f.type === 'tel' || f.type === 'url') ? f.type : 'text';
+    const extra = f.type === 'cop' ? ' inputmode="numeric" oninput="formatCOPInput(this)"' : '';
+    return `<div class="pn-fld${f.full ? ' full' : ''}"><label for="${eid}"><span>${escHtml(f.l)}</span>${pnAccionCampo(f, val)}</label><input type="${inpType}" id="${eid}" value="${embAttr(vAttr)}" placeholder="${embAttr(f.ph || '')}"${extra}></div>`;
+  };
+  const cuerpo = spec.secciones.map(s => `${s.t ? `<div class="pn-fsec">${escHtml(s.t)}</div>` : ''}<div class="pn-fgrid">${s.f.map(renderCampo).join('')}</div>`).join('');
+  return `<div class="pn-ficha" id="pnf-wrap" data-mid="${mid}" data-k="${k}">
+    <div style="margin-bottom:10px"><div style="font-size:15px;font-weight:800">${escHtml(spec.titulo)}</div>${spec.sub ? `<div class="so-sub">${escHtml(spec.sub)}</div>` : ''}</div>
+    ${cuerpo}
+    <div class="pn-fbar">
+      <div class="pn-fopts">${esDatos ? `<label><input type="checkbox" id="pnf-sync-ct" checked> Guardar también en Contactos</label>` : ''}</div>
+      <div class="pn-fbtns">
+        <button type="button" class="btn-add" onclick="pnFichaGuardar('${mid}','${k}',false)">💾 Guardar ficha</button>
+        ${a.estado !== 'lista' ? `<button type="button" class="btn-confirm" onclick="pnFichaGuardar('${mid}','${k}',true)">✅ ${esDatos ? 'Guardar y desbloquear áreas' : 'Guardar y marcar Lista'}</button>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+function pnFichaLeerDOM(k) {
+  const spec = PN_FICHAS[k], data = {};
+  if (!spec) return data;
+  spec.secciones.forEach(s => s.f.forEach(f => {
+    if (f.type === 'checks') {
+      data[f.id] = [...document.querySelectorAll('.pnf-ck[data-f="' + f.id + '"]:checked')].map(x => x.value);
+      return;
+    }
+    const el = document.getElementById('pnf-' + f.id);
+    if (el) data[f.id] = f.type === 'cop' ? parseCOP(el.value) : el.value.trim();
+  }));
+  return data;
+}
+function pnFichaGuardar(mid, k, marcarLista) {
+  const m = modPorId(mid), a = m && pnArea(m, k), spec = PN_FICHAS[k];
+  if (!m || !a || !spec) return;
+  const data = pnFichaLeerDOM(k);
+  if (k === 'datos' && marcarLista && !data.empresa && !data.contacto) {
+    showToast('⚠️ Escribe al menos el nombre del negocio o contacto');
+    const first = document.getElementById('pnf-empresa'); if (first) first.focus();
+    return;
+  }
+  a.ficha = data;
+  if (k === 'datos') {
+    if (!m.desc && data.rubro) m.desc = data.rubro;
+    const p = embDeProyecto(m.id)[0];
+    if (p) {
+      if (data.rubro) p.rubro = data.rubro;
+      if (data.contacto) p.contacto = data.contacto;
+      if (data.telefono) p.telefono = data.telefono;
+      if (data.email) p.email = data.email;
+      if (data.ciudad) p.ciudad = data.ciudad;
+      if (data.responsable) p.responsable = data.responsable;
+    }
+    const syncCt = document.getElementById('pnf-sync-ct');
+    if (syncCt && syncCt.checked && (data.contacto || data.empresa)) {
+      const nomCt = data.contacto || data.empresa;
+      const ex = ctList().find(c => (c.proyectos || []).indexOf(m.id) >= 0 && (
+        (data.contacto && c.nombre.toLowerCase() === data.contacto.toLowerCase()) ||
+        (data.email && c.email && c.email.toLowerCase() === data.email.toLowerCase())
+      ));
+      const payloadCt = {
+        nombre: nomCt,
+        tipo: m.status === 'marcha' ? 'cliente' : 'prospecto',
+        empresa: data.empresa || m.name || '',
+        cargo: data.cargo || '',
+        telefono: data.telefono || '',
+        email: data.email || '',
+        ciudad: data.ciudad || ''
+      };
+      if (ex) Object.assign(ex, payloadCt);
+      else ctCrear(Object.assign(payloadCt, { notas: '', proyectos: [m.id] }));
+    }
+  }
+  if (marcarLista) {
+    a.estado = 'lista';
+    pnLog(a, 'Ficha guardada y área marcada como Lista');
+  } else {
+    if ((a.estado || 'pendiente') === 'pendiente') a.estado = 'en_curso';
+    pnLog(a, 'Ficha actualizada');
+  }
+  pnGuardar(mid);
+  showToast(marcarLista ? '✅ Ficha guardada y área Lista' : '💾 Ficha del área guardada');
+}
+function pnDesbloquear(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
+  a.dep = []; pnLog(a, 'Área desbloqueada manualmente'); pnGuardar(mid);
+  showToast('🔓 Área lista para trabajar');
+}
+function pnDetalle(m, a, solo) {
   const mid = embAttr(m.id), k = embAttr(a.k), c = pnCat(a), tareas = pnTareas(m, a.k).slice().sort((x, y) => (x.done - y.done) || String(x.date || '9999').localeCompare(String(y.date || '9999')));
   const bloq = pnBloqueo(m, a), deps = (a.dep || []).map(d => pnArea(m, d)).filter(Boolean);
   const est = ['pendiente', 'en_curso', 'espera', 'lista'].map(e => `<option value="${e}"${a.estado === e ? ' selected' : ''}>${PN_ESTADOS[e]}</option>`).join('');
@@ -3650,11 +3985,12 @@ function pnDetalle(m, a) {
   }).join('');
   const enl = (a.enlaces || []).map(e => `<div class="pn-e"><a href="${embAttr(e.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escHtml(e.t || e.url)}</a><button type="button" class="pn-x" onclick="pnEnlaceQuitar('${mid}','${k}','${embAttr(e.id)}')">×</button></div>`).join('');
   const chips = a.k === 'redes' ? `<div class="pn-chips">${PN_REDES.map(r => `<button type="button" class="pn-chip2" onclick="document.getElementById('pn-et').value='${r}';document.getElementById('pn-eu').focus()">${r}</button>`).join('')}</div>` : '';
-  return `<div class="pn-det"><div class="pn-dh"><div class="pn-dt">${c.i} ${escHtml(c.n)}</div>
+  return `<div class="pn-det${solo ? ' pn-solo' : ''}"><div class="pn-dh">${solo ? `<button type="button" class="pn-back" onclick="pnAbrir('${mid}','')">← Volver a las áreas</button>` : ''}<div class="pn-dt">${c.i} ${escHtml(c.n)}</div>
       <label class="pn-sel">Estado <select onchange="pnEstado('${mid}','${k}',this.value)">${est}</select></label>
       <button type="button" class="edit-btn" onclick="pnDepsForm('${mid}','${k}')">🔒 Depende de${deps.length ? ' (' + deps.length + ')' : ''}</button>
-      <button type="button" class="pn-x" title="Cerrar el área" onclick="pnAbrir('${mid}','')">✕</button></div>
-    ${bloq.length ? `<div class="pn-aviso">🔒 Bloqueada: primero debe estar lista ${bloq.map(n => '<b>' + escHtml(n) + '</b>').join(', ')}.</div>` : ''}
+      ${solo ? '' : `<button type="button" class="pn-x" title="Cerrar el área" onclick="pnAbrir('${mid}','')">✕</button>`}</div>
+    ${bloq.length ? `<div class="pn-aviso" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><span>🔒 Sugerencia de orden: primero completa ${bloq.map(n => '<b>' + escHtml(n) + '</b>').join(', ')} (igual ya puedes trabajar aquí).</span><button type="button" class="edit-btn" onclick="pnDesbloquear('${mid}','${k}')">🔓 Quitar bloqueo</button></div>` : ''}
+    ${pnFichaHtml(m, a)}
     <div class="pn-cols"><div><div class="pn-h">Tareas del área</div>${tl}
         <div class="pn-form"><input type="text" id="pn-tn" placeholder="Nueva tarea del área…" maxlength="160" onkeydown="if(event.key==='Enter')pnTareaAgregar('${mid}','${k}')"><input type="date" id="pn-td"><button type="button" class="btn-add" onclick="pnTareaAgregar('${mid}','${k}')">+ Tarea</button></div>${sug}</div>
       <div><div class="pn-h">Registro de actividad</div>${bit}
@@ -3666,8 +4002,15 @@ function pnDetalle(m, a) {
     <div class="pn-form"><input type="text" id="pn-et" placeholder="Nombre (ej: Instagram)" maxlength="60"><input type="text" id="pn-eu" placeholder="https://…" maxlength="400" onkeydown="if(event.key==='Enter')pnEnlaceAgregar('${mid}','${k}')"><button type="button" class="btn-add" onclick="pnEnlaceAgregar('${mid}','${k}')">+ Enlace</button></div>
     <textarea class="pn-notas" rows="3" maxlength="6000" placeholder="Notas del área (usuario, correo de la cuenta, decisiones… no guardes contraseñas)" onchange="pnNotas('${mid}','${k}',this.value)">${escHtml(a.notas || '')}</textarea></div>`;
 }
-function pnAbrir(mid, k) { pnAbierta[mid] = (pnAbierta[mid] === k) ? '' : k; pnRefrescar(mid); }
-function pnGuardar(mid) { saveLocal(); renderSidebar(); pnRefrescar(mid); }
+function pnAbrir(mid, k) { pnAbierta[mid] = (pnAbierta[mid] === k) ? '' : k; pnRefrescar(mid, true); }
+function pnGuardar(mid) {
+  const w = document.getElementById('pnf-wrap');
+  if (w && w.dataset.mid === mid && PN_FICHAS[w.dataset.k]) {
+    const m = modPorId(mid), ar = m && pnArea(m, w.dataset.k);
+    if (ar) ar.ficha = pnFichaLeerDOM(w.dataset.k);
+  }
+  saveLocal(); renderSidebar(); pnRefrescar(mid);
+}
 function pnEstado(mid, k, v) {
   const m = modPorId(mid), a = m && pnArea(m, k); if (!a || !PN_ESTADOS[v] || v === 'bloqueada') return;
   pnLog(a, 'Estado: ' + PN_ESTADOS[a.estado || 'pendiente'] + ' → ' + PN_ESTADOS[v]); a.estado = v; pnGuardar(mid);
@@ -4547,6 +4890,7 @@ function embCard(p, idx) {
     ${p.etapa === 'perdido' && p.motivoPerdido ? `<div class="emb-rubro"><b>Motivo:</b> ${escHtml(p.motivoPerdido)}</div>` : ''}
     <div class="emb-btns">
       ${next ? `<button class="emb-move" onclick="embMove('${id}','${next.id}')">Pasar a ${next.name} →</button>` : ''}
+      ${p.etapa !== 'perdido' ? `<button type="button" class="emb-move sec" onclick="embIrAPanel('${id}','datos')" title="Abrir formulario de Datos del cliente">👥 Datos</button><button type="button" class="emb-move sec" onclick="embIrAPanel('${id}','')" title="Abrir el Panel de trabajo de este cliente">🧩 Panel</button>` : ''}
       ${puedePerder ? `<button class="emb-move sec" onclick="embOpen('${id}','perdido')">Marcar perdido</button>` : ''}
       ${p.etapa === 'perdido' ? `<button class="emb-move" onclick="embMove('${id}','prospecto')">Reabrir como Prospecto</button>` : ''}
       ${p.etapa === 'activo' && !p.pasoA && Object.keys(profilesData.profiles || {}).length > 1 ? `<button class="emb-move" onclick="pasarAbrir('emb:${id}')">➡️ Pasar a otro negocio</button>` : ''}
@@ -4632,13 +4976,66 @@ function embTeclas(e) {
 }
 document.addEventListener('keydown', embTeclas);
 
+function embSincronizarPanel(p, activarCliente) {
+  if (!p) return null;
+  let m = p.moduleId ? modPorId(p.moduleId) : null;
+  const esActivo = !!(activarCliente || p.etapa === 'activo');
+  let creado = false;
+  if (!m) {
+    m = {
+      id: 'mod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      name: p.nombre || 'Cliente sin nombre',
+      desc: p.rubro || '',
+      icon: ICON_KEYS[(state.modules || []).length % ICON_KEYS.length] || 'building',
+      status: esActivo ? 'marcha' : 'planificacion',
+      sit: 'open',
+      prog: 'inprogress',
+      meta: Number(p.mensualidad) || Number(p.valorProyecto) || 0,
+      tipo: Number(p.mensualidad) ? 'mensual' : 'ingreso',
+      tasks: []
+    };
+    state.modules.push(m);
+    p.moduleId = m.id;
+    creado = true;
+  } else if (esActivo) {
+    m.status = 'marcha';
+    if (!m.sit || m.sit === 'closed') m.sit = 'open';
+  }
+  if (!m.panel || !Array.isArray(m.panel.areas) || !m.panel.areas.length) {
+    m.panel = { areas: PN_AREAS.map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' })) };
+  }
+  let datos = pnArea(m, 'datos');
+  if (!datos) {
+    datos = { k: 'datos', estado: 'pendiente', dep: [], bit: [], enlaces: [], archivos: [], notas: '' };
+    m.panel.areas.unshift(datos);
+  }
+  datos.ficha = pnFichaPrellenar(m, datos);
+  if (creado || esActivo) {
+    const msg = esActivo ? 'Cliente activo: listo en Panel de trabajo desde el Embudo' : 'Panel de trabajo abierto desde Prospecto';
+    if (!(datos.bit || []).some(b => b.t === msg)) pnLog(datos, msg);
+  }
+  return m;
+}
+function embIrAPanel(pid, areaKey) {
+  const p = embList().find(x => x.id === pid);
+  if (!p) return;
+  const m = embSincronizarPanel(p, p.etapa === 'activo');
+  if (!m) return;
+  saveLocal(); renderSidebar(); closeModal();
+  pnAbierta[m.id] = areaKey || '';
+  goPage('mod_' + m.id);
+  if (modSec[m.id] !== 'panel') { modSec[m.id] = 'panel'; renderModule(m.id); }
+  window.scrollTo(0, 0);
+}
 function embMove(id, etapa) {
   const p = embList().find(x => x.id === id);
   if (!p) return;
   embLog(p, 'Etapa: ' + embNombreEtapaP(p) + ' → ' + embNombreEtapa(etapa));
   p.etapa = etapa;
   embSincEtapaP(p);
-  saveLocal(); renderEmbudo();
+  if (etapa === 'activo') embSincronizarPanel(p, true);
+  saveLocal(); renderSidebar(); renderEmbudo();
+  if (etapa === 'activo') showToast('✅ Cliente activo: pasado al Panel de trabajo');
 }
 
 function embImportModules() {
@@ -4766,6 +5163,7 @@ function embOpen(id, etapaForzada) {
     <div class="modal-field"><label>Notas</label><textarea id="emb-notas" rows="3">${escHtml(p ? p.notas : '')}</textarea></div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      ${p && p.etapa !== 'perdido' ? `<button class="btn-cancel" type="button" onclick="embIrAPanel('${embAttr(p.id)}','')" title="Abrir el Panel de trabajo de este cliente">🧩 Panel de trabajo</button><button class="btn-add" type="button" onclick="embIrAPanel('${embAttr(p.id)}','datos')" title="Abrir formulario de Datos del cliente">👥 Datos del cliente</button>` : ''}
       ${p ? `<button class="btn-cancel" type="button" onclick="impEmpresa('${embAttr(p.id)}')" title="Imprimir o guardar en PDF la ficha de esta empresa">🖨 Imprimir ficha</button>` : ''}
       <button class="btn-confirm" onclick="embSave()">Guardar</button>
     </div>
@@ -4840,18 +5238,22 @@ function embSave() {
     Object.assign(cur, data);
     if (!cur.moduleId) delete cur.moduleId;
     embSincEtapaP(cur);
+    if (cur.etapa === 'activo' || cur.moduleId) embSincronizarPanel(cur, cur.etapa === 'activo');
   } else {
     nuevoId = 'p_' + Date.now();
-    list.push(Object.assign({ id: nuevoId, desde: new Date().toISOString(), actividades: [], bitacora: [], enlaces: [] }, data));
-    if (!list[list.length - 1].moduleId) delete list[list.length - 1].moduleId;
-    embSincEtapaP(list[list.length - 1]);
+    const nuevoP = Object.assign({ id: nuevoId, desde: new Date().toISOString(), actividades: [], bitacora: [], enlaces: [] }, data);
+    list.push(nuevoP);
+    if (!nuevoP.moduleId) delete nuevoP.moduleId;
+    embSincEtapaP(nuevoP);
+    if (nuevoP.etapa === 'activo' || nuevoP.moduleId) embSincronizarPanel(nuevoP, nuevoP.etapa === 'activo');
   }
-  saveLocal(); renderEmbudo();
+  saveLocal(); renderSidebar(); renderEmbudo();
   if (nuevoId) {            // un prospecto nuevo se vuelve a abrir para cargarle actividades
     embOpen(nuevoId);
     showToast('✅ Prospecto creado: ya puedes agregar actividades');
     return;
   }
+  if (cur && cur.etapa === 'activo') showToast('✅ Cliente activo: actualizado en Panel de trabajo');
   document.getElementById('modal').style.display = 'none';
   embEditId = null;
 }
@@ -7618,7 +8020,9 @@ function embMoverP(id, dir) {
   if (i < 0 || j < 0 || j >= cols.length) return;
   embLog(p, 'Etapa: ' + cols[i].name + ' → ' + cols[j].name);
   if (propias) { p.etapaP = cols[j].id; p.etapa = cols[j].base; } else p.etapa = cols[j].id;
+  if (p.etapa === 'activo') embSincronizarPanel(p, true);
   saveLocal(); renderSidebar(); renderModule(p.moduleId);
+  if (p.etapa === 'activo') showToast('✅ Cliente activo: listo en Panel de trabajo');
 }
 let _ee = null;
 function embEditarEtapas(modId) {
