@@ -2431,6 +2431,7 @@ function anVisorHtml(d) {
 }
 
 function goPage(page) {
+  const cambio = page !== currentPage;
   currentPage = page;
   closeSidebar();
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -2462,6 +2463,7 @@ function goPage(page) {
   else if (page === 'config') renderConfig();
   else if (page.startsWith('mod_')) {
     const id = page.replace('mod_', '');
+    if (cambio) modSec[id] = pnAbierta[id] ? 'panel' : '';
     renderModule(id);
   }
 }
@@ -3894,7 +3896,7 @@ function renderModule(id) {
   const done = m.tasks.filter(t => t.done).length;
   const pct = m.tasks.length ? Math.round(done / m.tasks.length * 100) : 0;
 
-  const html = `
+  const cab = `
   <div class="project-header">
     <div class="ph-top">
       <div class="ph-icon">${modIco(m, 26)}</div>
@@ -3921,8 +3923,9 @@ function renderModule(id) {
     </div>
   </div>
 
-  ${pnHtml(m)}
-
+  `;
+  const secPanel = pnHtml(m);
+  const secTareas = `
   <div class="card">
     <div class="card-title">Tareas del proyecto ${sitChip(m)}</div>
     <div class="mod-action-bar">
@@ -3945,8 +3948,46 @@ function renderModule(id) {
     </div>
   </div>`;
 
-  document.getElementById('page-content').innerHTML = html + ctProyHtml(m) + soProyHtml(m) + dcProyHtml(m) + modEmbudoProyHtml(m) + modEmbudoHtml(m);
+  modPintar(m, cab, secPanel, secTareas);
   setTimeout(pnMiniaturas, 0);
+}
+
+// ═══ Dashboard de tarjetas dentro de cada proyecto ═══
+let modSec = {};
+function modIr(id, sec) {
+  modSec[id] = sec;
+  if (sec !== 'panel') pnAbierta[id] = '';
+  renderModule(id);
+  window.scrollTo(0, 0);
+}
+function modPintar(m, cab, secPanel, secTareas) {
+  const id = embAttr(m.id), sec = modSec[m.id] || '', c = document.getElementById('page-content');
+  if (sec) {
+    const cuerpo = { tareas: secTareas, panel: secPanel, embudo: modEmbudoProyHtml(m) + modEmbudoHtml(m), contactos: ctProyHtml(m), soportes: soProyHtml(m), docs: dcProyHtml(m) }[sec] || '';
+    c.innerHTML = cab + `<div style="margin:0 0 14px"><button type="button" class="edit-btn" onclick="modIr('${id}','')">← Volver al proyecto</button></div>` + cuerpo;
+    return;
+  }
+  const hoy = embToday(), t = m.tasks || [], pend = t.filter(x => !x.done);
+  const venc = pend.filter(x => x.date && x.date < hoy).length;
+  const pct = t.length ? Math.round((t.length - pend.length) / t.length * 100) : 0;
+  const pn = pnDe(m), ps = embDeProyecto(m.id), g = embPorProyecto().find(x => x.id === m.id);
+  const nCon = ctList().filter(x => (x.proyectos || []).indexOf(m.id) >= 0).length;
+  const nSop = soList().filter(x => x.moduleId === m.id).length, nDoc = dcList(m).length;
+  const ir = s => `modIr('${id}','${s}')`;
+  const card = (ic, tit, val, sub, acc, col) => `<div class="stat-card dash-click" role="button" tabindex="0" onclick="${acc}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${acc}}">
+    <div class="stat-label">${ico(ic, 15)}<span>${tit}</span></div>
+    <div class="stat-value" style="${col ? 'color:' + col : ''}">${val}</div>
+    <div class="stat-sub">${sub}</div>
+    <div class="dash-ver">Ver detalle ›</div></div>`;
+  c.innerHTML = cab + '<div class="dash-stats">' + [
+    card('list', 'Tareas', pend.length, venc + ' vencidas · ' + pct + '% cumplido', ir('tareas'), venc ? 'var(--red)' : 'var(--blue-600)'),
+    card('target', 'Panel de trabajo', pn ? pn.areas.length + (pn.areas.length === 1 ? ' área' : ' áreas') : 'Sin activar', pn ? pnPct(m) + '% de avance' : 'Actívalo aquí', ir('panel'), 'var(--blue-600)'),
+    card('funnel', 'Embudo', ps.length, ps.filter(p => p.etapa === 'activo').length + ' activos · ' + fmtCOP(g ? g.total : 0) + '/mes', ir('embudo'), ''),
+    card('users', 'Contactos', nCon, nCon === 1 ? 'persona ligada' : 'personas ligadas', ir('contactos'), ''),
+    card('clip', 'Soportes', nSop, 'documentos con número', ir('soportes'), ''),
+    card('note', 'Documentación', nDoc, 'textos del proyecto', ir('docs'), ''),
+    card('cloud', 'Compartir', cpActivo(m.id) ? 'Activo' : 'Apagado', 'enlace de invitado', `cpAbrir('${id}')`, cpActivo(m.id) ? 'var(--green)' : '')
+  ].join('') + '</div>';
 }
 
 function renderTaskList(tasks, modId) {
