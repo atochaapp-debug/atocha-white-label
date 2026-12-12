@@ -111,6 +111,13 @@ body.auth-on .ob-salir { display:block; }
 .prog-bar { height: 6px; background: rgba(255,255,255,0.15); border-radius: 4px; overflow: hidden; }
 .prog-fill { height: 100%; background: var(--gold); border-radius: 4px; transition: width .5s ease; }
 .sidebar-nav { flex: 1; padding: 12px 0; }
+.neg-acc { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
+.pg-row { display:flex; align-items:center; gap:10px; padding:9px 2px; border-bottom:1px solid var(--gray-200); font-size:13.5px; }
+.pg-row .pg-f { flex:0 0 96px; color:var(--gray-500); }
+.pg-row .pg-c { flex:1; min-width:0; overflow-wrap:anywhere; }
+.pg-row .pg-m { color:var(--green); white-space:nowrap; }
+.pg-row .pn-x { flex:0 0 auto; }
+.pg-prev { opacity:.75; font-style:italic; }
 .nav-fold { display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
 .nav-fold:hover { color: rgba(255,255,255,0.7); }
 .nav-section { padding: 8px 20px 4px; font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1px; }
@@ -1310,7 +1317,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 12-dic · dashboard simple (paso 1) · clientes VIP</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 12-dic · dashboard simple · clientes VIP · panel y pagos por negocio</div>
     </div>
   </nav>
 
@@ -1741,7 +1748,7 @@ function modsPorNumero() {
 }
 function modTxt(m) { return m ? (m.cod ? m.cod + ' · ' : '') + (m.name || '') : ''; }
 function modChip(m) { return m && m.cod ? '<span class="mcod">' + escHtml(m.cod) + '</span>' : ''; }
-function modPorId(id) { return id ? (state.modules || []).find(x => x.id === id) : null; }
+function modPorId(id) { if (id && String(id).indexOf('neg_') === 0) { const x = negComoModulo(id); if (x) return x; } return id ? (state.modules || []).find(x => x.id === id) : null; }
 function modIco(m, size) { return ico(iconoClave(m && m.icon, m && m.name), size); }
 function pintarIconos() {
   document.querySelectorAll('[data-i]').forEach(el => { if (!el.dataset.ok) { el.innerHTML = ico(el.dataset.i, +el.dataset.z || 18); el.dataset.ok = '1'; } });
@@ -2619,6 +2626,7 @@ function goPage(page) {
   else if (page === 'embudo') renderEmbudo();
   else if (page === 'tablero') renderTablero();
   else if (page === 'tarjetas') renderTarjetasTrabajo();
+  else if (page === 'negpanel') renderNegPanelPage();
   else if (page === 'gohotels') renderGoHotelsPage();
   else if (page === 'negocios') renderNegociosPage();
   else if (page === 'vendedoras') renderVendedorasPage();
@@ -2634,6 +2642,7 @@ function goPage(page) {
 }
 
 function getPageTitle(page) {
+  if (page === 'negpanel') { const nn = (state.negocios200 || []).find(x => x && x.num === negPanelNum); return 'Panel de trabajo · ' + (nn ? negNombre(nn) : 'Negocio'); }
   if (page === 'dashboard') return 'Dashboard';
   if (page === 'checklist') return 'Checklist Maestro';
   if (page === 'notas') return 'Notas';
@@ -4227,13 +4236,13 @@ function pnBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : M
 function pnRefrescar(mid, irArriba) {
   const pc = document.getElementById('page-content');
   const y = irArriba ? 0 : window.scrollY, sy = irArriba ? 0 : (pc ? pc.scrollTop : 0);
-  if (currentPage === 'mod_' + mid) renderModule(mid); else if (currentPage === 'tablero') renderTablero();
+  if (currentPage === 'mod_' + mid) renderModule(mid); else if (currentPage === 'negpanel') renderNegPanelPage(); else if (currentPage === 'tablero') renderTablero();
   window.scrollTo(0, y); if (pc) pc.scrollTop = sy;
 }
 function pnHtml(m) {
   const mid = embAttr(m.id), p = pnDe(m), otros = Object.keys((profilesData && profilesData.profiles) || {}).length > 1;
   const origen = (m.origenNombre ? `<span class="pn-tag">📥 Viene de ${escHtml(m.origenNombre)}</span>` : '') + (m.pasoA ? `<span class="pn-tag">➡️ Pasó a ${escHtml(m.pasoA.nombre)}</span>` : '');
-  const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button>${(!p || p.plantilla !== 'hotel') ? `<button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 8 áreas Hotel</button>` : ''}${otros ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
+  const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button>${(!p || p.plantilla !== 'hotel') ? `<button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 8 áreas Hotel</button>` : ''}${(otros && !m.esNegocio) ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
   if (!p || !p.areas.length) return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo</div><div class="so-sub">Activa las áreas de trabajo (Línea de Hoteles de 8 áreas o Agencia/Comercial) y lleva el avance por cada una.</div></div><div class="so-btns"><button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 Activar 8 áreas Hotel</button><button type="button" class="btn-add" onclick="pnElegir('${mid}')">Activar áreas</button></div></div>${origen}</div>`;
   const abierta = p.areas.find(a => a.k === pnAbierta[m.id]);
   if (abierta) {
@@ -10147,6 +10156,120 @@ function negToggleImp(num) {
   else if (currentPage === 'dashboard') renderDashboard();
   showToast(n.importante ? '⭐ Marcado como cliente VIP' : 'Quitado de clientes VIP');
 }
+// ── Negocio: Panel de trabajo y Pagos (se abren desde la ficha) ──
+let negPanelNum = 0;
+function negNombre(n) { return ((n && n.nombre) || '').trim() || 'Negocio #' + String(n.num).padStart(3, '0'); }
+// Presta el negocio al motor del Panel de trabajo como si fuera un proyecto. Los datos se guardan DENTRO del negocio.
+function negComoModulo(id) {
+  const n = (state.negocios200 || []).find(x => x && x.id === id); if (!n) return null;
+  return {
+    esNegocio: true, id: n.id, num: n.num, icon: '🏪', status: 'marcha', tipo: 'mensual',
+    get name() { return negNombre(n); }, set name(v) { },
+    get desc() { return n.rubro || ''; }, set desc(v) { },
+    get meta() { return Number(n.precio) || 0; }, set meta(v) { },
+    get panel() { return n.panel; }, set panel(v) { n.panel = v; },
+    get tasks() { if (!Array.isArray(n.panelTareas)) n.panelTareas = []; return n.panelTareas; }, set tasks(v) { n.panelTareas = v; }
+  };
+}
+function negIrPanel(num) { negGuardar(num, false); closeModal(); negPanelAbrir(num); }
+function negIrPagos(num) { negGuardar(num, false); negPagos(num); }
+function negPanelAbrir(num) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  if (!n.panel) n.panel = { plantilla: 'agencia', areas: PN_AREAS.map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' })) };
+  pnAbierta[n.id] = '';
+  negPanelNum = n.num; saveLocal(); goPage('negpanel');
+}
+function renderNegPanelPage() {
+  const n = negList().find(x => x.num === negPanelNum), pc = document.getElementById('page-content');
+  if (!n) { pc.innerHTML = '<p>Negocio no encontrado.</p>'; return; }
+  const m = negComoModulo(n.id), st = NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar, numS = '#' + String(n.num).padStart(3, '0');
+  const nav = document.getElementById('nav-negocios'); if (nav) nav.classList.add('active');
+  pc.innerHTML = `<div class="project-header">
+    <div class="ph-top">
+      <div class="ph-icon">🏪</div>
+      <div class="ph-info">
+        <div class="ph-name">${escHtml(negNombre(n))} <span class="tk-num grande">${numS}</span>${n.importante ? ' ⭐' : ''}</div>
+        <div class="ph-desc">${escHtml([n.rubro, n.ciudad].filter(Boolean).join(' · ') || '—')}</div>
+      </div>
+      <button type="button" class="edit-btn" onclick="goPage('negocios');negAbrir(${n.num})">📋 Ficha</button>
+      <button type="button" class="edit-btn" onclick="goPage('negocios');negPagos(${n.num})">💳 Pagos</button>
+    </div>
+    <div class="ph-meta">
+      <div><div style="font-size:12px;color:var(--gray-400);margin-bottom:2px;">Valor de la membresía</div><div class="ph-amount">${fmtCOP(n.precio)}</div></div>
+      <div><div style="font-size:12px;color:var(--gray-400);margin-bottom:2px;">Pagado</div><div class="ph-amount" style="color:var(--green)">${fmtCOP(n.recaudado)}</div></div>
+      <div><span class="neg-st ${st.cls}">${st.n}</span></div>
+    </div>
+  </div>
+  <div style="margin:12px 0"><button type="button" class="edit-btn" onclick="goPage('negocios');negAbrir(${n.num})">← Volver a la ficha</button></div>
+  ${pnHtml(m)}`;
+  setTimeout(pnMiniaturas, 0);
+}
+function negPagoFecha(f) { try { return new Date(f + 'T12:00:00').toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return f || '—'; } }
+function negPagos(num) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  if (!Array.isArray(n.pagos)) n.pagos = [];
+  const lista = n.pagos.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)) || String(b.id).localeCompare(String(a.id)));
+  const suma = n.pagos.reduce((t, p) => t + (Number(p.monto) || 0), 0), pagado = Number(n.recaudado) || 0, precio = Number(n.precio) || 0;
+  const previos = pagado - suma, saldo = precio - pagado, numS = '#' + String(n.num).padStart(3, '0');
+  setModal(`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        <span class="neg-num" style="font-size:13px;padding:4px 10px">${numS}</span>
+        <h3 style="margin:0;overflow-wrap:anywhere">Pagos · ${escHtml(negNombre(n))}</h3>
+      </div>
+      <button type="button" class="edit-btn" onclick="negAbrir(${n.num})">← Ficha del negocio</button>
+    </div>
+    <div class="dash-resumen dash-resumen4">
+      <div><span>Valor de la membresía</span><b>${precio ? fmtCOP(precio) : '—'}</b></div>
+      <div><span>Pagado</span><b style="color:var(--green)">${fmtCOP(pagado)}</b></div>
+      <div><span>${saldo < 0 ? 'Pagado de más' : 'Saldo'}</span><b style="color:${precio && saldo <= 0 ? 'var(--green)' : 'var(--orange)'}">${precio ? fmtCOP(Math.abs(saldo)) : '—'}</b></div>
+      <div><span>Pagos registrados</span><b>${n.pagos.length}</b></div>
+    </div>
+    ${precio ? '' : '<div class="so-sub" style="margin-top:8px">Define el valor de la membresía en la ficha (campo “Precio / Valor”) para ver el saldo.</div>'}
+    <div class="pn-h" style="margin-top:14px">Registrar un pago</div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Fecha</label><input type="date" id="pg-fecha" value="${embToday()}"></div>
+      <div class="modal-field"><label>Monto (COP)</label><input type="text" id="pg-monto" placeholder="0" inputmode="numeric" oninput="formatCOPInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();negPagoAdd(${n.num});}"></div>
+    </div>
+    <div class="modal-field"><label>Concepto</label><input type="text" id="pg-conc" maxlength="120" placeholder="Ej: Mensualidad diciembre" onkeydown="if(event.key==='Enter'){event.preventDefault();negPagoAdd(${n.num});}"></div>
+    <div class="modal-actions" style="margin:8px 0 14px">
+      <button type="button" class="btn-cancel" onclick="closeModal()">Cerrar</button>
+      <button type="button" class="btn-confirm" onclick="negPagoAdd(${n.num})">+ Registrar pago</button>
+    </div>
+    <div class="pn-h">Pagos aplicados (${n.pagos.length})</div>
+    ${lista.length ? lista.map(p => `<div class="pg-row">
+      <span class="pg-f">${negPagoFecha(p.fecha)}</span>
+      <span class="pg-c">${escHtml(p.concepto || 'Pago')}</span>
+      <b class="pg-m">${fmtCOP(p.monto)}</b>
+      <button type="button" class="pn-x" title="Quitar este pago" onclick="negPagoDel(${n.num},'${embAttr(p.id)}')">×</button>
+    </div>`).join('') : '<div class="so-sub">Aún no hay pagos registrados.</div>'}
+    ${Math.abs(previos) > 0.5 ? `<div class="pg-row pg-prev"><span class="pg-f">—</span><span class="pg-c">${previos > 0 ? 'Pagos anteriores (sin detalle)' : 'Ajuste manual del recaudado'}</span><b class="pg-m">${fmtCOP(previos)}</b><span></span></div>` : ''}`);
+}
+function negPagoAdd(num) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  if (!Array.isArray(n.pagos)) n.pagos = [];
+  const monto = parseCOP(document.getElementById('pg-monto').value), concepto = document.getElementById('pg-conc').value.trim();
+  const fecha = document.getElementById('pg-fecha').value || embToday();
+  if (!(monto > 0)) { showToast('⚠️ Escribe el monto del pago'); return; }
+  n.pagos.push({ id: embId('pg'), fecha, monto, concepto });
+  n.recaudado = (Number(n.recaudado) || 0) + monto;
+  n.gestiones.unshift({ id: embId('ng'), f: new Date().toISOString(), t: 'Pago registrado: ' + fmtCOP(monto) + (concepto ? ' · ' + concepto : '') });
+  saveLocal();
+  if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'negpanel') renderNegPanelPage();
+  showToast('💳 Pago registrado: ' + fmtCOP(monto));
+  negPagos(num);
+}
+function negPagoDel(num, pid) {
+  const n = negList().find(x => x.num === Number(num)); if (!n || !Array.isArray(n.pagos)) return;
+  const p = n.pagos.find(x => x.id === pid); if (!p) return;
+  if (!confirm('¿Quitar el pago de ' + fmtCOP(p.monto) + (p.concepto ? ' (' + p.concepto + ')' : '') + '? El total pagado bajará en ese valor.')) return;
+  n.pagos = n.pagos.filter(x => x.id !== pid);
+  n.recaudado = Math.max(0, (Number(n.recaudado) || 0) - (Number(p.monto) || 0));
+  n.gestiones.unshift({ id: embId('ng'), f: new Date().toISOString(), t: 'Pago quitado: ' + fmtCOP(p.monto) + (p.concepto ? ' · ' + p.concepto : '') });
+  saveLocal();
+  if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'negpanel') renderNegPanelPage();
+  showToast('Pago quitado');
+  negPagos(num);
+}
 function negAbrir(num) {
   const n = negList().find(x => x.num === Number(num)); if (!n) return;
   const numS = '#' + String(n.num).padStart(3, '0');
@@ -10161,6 +10284,10 @@ function negAbrir(num) {
       <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;cursor:pointer">
         <input type="checkbox" id="nf-imp"${n.importante ? ' checked' : ''}> ⭐ Cliente VIP
       </label>
+    </div>
+    <div class="neg-acc">
+      <button type="button" class="edit-btn" onclick="negIrPanel(${n.num})">🧩 Panel de trabajo</button>
+      <button type="button" class="edit-btn" onclick="negIrPagos(${n.num})">💳 Pagos${(Number(n.recaudado) || 0) > 0 ? ' · ' + fmtCOP(n.recaudado) : ''}</button>
     </div>
     <div class="emb-row">
       <div class="modal-field"><label>Nombre del negocio</label><input type="text" id="nf-nom" value="${embAttr(n.nombre || '')}" placeholder="Nombre comercial del negocio" autocomplete="off"></div>
