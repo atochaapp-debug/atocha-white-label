@@ -1295,7 +1295,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 10-dic · panel de trabajo por cliente, archivos y tablero · etiqueta PERSONAL / GOOGLE</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 12-dic · tareas Open / Closed · etiqueta PERSONAL / GOOGLE</div>
     </div>
   </nav>
 
@@ -3101,6 +3101,8 @@ function tkRefrescar(ctx) {
   if (tkRefresco[ctx]) tkRefresco[ctx]();
 }
 // Una fila de tarea con sus botones
+// Estado de la tarea: Open mientras está pendiente, Closed cuando se marca como hecha (el status del proyecto queda en el texto al pasar el ratón).
+function tkEstadoChip(t, m) { const s = t.done ? 'closed' : 'open'; return '<span class="sit sit-' + s + '" title="' + embAttr('Tarea ' + (t.done ? 'cerrada' : 'abierta') + ' · Status del proyecto: ' + SIT_T[sitDe(m)]) + '">' + SIT_T[s] + '</span>'; }
 function tkFila(ctx, t, n, hoy, o) {
   o = o || {};
   const venc = !t.done && t.date && fechaLocal(t.date) < hoy;
@@ -3111,7 +3113,7 @@ function tkFila(ctx, t, n, hoy, o) {
     <div class="dt-fila">
       <div class="dt-main"${nav}>
         <div class="ti-name">${t.tipo && CR_TIPOS[t.tipo] ? `<span class="tp-chip">${CR_TIPOS[t.tipo]}</span> ` : ''}${t.hora ? `<span class="tp-hora">${escHtml(t.hora)}</span> ` : ''}${t.name}</div>
-        <div class="ti-meta">${tkNumChip(t, ctx === 'ficha')}${o.sit ? sitChip(o.sit) + ' ' : ''}${o.sinOrigen ? (t.date ? (venc ? '<span style="color:var(--red);font-weight:700">' + formatDate(t.date) + ' (vencida)</span>' : formatDate(t.date)) : 'sin fecha') : meta}${o.prio && t.priority ? ' · <span class="task-priority p-' + t.priority + '">' + t.priority + '</span>' : ''}${o.sinOrigen && t.done && t.doneDate ? ' · ✅ ' + formatDate(t.doneDate) : ''}${o.sinOrigen ? repTag(t) : ''}</div>
+        <div class="ti-meta">${tkNumChip(t, ctx === 'ficha')}${o.sit ? tkEstadoChip(t, o.sit) + ' ' : ''}${o.sinOrigen ? (t.date ? (venc ? '<span style="color:var(--red);font-weight:700">' + formatDate(t.date) + ' (vencida)</span>' : formatDate(t.date)) : 'sin fecha') : meta}${o.prio && t.priority ? ' · <span class="task-priority p-' + t.priority + '">' + t.priority + '</span>' : ''}${o.sinOrigen && t.done && t.doneDate ? ' · ✅ ' + formatDate(t.doneDate) : ''}${o.sinOrigen ? repTag(t) : ''}</div>
       </div>
       <div class="dt-acts">
         <button type="button" class="dt-btn" title="${t.done ? 'Reabrir' : 'Marcar como cumplida'}" onclick="tkAccion('${ctx}','hecha',${n})">${t.done ? '↩' : '✓'}</button>
