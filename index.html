@@ -1026,7 +1026,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
 .pn-aviso { background:#FEF2F2; color:#991B1B; border-radius:8px; padding:8px 12px; font-size:13px; margin-bottom:10px; }
 .pn-cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; } @media (max-width:760px) { .pn-cols { grid-template-columns:1fr; } }
 .pn-h { font-size:13px; font-weight:800; margin:12px 0 6px; text-transform:uppercase; letter-spacing:.03em; color:var(--gray-500); }
-.pn-t, .pn-e { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px dashed var(--gray-200); font-size:14px; } .pn-tx { flex:1; } .pn-t.hecha .pn-tx { text-decoration:line-through; color:var(--gray-400); } .pn-t small { color:var(--gray-500); }
+.pn-t, .pn-e { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px dashed var(--gray-200); font-size:14px; } .pn-tx { flex:1; } .pn-t.hecha .pn-tx { text-decoration:line-through; color:var(--gray-400); } .pn-t small { color:var(--gray-500); } .pn-sub { font-size:12px; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:.04em; margin:10px 0 2px; } .pn-t .sit { flex:0 0 auto; } .pn-cierre { color:var(--green) !important; }
 .pn-e a { flex:1; color:var(--blue-700); overflow-wrap:anywhere; } .pn-b { font-size:13px; padding:4px 0; border-bottom:1px dashed var(--gray-200); } .pn-b span { color:var(--gray-400); font-size:12px; margin-right:4px; }
 .pn-x { border:none; background:transparent; color:var(--gray-400); font-size:18px; cursor:pointer; line-height:1; padding:0 4px; } .pn-x:hover { color:var(--red,#DC2626); }
 .pn-form { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .pn-form input[type=text] { flex:1; min-width:140px; } .pn-form input { padding:8px 10px; border:1px solid var(--gray-200); border-radius:8px; font-family:inherit; font-size:14px; }
@@ -1317,7 +1317,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 12-dic · dashboard simple · clientes VIP · panel y pagos por negocio</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 12-dic · tareas con historial Open/Closed · notas con guardado · clientes VIP · panel y pagos por negocio</div>
     </div>
   </nav>
 
@@ -1831,7 +1831,8 @@ function saveLocal(sinMarcar) {
   try { tkAsignarNumeros(); } catch (e) { /* la numeración no debe impedir guardar */ }
   if (profilesData.activeId) {
     profilesData.profiles[profilesData.activeId] = state;
-    localStorage.setItem(('atocha_profiles_v1' + lsSufijo()), JSON.stringify(profilesData));
+    try { localStorage.setItem(('atocha_profiles_v1' + lsSufijo()), JSON.stringify(profilesData)); }
+    catch (e) { showToast('⚠️ NO se pudo guardar: el navegador se quedó sin espacio. Exporta un respaldo ya.'); alert('⚠️ Atocha NO pudo guardar en este navegador (sin espacio). Exporta un respaldo ahora (Exportar todo) y libera espacio.'); return; }
   }
   showToast('💾 Guardado');
 }
@@ -2425,7 +2426,7 @@ function calVistaHtml() {
       const f = calSuma(lun, i), l = todas.filter(t => calGrupo(calModo, t, f)), rd = rtDelDia(f);
       return `<div class="cal-sd${f === hoy ? ' hoy' : ''}${f === calDia ? ' sel' : ''}" onclick="calSel('${f}')"><div class="cal-sh"><small>${RT_C[fechaLocal(f).getDay()]}</small><b>${fechaLocal(f).getDate()}</b></div>
         ${rd.length ? `<div class="cal-rt">🔁 ${rd.filter(r => rtHecha(r, f)).length}/${rd.length}</div>` : ''}
-        ${l.slice(0, 6).map(t => `<div class="cal-it${t.done ? ' ok' : ''}">${t.num ? escHtml(t.num.slice(-5)) + ' ' : ''}${t.name}</div>`).join('') || '<div class="cal-vac">—</div>'}${l.length > 6 ? `<div class="cal-vac">+${l.length - 6} más</div>` : ''}</div>`; }).join('')}</div></div>`;
+        ${l.slice(0, 6).map(t => `<div class="cal-it${t.done ? ' ok' : ''}">${t.num ? escHtml(t.num.slice(-5)) + ' ' : ''}${escHtml(t.name)}</div>`).join('') || '<div class="cal-vac">—</div>'}${l.length > 6 ? `<div class="cal-vac">+${l.length - 6} más</div>` : ''}</div>`; }).join('')}</div></div>`;
   }
   const p = fechaLocal(calMes), prim = new Date(p.getFullYear(), p.getMonth(), 1), ult = new Date(p.getFullYear(), p.getMonth() + 1, 0);
   const ini = new Date(prim); ini.setDate(1 - ((prim.getDay() + 6) % 7));
@@ -2842,7 +2843,7 @@ function taskPanel(title, color, tasks, isOverdue = false, isDone = false) {
     ${tasks.length === 0 ? `<div class="empty-panel">Sin tareas</div>` :
       tasks.slice(0,5).map(t => `
         <div class="task-item">
-          <div class="ti-name">${t.name}</div>
+          <div class="ti-name">${escHtml(t.name)}</div>
           <div class="ti-meta">${t.projectName}${t.date ? ' · ' + formatDate(t.date) : ''}${isDone && t.doneDate ? ' · ✅ ' + formatDate(t.doneDate) : ''}</div>
         </div>`).join('') +
       (tasks.length > 5 ? `<div style="text-align:center;font-size:12px;color:var(--gray-400);margin-top:6px;">+${tasks.length-5} más</div>` : '')
@@ -3128,7 +3129,7 @@ function tkFila(ctx, t, n, hoy, o) {
   return `<div class="task-item dt-item${t.done ? ' dt-hecha' : ''}">
     <div class="dt-fila">
       <div class="dt-main"${nav}>
-        <div class="ti-name">${t.tipo && CR_TIPOS[t.tipo] ? `<span class="tp-chip">${CR_TIPOS[t.tipo]}</span> ` : ''}${t.hora ? `<span class="tp-hora">${escHtml(t.hora)}</span> ` : ''}${t.name}</div>
+        <div class="ti-name">${t.tipo && CR_TIPOS[t.tipo] ? `<span class="tp-chip">${CR_TIPOS[t.tipo]}</span> ` : ''}${t.hora ? `<span class="tp-hora">${escHtml(t.hora)}</span> ` : ''}${escHtml(t.name)}</div>
         <div class="ti-meta">${tkNumChip(t, ctx === 'ficha')}${o.sit ? tkEstadoChip(t, o.sit) + ' ' : ''}${o.sinOrigen ? (t.date ? (venc ? '<span style="color:var(--red);font-weight:700">' + formatDate(t.date) + ' (vencida)</span>' : formatDate(t.date)) : 'sin fecha') : meta}${o.prio && t.priority ? ' · <span class="task-priority p-' + t.priority + '">' + t.priority + '</span>' : ''}${o.sinOrigen && t.done && t.doneDate ? ' · ✅ ' + formatDate(t.doneDate) : ''}${o.sinOrigen ? repTag(t) : ''}</div>
       </div>
       <div class="dt-acts">
@@ -4368,7 +4369,13 @@ function pnDetalle(m, a, solo) {
   const mid = embAttr(m.id), k = embAttr(a.k), c = pnCat(a), tareas = pnTareas(m, a.k).slice().sort((x, y) => (x.done - y.done) || String(x.date || '9999').localeCompare(String(y.date || '9999')));
   const bloq = pnBloqueo(m, a), deps = (a.dep || []).map(d => pnArea(m, d)).filter(Boolean);
   const est = ['pendiente', 'en_curso', 'espera', 'lista'].map(e => `<option value="${e}"${a.estado === e ? ' selected' : ''}>${PN_ESTADOS[e]}</option>`).join('');
-  const tl = tareas.length ? tareas.map(t => `<div class="pn-t${t.done ? ' hecha' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="pnTareaMarcar('${mid}','${embAttr(t.id)}')"><span class="pn-tx">${escHtml(t.name)}</span>${t.date ? `<small>${formatDate(t.date)}</small>` : ''}<button type="button" class="pn-x" title="Quitar la tarea" onclick="pnTareaQuitar('${mid}','${embAttr(t.id)}')">×</button></div>`).join('')
+  const hoyS = embToday();
+  const filaT = t => `<div class="pn-t${t.done ? ' hecha' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="pnTareaMarcar('${mid}','${embAttr(t.id)}')"><span class="pn-tx">${escHtml(t.name)}</span><span class="sit sit-${t.done ? 'closed' : 'open'}">${t.done ? 'Closed' : 'Open'}</span>${t.done ? `<small class="pn-cierre">✅ cerrada ${t.doneDate ? formatDate(t.doneDate) : ''}${t.date ? ' · límite ' + formatDate(t.date) + (t.doneDate && t.doneDate > t.date ? ' (con retraso)' : '') : ''}</small>` : (t.date ? `<small${t.date < hoyS ? ' style="color:var(--red);font-weight:700"' : ''}>${formatDate(t.date)}${t.date < hoyS ? ' · vencida' : ''}</small>` : '')}<button type="button" class="pn-x" title="Quitar la tarea" onclick="pnTareaQuitar('${mid}','${embAttr(t.id)}')">×</button></div>`;
+  const tAb = tareas.filter(t => !t.done).sort((x, y) => String(x.date || '9999').localeCompare(String(y.date || '9999')));
+  const tCe = tareas.filter(t => t.done).sort((x, y) => String(y.doneDate || '').localeCompare(String(x.doneDate || '')));
+  const tl = tareas.length
+    ? `<div class="pn-sub">Abiertas (${tAb.length})</div>${tAb.map(filaT).join('') || '<div class="so-sub" style="padding:4px 0">No hay tareas abiertas.</div>'}`
+      + (tCe.length ? `<div class="pn-sub">Cerradas · historial (${tCe.length})</div>${tCe.map(filaT).join('')}` : '')
     : '<div class="so-sub" style="padding:6px 0">Sin tareas todavía.</div>';
   const sug = !tareas.length && c.pasos.length ? `<button type="button" class="edit-btn" onclick="pnPasos('${mid}','${k}')">➕ Agregar los ${c.pasos.length} pasos sugeridos</button>` : '';
   const bit = (a.bit || []).slice(0, 8).map(b => `<div class="pn-b"><span>${pnFechaHora(b.f)}</span> ${escHtml(b.t)}</div>`).join('') || '<div class="so-sub">Aún no hay actividad.</div>';
@@ -4393,7 +4400,7 @@ function pnDetalle(m, a, solo) {
     <div class="so-sub">Hasta 50 MB por archivo. Las fotos se reducen solas para ahorrar espacio. Para videos largos guarda el enlace (YouTube o Drive).</div>
     <div class="pn-h">Enlaces y notas</div>${enl}${chips}
     <div class="pn-form"><input type="text" id="pn-et" placeholder="Nombre (ej: Instagram)" maxlength="60"><input type="text" id="pn-eu" placeholder="https://…" maxlength="400" onkeydown="if(event.key==='Enter')pnEnlaceAgregar('${mid}','${k}')"><button type="button" class="btn-add" onclick="pnEnlaceAgregar('${mid}','${k}')">+ Enlace</button></div>
-    <textarea class="pn-notas" rows="3" maxlength="6000" placeholder="Notas del área (usuario, correo de la cuenta, decisiones… no guardes contraseñas)" onchange="pnNotas('${mid}','${k}',this.value)">${escHtml(a.notas || '')}</textarea></div>`;
+    <textarea class="pn-notas" rows="3" maxlength="6000" placeholder="Notas del área (usuario, correo de la cuenta, decisiones… no guardes contraseñas)" id="pn-nt" oninput="pnNotasAuto('${mid}','${k}',this)" onchange="pnNotas('${mid}','${k}',this.value)">${escHtml(a.notas || '')}</textarea><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><button type="button" class="edit-btn" onclick="pnNotas('${mid}','${k}',document.getElementById('pn-nt').value);showToast('✅ Notas guardadas')">💾 Guardar notas</button><small id="pn-nt-ok" style="color:var(--gray-400)">Se guardan solas al escribir</small></div></div>`;
 }
 function pnAbrir(mid, k) { pnAbierta[mid] = (pnAbierta[mid] === k) ? '' : k; pnRefrescar(mid, true); }
 function pnGuardar(mid) {
@@ -4433,7 +4440,9 @@ function pnAnotar(mid, k) {
   const m = modPorId(mid), a = m && pnArea(m, k), n = document.getElementById('pn-bn'); if (!a || !n) return;
   const t = n.value.trim(); if (!t) return; pnLog(a, t); pnGuardar(mid);
 }
-function pnNotas(mid, k, v) { const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return; a.notas = String(v).slice(0, 6000); saveLocal(); }
+let _pnNt = 0;
+function pnNotasAuto(mid, k, el) { clearTimeout(_pnNt); const ok = document.getElementById('pn-nt-ok'); if (ok) ok.textContent = 'Guardando…'; _pnNt = setTimeout(() => { pnNotas(mid, k, el.value, true); const o2 = document.getElementById('pn-nt-ok'); if (o2) o2.textContent = 'Guardado ✓'; }, 800); }
+function pnNotas(mid, k, v, callado) { const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return; a.notas = String(v).slice(0, 6000); saveLocal(); }
 function pnEnlaceAgregar(mid, k) {
   const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
   let u = (document.getElementById('pn-eu').value || '').trim(), t = (document.getElementById('pn-et').value || '').trim();
@@ -4897,7 +4906,7 @@ function renderChecklistItems() {
     const pid = t.projectId || '';
     return `<div class="task-row ${t.done?'done':''}">
       <div class="task-check ${t.done?'checked':''}" onclick="toggleCL('${pid}','${t.id}')">${t.done?'✓':''}</div>
-      <div class="task-name">${t.name}<div style="font-size:11px;color:var(--gray-400);font-weight:400;">${tkNumChip(t)} ${t.projectName}</div></div>
+      <div class="task-name">${escHtml(t.name)}<div style="font-size:11px;color:var(--gray-400);font-weight:400;">${tkNumChip(t)} ${t.projectName}</div></div>
       ${t.date ? `<div class="task-date ${isOverdue?'overdue':''}">${formatDate(t.date)}</div>` : ''}
       <span class="task-priority p-${t.priority}">${t.priority}</span>
       ${t.done && t.doneDate ? `<div class="task-done-date">✅ ${formatDate(t.doneDate)}</div>` : ''}
@@ -7598,7 +7607,7 @@ function renderConfig() {
     <div class="card-title">⚙️ Configuración general</div>
     <div class="modal-field">
       <label>Nombre de empresa / proyecto</label>
-      <input type="text" id="cfg-company" value="${state.company}">
+      <input type="text" id="cfg-company" value="${embAttr(state.company)}">
     </div>
     <div class="modal-field">
       <label>Descripción</label>
@@ -8222,7 +8231,7 @@ function buscarRender() {
   add('Contratos GoMart', cgList().filter(c => has(c.cod, c.cliente, c.titulo, c.vendedora)).map(c => it((c.cod ? c.cod + ' · ' : '') + (c.cliente || 'Contrato'), (c.titulo || '') + (c.vencimiento ? ' · Vence ' + formatDate(c.vencimiento) : ''), `goPage('contratos');cgForm('${embAttr(c.id)}')`)));
   const total = grupos.reduce((t, g) => t + g.items.length, 0);
   if (!total) { box.innerHTML = '<div class="bus-vacio">Sin resultados para "' + escHtml(inp.value.trim()) + '".</div>'; return; }
-  box.innerHTML = grupos.map(g => `<div class="bus-g">${g.titulo} <span>${g.items.length}</span></div>` +
+  box.innerHTML = grupos.map(g => `<div class="bus-g">${escHtml(g.titulo)} <span>${g.items.length}</span></div>` +
     g.items.slice(0, 6).map(x => `<div class="bus-r" role="button" tabindex="0" onclick="closeModal();${x.accion}" onkeydown="if(event.key==='Enter'){closeModal();${x.accion}}"><b>${escHtml(x.nombre)}</b><small>${escHtml(x.detalle)}</small></div>`).join('') +
     (g.items.length > 6 ? `<div class="bus-mas">y ${g.items.length - 6} más: afina la búsqueda</div>` : '')).join('');
 }
