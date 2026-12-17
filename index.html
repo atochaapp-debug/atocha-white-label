@@ -1325,7 +1325,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 12-dic · Meta Total en el dashboard · consolidado sin duplicados · clientes VIP · panel y pagos por negocio</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 12-dic · Cartera, Meta Total e Inversión al inicio · costo para iniciar · clientes VIP · panel y pagos por negocio</div>
     </div>
   </nav>
 
@@ -1773,8 +1773,7 @@ const STATUSES = [
 const MOD_TIPOS = {
   ingreso: { n: 'Ingreso esperado (total)', ayuda: 'Lo que esperas ganar con este proyecto. Cuenta en la Meta Total.' },
   mensual: { n: 'Ingreso mensual (se cuenta × 12 meses)', ayuda: 'La mensualidad. En la Meta Total se cuenta por 12 meses.' },
-  venta:   { n: 'Venta aspirada (total)', ayuda: 'Lo que aspiras vender en total. Cuenta en la Meta Total.' },
-  capital: { n: 'Capital que necesito', ayuda: 'Dinero que necesitas reunir (compra, inversión). NO cuenta como ingreso: se sigue aparte en "Capital requerido".' }
+  venta:   { n: 'Venta aspirada (total)', ayuda: 'Lo que aspiras vender en total. Cuenta en la Meta Total.' }
 };
 function modTipo(m) { return MOD_TIPOS[m && m.tipo] ? m.tipo : 'ingreso'; }
 function modEsCapital(m) { return modTipo(m) === 'capital'; }
@@ -1785,13 +1784,14 @@ function modAporte(m) {
   return modTipo(m) === 'mensual' ? v * 12 : v;
 }
 function totalAsignado() { return (state.modules || []).reduce((t, m) => t + modAporte(m), 0); }
-function totalCapital() { return (state.modules || []).filter(modEsCapital).reduce((t, m) => t + (Number(m.meta) || 0), 0); }
+function totalCapital() { return (state.modules || []).reduce((t, m) => t + (Number(m.costoInicio) || 0), 0); }
 function capitalAportado(estado) { return aliList().filter(a => a.tipo === 'inversor' && a.estado === estado).reduce((t, a) => t + (Number(a.monto) || 0), 0); }
 function modTag(m) {
   const t = modTipo(m);
-  const ns = m && m.noSuma && t !== 'capital' ? '<span class="mod-tag" title="Este proyecto no se suma a la Meta Total (Asignado)" style="background:#FEF3C7;color:#92400E">no suma</span>' : '';
-  if (t === 'ingreso') return ns;
-  return `<span class="mod-tag${t === 'capital' ? ' cap' : ''}">${{ mensual: 'por mes', venta: 'venta', capital: 'capital' }[t]}</span>` + ns;
+  const ns = m && m.noSuma ? '<span class="mod-tag" title="Este proyecto no se suma a la Meta Total (Asignado)" style="background:#FEF3C7;color:#92400E">no suma</span>' : '';
+  const co = m && Number(m.costoInicio) > 0 ? '<span class="mod-tag cap" title="Costo para iniciar este proyecto">costo ' + fmtCOP(m.costoInicio) + '</span>' : '';
+  const ti = t === 'ingreso' ? '' : `<span class="mod-tag">${{ mensual: 'por mes', venta: 'venta' }[t]}</span>`;
+  return ti + ns + co;
 }
 function modEtiquetaCifra(m) { return { capital: 'Capital requerido', mensual: 'Ingreso mensual', venta: 'Venta aspirada' }[modTipo(m)] || 'Objetivo'; }
 const COLORS = ['#3B82F6','#10B981','#F59E0B','#EF4444','#8B5CF6','#EC4899','#06B6D4','#F97316'];
@@ -1814,7 +1814,14 @@ const AUTH_ON = !!APP_CONFIG.googleLogin;
 // ═══════════════════════════════════════════
 let profilesData = { profiles: {}, activeId: null };
 
+// Los proyectos que eran de tipo «Capital» pasan a tener ese valor como «Costo para iniciar» (su ingreso queda en 0).
+function migrarCapital(st) {
+  (st && st.modules || []).forEach(m => {
+    if (m && m.tipo === 'capital') { m.costoInicio = (Number(m.costoInicio) || 0) + (Number(m.meta) || 0); m.meta = 0; m.tipo = 'ingreso'; }
+  });
+}
 function ensureDefaults() {
+  migrarCapital(state);
   if (!state.sync || !state.sync.url || !state.sync.key) {
     state.sync = { url: DEFAULT_SUPABASE.url, key: DEFAULT_SUPABASE.key };
   }
@@ -2719,7 +2726,7 @@ function renderDashboard() {
   const embIngresoActivo = embAll.filter(p => p.etapa === 'activo').reduce((t, p) => t + (Number(p.mensualidad) || 0), 0);
   const embClientes = embAll.filter(p => p.etapa === 'activo').length;
   const embEnCurso = embAll.filter(p => p.etapa !== 'activo' && p.etapa !== 'perdido').length;
-  const ICO_TARJ = { hoy: 'calendar', pend: 'clock', venc: 'alert', cump: 'check', meta: 'target', asig: 'chart', ing: 'coin', cap: 'bank', proy: 'folder', ali: 'users', chk: 'list', seg: 'funnel', pron: 'target', cob: 'check', evo: 'chart', rut: 'repeat' };
+  const ICO_TARJ = { cartera: 'coin', hoy: 'calendar', pend: 'clock', venc: 'alert', cump: 'check', meta: 'target', asig: 'chart', ing: 'coin', cap: 'bank', proy: 'folder', ali: 'users', chk: 'list', seg: 'funnel', pron: 'target', cob: 'check', evo: 'chart', rut: 'repeat' };
   const sinEmoji = t => String(t).replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, '');
   const tarjeta = (clave, etiqueta, valor, sub, color, grande) => `
     <div class="stat-card dash-click" role="button" tabindex="0" onclick="dashAbrir('${clave}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dashAbrir('${clave}')}">
@@ -2741,12 +2748,19 @@ function renderDashboard() {
       <div class="stat-sub">${embEnCurso} en embudo · ${embClientes} clientes activos</div>
       <div class="dash-ver">Abrir embudo ›</div>
     </div>`;
+  const cr = carteraResumen();
   const cards = [
+    `<div class="stat-card dash-click" role="button" tabindex="0" onclick="dashAbrir('cartera')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dashAbrir('cartera')}">
+      <div class="stat-label">${ico('coin', 15)}<span>Cartera consolidada</span></div>
+      <div class="stat-value" style="font-size:20px;color:#1D4ED8">${fmtCOP(cr.cartera)}</div>
+      <div class="stat-sub"><span style="color:var(--green);font-weight:700">Recaudado ${fmtCOP(cr.recaudado)}</span> · ${cr.pct}%<br>Por cobrar ${fmtCOP(cr.porCobrar)}${cr.vencN ? ` · <b style="color:#DC2626">${cr.vencN} vencidos</b>` : ''}</div>
+      <div class="dash-ver">Ver detalle ›</div></div>`,
+    tarjeta('meta', 'Meta Total', fmtCOP(state.metaTotal), 'Asignado ' + fmtCOP(assigned) + ' · ' + pct + '%', pct > 100 ? 'var(--red)' : '', true),
+    tarjeta('cap', 'Inversión para iniciar', fmtCOP(totalCapital()), totalCapital() ? 'Aportado ' + fmtCOP(capitalAportado('activo')) + ' · falta ' + fmtCOP(Math.max(0, totalCapital() - capitalAportado('activo'))) : 'Sin costos de inicio', '', true),
     tarjeta('hoy', '📅 Tareas de hoy', paraHoy.length, overdue.length + ' vencidas · ' + hechasHoy.length + ' cumplidas hoy', 'var(--blue-600)'),
     (() => { const rd = rtDelDia(hoyS), rh = rd.filter(r => rtHecha(r, hoyS)).length; return tarjeta('rut', '🔁 Rutinas de hoy', rd.length ? rh + '/' + rd.length : '—', rd.length ? (rh === rd.length ? '¡Todas marcadas!' : (rd.length - rh) + ' sin marcar') : (rtList().length ? 'Hoy no toca ninguna' : 'Crea tu primera rutina'), rd.length && rh === rd.length ? '#059669' : 'var(--blue-600)'); })(),
     tarjeta('venc', '🔴 Tareas vencidas', overdue.length, overdue.length ? 'requieren atención' : 'todo al día', overdue.length ? 'var(--red)' : ''),
     tarjeta('pend', 'Tareas pendientes', all.filter(t=>!t.done).length, soon.length + ' por vencer esta semana', 'var(--orange)'),
-    tarjeta('meta', 'Meta Total', fmtCOP(state.metaTotal), 'Asignado ' + fmtCOP(assigned) + ' · ' + pct + '%', pct > 100 ? 'var(--red)' : '', true),
     dashConsolidadoCard(),
     dashNegociosCard(),
     dashVendedorasCard()
@@ -2873,6 +2887,7 @@ function dashAbrir(clave) {
   if (clave === 'meta') { dashMeta(); return; }
   if (clave === 'proy') { dashProyectos(); return; }
   if (clave === 'cap') { dashCapital(); return; }
+  if (clave === 'cartera') { dashCartera(); return; }
   if (clave === 'hoy') { dashHoy(); return; }
   if (clave === 'seg') { dashSeguimiento(); return; }
   if (clave === 'pron') { dashPronostico(); return; }
@@ -3471,6 +3486,47 @@ function ingBorrar(btn, id) {
   ingRefrescar();
 }
 
+
+// ── Cartera consolidada: proyectos (sin los «no suma») + negocios 1–200 ──
+function carteraResumen() {
+  const hoy = embToday(), pr = consolidadoResumen(state);
+  let pvN = 0, pvM = 0;
+  (state.modules || []).forEach(m => {
+    if (m.noSuma) return;
+    const fv = modVencimientoEfectivo(m), precio = Number(m.meta) || 0, rec = modRecaudadoTotal(m, state.ingresos || []);
+    if (fv && fv < hoy && precio > rec) { pvN++; pvM += precio - rec; }
+  });
+  const nl = negList(), nCart = nl.reduce((t, n) => t + (Number(n.precio) || 0), 0), nRec = nl.reduce((t, n) => t + (Number(n.recaudado) || 0), 0);
+  const nv = nl.filter(negEsVencido), nvM = nv.reduce((t, n) => t + ((Number(n.precio) || 0) - (Number(n.recaudado) || 0)), 0);
+  const cartera = pr.precioTotal + nCart, recaudado = pr.recaudadoTotal + nRec;
+  return {
+    cartera, recaudado, porCobrar: Math.max(0, cartera - recaudado), pct: cartera ? Math.round(recaudado / cartera * 100) : 0,
+    vencN: pvN + nv.length, vencM: pvM + nvM,
+    proy: { cartera: pr.precioTotal, recaudado: pr.recaudadoTotal, vencN: pvN, vencM: pvM },
+    neg: { cartera: nCart, recaudado: nRec, vencN: nv.length, vencM: nvM }
+  };
+}
+function dashCartera() {
+  const r = carteraResumen();
+  const fila = (n, o, ir) => `<div class="dash-fila dash-click-fila" onclick="closeModal();${ir}"><span class="dash-fila-n">${n}</span><span class="dash-fila-p" style="color:var(--green)">${fmtCOP(o.recaudado)}</span><span class="dash-fila-p">${fmtCOP(Math.max(0, o.cartera - o.recaudado))}</span><b style="color:#1D4ED8">${fmtCOP(o.cartera)}</b></div>`;
+  setModal(`<h3>💼 Cartera consolidada</h3>
+    <div class="dash-resumen dash-resumen4">
+      <div><span>Cartera</span><b style="color:#1D4ED8">${fmtCOP(r.cartera)}</b></div>
+      <div><span>Recaudado (${r.pct}%)</span><b style="color:var(--green)">${fmtCOP(r.recaudado)}</b></div>
+      <div><span>Por cobrar</span><b style="color:var(--orange)">${fmtCOP(r.porCobrar)}</b></div>
+      <div><span>Vencida</span><b style="color:${r.vencN ? '#DC2626' : 'var(--gray-900)'}">${r.vencN ? fmtCOP(r.vencM) : '—'}</b>${r.vencN ? `<small style="color:var(--gray-500)">${r.vencN} ${r.vencN === 1 ? 'caso' : 'casos'}</small>` : ''}</div>
+    </div>
+    <div class="dash-prog" title="${r.pct}% recaudado"><div style="width:${Math.min(100, r.pct)}%;background:var(--green)"></div></div>
+    <div class="dash-sub">De dónde sale · cartera · recaudado · por cobrar</div>
+    <div class="dash-fila" style="font-size:11px;color:var(--gray-500)"><span class="dash-fila-n"></span><span class="dash-fila-p">Por cobrar</span><span class="dash-fila-p">Recaudado</span><b>Cartera</b></div>
+    ${fila('📁 Proyectos <small style="color:var(--gray-500)">(sin los «no suma»)</small>', r.proy, "dashConsolidado()")}
+    ${fila('🏪 Negocios 1–200', r.neg, "goPage('negocios')")}
+    <div class="dash-sub">Vencida</div>
+    <div class="dash-fila"><span class="dash-fila-n">📁 Proyectos</span><span class="dash-fila-p">${r.proy.vencN} ${r.proy.vencN === 1 ? 'caso' : 'casos'}</span><b style="color:${r.proy.vencN ? '#DC2626' : 'inherit'}">${fmtCOP(r.proy.vencM)}</b></div>
+    <div class="dash-fila dash-click-fila" onclick="closeModal();negF.est='cart_venc';goPage('negocios')"><span class="dash-fila-n">🏪 Negocios 1–200 <small style="color:var(--gray-500)">(clic para verlos)</small></span><span class="dash-fila-p">${r.neg.vencN} ${r.neg.vencN === 1 ? 'caso' : 'casos'}</span><b style="color:${r.neg.vencN ? '#DC2626' : 'inherit'}">${fmtCOP(r.neg.vencM)}</b></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cerrar</button><button class="btn-confirm" onclick="dashConsolidado()">Ver consolidado de proyectos</button></div>`);
+}
+
 // Detalle de la Meta Total: de qué está hecha la cifra
 function dashMeta() {
   const meta = state.metaTotal || 0;
@@ -3500,8 +3556,6 @@ function dashMeta() {
         <div style="width:10px;height:10px;border-radius:3px;flex:none;background:${COLORS[i % COLORS.length]}"></div>
         <span class="dash-fila-n">${modChip(m)}${escHtml(m.name)}${modTipo(m) === 'mensual' ? ' <span class="mod-tag">' + fmtCOP(m.meta) + ' × 12</span>' : ''}</span><span class="dash-fila-p">${pctDe(modAporte(m))}</span><b>${fmtCOP(modAporte(m))}</b>
       </div>`).join('') : '<div class="empty-panel">Aún no hay proyectos</div>'}
-    ${totalCapital() ? `<div class="dash-sub">Fuera de la meta</div>
-      <div class="dash-fila dash-click-fila" onclick="dashCapital()"><span class="dash-fila-n">🏦 Capital que necesitas reunir (no es ingreso)</span><b>${fmtCOP(totalCapital())}</b></div>` : ''}
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal()">Cerrar</button>
       <button class="btn-confirm" onclick="closeModal();goPage('config')">Cambiar la meta</button>
@@ -3512,18 +3566,18 @@ function dashMeta() {
 function dashCapital() {
   const req = totalCapital(), act = capitalAportado('activo'), conv = capitalAportado('conversacion');
   const falta = Math.max(0, req - act), pct = req ? Math.round(act / req * 100) : 0;
-  const proys = (state.modules || []).filter(modEsCapital).sort((a, b) => modNum(a) - modNum(b));
+  const proys = (state.modules || []).filter(m => Number(m.costoInicio) > 0).sort((a, b) => (Number(b.costoInicio) || 0) - (Number(a.costoInicio) || 0));
   const invs = aliList().filter(a => a.tipo === 'inversor').sort((a, b) => (Number(b.monto) || 0) - (Number(a.monto) || 0));
-  setModal(`<h3>🏦 Capital requerido</h3>
+  setModal(`<h3>🏦 Inversión para iniciar</h3>
     <div class="dash-resumen">
-      <div><span>Capital requerido</span><b>${fmtCOP(req)}</b></div>
+      <div><span>Costo para iniciar (total)</span><b>${fmtCOP(req)}</b></div>
       <div><span>Aportado (inversores activos)</span><b style="color:var(--green)">${fmtCOP(act)}</b></div>
       <div><span>Falta por reunir</span><b style="color:${falta ? 'var(--orange)' : 'var(--green)'}">${fmtCOP(falta)}</b></div>
     </div>
     <div class="dash-prog"><div style="width:${Math.min(100, pct)}%;background:var(--green)"></div></div>
     <div class="dash-prog-txt">${pct}% del capital está aportado${conv ? ' · ' + fmtCOP(conv) + ' más en conversación con inversores' : ''}</div>
-    <div class="dash-sub">Proyectos que lo necesitan</div>
-    ${proys.map(m => `<div class="dash-fila dash-click-fila" onclick="closeModal();goPage('mod_${m.id}')"><span class="dash-fila-n">${modChip(m)}${escHtml(m.name)}</span><span class="dash-fila-p">${req ? Math.round((m.meta || 0) / req * 100) : 0}%</span><b>${fmtCOP(m.meta)}</b></div>`).join('')}
+    <div class="dash-sub">Costo por proyecto · frente a su ingreso esperado</div>
+    ${proys.map(m => `<div class="dash-fila dash-click-fila" onclick="closeModal();goPage('mod_${m.id}')"><span class="dash-fila-n">${modChip(m)}${escHtml(m.name)}</span><span class="dash-fila-p" title="Ingreso esperado de este proyecto">espera ${fmtCOP(modAporte(m))}</span><span class="dash-fila-p">${req ? Math.round((Number(m.costoInicio) || 0) / req * 100) : 0}%</span><b>${fmtCOP(m.costoInicio)}</b></div>`).join('') || '<div class="empty-panel">Aún no hay costos de inicio. Se escriben en cada proyecto, en el campo «Costo para iniciar».</div>'}
     <div class="dash-sub">Inversores</div>
     ${invs.length ? invs.map(a => `<div class="dash-fila dash-click-fila" onclick="aliOpen('${a.id}')"><span class="dash-fila-n">${escHtml(a.nombre)}</span><span class="dash-fila-p">${aliEstadoNombre(a.estado)}</span><b>${fmtCOP(a.monto || 0)}</b></div>`).join('') : '<div class="empty-panel">Aún no hay inversores. Agrégalos con "+ Nuevo" → Inversor.</div>'}
     <div class="modal-actions">
@@ -3700,7 +3754,8 @@ function openModuleModal(mod = null) {
     ${isEdit && !AUTH_ON ? `<div class="modal-field"><label>Número del proyecto <span class="emb-hint">Ej: P-013. Si ya lo tiene otro proyecto, se intercambian.</span></label><input type="text" id="mf-cod" value="${embAttr(mod.cod || '')}" placeholder="P-001" maxlength="8" autocomplete="off"></div>` : ''}
     <div class="modal-field"><label>Descripción corta</label><input type="text" id="mf-desc" value="${mod ? mod.desc : ''}" placeholder="Ej: Hotel boutique 35 hab. / Red Comercial"></div>
     ${!isEdit ? `<div class="modal-field"><label>Plantilla de áreas de trabajo</label><select id="mf-plantilla"><option value="hotel"${selPlant === 'hotel' ? ' selected' : ''}>🏨 Línea de Hoteles · GoHotels (8 áreas)</option><option value="agencia"${selPlant === 'agencia' ? ' selected' : ''}>🧩 Agencia / Comercial (18 áreas)</option></select></div>` : ''}
-    <div class="modal-field"><label>Objetivo / Precio (COP)</label><input type="text" id="mf-meta" value="${mod && mod.meta ? mod.meta.toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="modal-field"><label>Ingreso esperado / Precio (COP)</label><input type="text" id="mf-meta" value="${mod && mod.meta ? mod.meta.toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="modal-field"><label>Costo para iniciar (COP) <span class="emb-hint">Lo que necesitas invertir para arrancar este proyecto. No es ingreso.</span></label><input type="text" id="mf-costo" value="${mod && mod.costoInicio ? Number(mod.costoInicio).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
     <div class="emb-row">
       <div class="modal-field"><label>Recaudado directo (COP) <span class="emb-hint">se suma a Ingresos vinculados</span></label><input type="text" id="mf-recaudado" value="${mod && mod.recaudado ? Number(mod.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
       <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="mf-vencimiento" value="${mod && mod.fechaVencimiento ? embAttr(mod.fechaVencimiento) : ''}"></div>
@@ -3730,6 +3785,7 @@ function saveModule(id) {
   const name = document.getElementById('mf-name').value.trim();
   if (!name) { showToast('Ingresa un nombre'); return; }
   const meta = parseCOP(document.getElementById('mf-meta').value);
+  const costoEl = document.getElementById('mf-costo'), costoInicio = costoEl ? parseCOP(costoEl.value) : 0;
   const recaudadoEl = document.getElementById('mf-recaudado');
   const recaudado = recaudadoEl ? parseCOP(recaudadoEl.value) : 0;
   const vencEl = document.getElementById('mf-vencimiento');
@@ -3753,12 +3809,14 @@ function saveModule(id) {
       m.cod = nuevo;
     }
     Object.assign(m, { name, desc, icon: window._selEmoji, status, meta, tipo, recaudado, fechaVencimiento });
+    if (costoInicio > 0) m.costoInicio = costoInicio; else delete m.costoInicio;
     if (noSuma) m.noSuma = true; else delete m.noSuma;
   } else {
     const plantEl = document.getElementById('mf-plantilla');
     const plant = plantEl ? plantEl.value : (/gohotel/i.test(state.company || '') ? 'hotel' : 'agencia');
     const nuevo = { id: 'mod_' + Date.now(), name, desc, icon: window._selEmoji, status, meta, tipo, recaudado, fechaVencimiento, tasks: [] };
     if (noSuma) nuevo.noSuma = true;
+    if (costoInicio > 0) nuevo.costoInicio = costoInicio;
     if (plant === 'hotel') {
       nuevo.origenGoHotels = true;
       nuevo.panel = { plantilla: 'hotel', areas: pnAreasHotelCrear() };
