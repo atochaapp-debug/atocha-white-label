@@ -1325,7 +1325,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 12-dic · Cartera, Meta Total e Inversión al inicio · costo para iniciar · clientes VIP · panel y pagos por negocio</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">PERSONAL</b> · Versión 12-dic · cartera sin duplicados · Meta Total e Inversión al inicio · clientes VIP · panel y pagos por negocio</div>
     </div>
   </nav>
 
@@ -3488,27 +3488,35 @@ function ingBorrar(btn, id) {
 
 
 // ── Cartera consolidada: proyectos (sin los «no suma») + negocios 1–200 ──
+function carteraFuente(k) { const f = state.carteraFuentes || {}; return f[k] !== false; }
+function carteraToggle(k) {
+  if (!state.carteraFuentes) state.carteraFuentes = {};
+  state.carteraFuentes[k] = !carteraFuente(k); saveLocal();
+  if (currentPage === 'dashboard') renderDashboard();
+  dashCartera();
+}
 function carteraResumen() {
-  const hoy = embToday(), pr = consolidadoResumen(state);
+  const hoy = embToday(), pr = consolidadoResumen(state), fp = carteraFuente('proy'), fn = carteraFuente('neg');
   let pvN = 0, pvM = 0;
   (state.modules || []).forEach(m => {
     if (m.noSuma) return;
     const fv = modVencimientoEfectivo(m), precio = Number(m.meta) || 0, rec = modRecaudadoTotal(m, state.ingresos || []);
     if (fv && fv < hoy && precio > rec) { pvN++; pvM += precio - rec; }
   });
-  const nl = negList(), nCart = nl.reduce((t, n) => t + (Number(n.precio) || 0), 0), nRec = nl.reduce((t, n) => t + (Number(n.recaudado) || 0), 0);
+  const nl = negList().filter(n => !n.noCartera), nCart = nl.reduce((t, n) => t + (Number(n.precio) || 0), 0), nRec = nl.reduce((t, n) => t + (Number(n.recaudado) || 0), 0);
   const nv = nl.filter(negEsVencido), nvM = nv.reduce((t, n) => t + ((Number(n.precio) || 0) - (Number(n.recaudado) || 0)), 0);
-  const cartera = pr.precioTotal + nCart, recaudado = pr.recaudadoTotal + nRec;
+  const cartera = (fp ? pr.precioTotal : 0) + (fn ? nCart : 0), recaudado = (fp ? pr.recaudadoTotal : 0) + (fn ? nRec : 0);
   return {
     cartera, recaudado, porCobrar: Math.max(0, cartera - recaudado), pct: cartera ? Math.round(recaudado / cartera * 100) : 0,
-    vencN: pvN + nv.length, vencM: pvM + nvM,
+    vencN: (fp ? pvN : 0) + (fn ? nv.length : 0), vencM: (fp ? pvM : 0) + (fn ? nvM : 0), fp, fn,
     proy: { cartera: pr.precioTotal, recaudado: pr.recaudadoTotal, vencN: pvN, vencM: pvM },
     neg: { cartera: nCart, recaudado: nRec, vencN: nv.length, vencM: nvM }
   };
 }
 function dashCartera() {
   const r = carteraResumen();
-  const fila = (n, o, ir) => `<div class="dash-fila dash-click-fila" onclick="closeModal();${ir}"><span class="dash-fila-n">${n}</span><span class="dash-fila-p" style="color:var(--green)">${fmtCOP(o.recaudado)}</span><span class="dash-fila-p">${fmtCOP(Math.max(0, o.cartera - o.recaudado))}</span><b style="color:#1D4ED8">${fmtCOP(o.cartera)}</b></div>`;
+  const fila = (n, o, ir, on) => `<div class="dash-fila dash-click-fila" style="${on ? '' : 'opacity:.4;text-decoration:line-through'}" onclick="closeModal();${ir}"><span class="dash-fila-n">${n}</span><span class="dash-fila-p" style="color:var(--green)">${fmtCOP(o.recaudado)}</span><span class="dash-fila-p">${fmtCOP(Math.max(0, o.cartera - o.recaudado))}</span><b style="color:#1D4ED8">${fmtCOP(o.cartera)}</b></div>`;
+  const sw = (k, t, on) => `<label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px"><input type="checkbox" ${on ? 'checked' : ''} onchange="carteraToggle('${k}')"> ${t}</label>`;
   setModal(`<h3>💼 Cartera consolidada</h3>
     <div class="dash-resumen dash-resumen4">
       <div><span>Cartera</span><b style="color:#1D4ED8">${fmtCOP(r.cartera)}</b></div>
@@ -3517,10 +3525,11 @@ function dashCartera() {
       <div><span>Vencida</span><b style="color:${r.vencN ? '#DC2626' : 'var(--gray-900)'}">${r.vencN ? fmtCOP(r.vencM) : '—'}</b>${r.vencN ? `<small style="color:var(--gray-500)">${r.vencN} ${r.vencN === 1 ? 'caso' : 'casos'}</small>` : ''}</div>
     </div>
     <div class="dash-prog" title="${r.pct}% recaudado"><div style="width:${Math.min(100, r.pct)}%;background:var(--green)"></div></div>
-    <div class="dash-sub">De dónde sale · cartera · recaudado · por cobrar</div>
-    <div class="dash-fila" style="font-size:11px;color:var(--gray-500)"><span class="dash-fila-n"></span><span class="dash-fila-p">Por cobrar</span><span class="dash-fila-p">Recaudado</span><b>Cartera</b></div>
-    ${fila('📁 Proyectos <small style="color:var(--gray-500)">(sin los «no suma»)</small>', r.proy, "dashConsolidado()")}
-    ${fila('🏪 Negocios 1–200', r.neg, "goPage('negocios')")}
+    <div class="dash-sub">Qué se suma (si un valor está en las dos listas, desmarca una)</div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 8px">${sw('proy', '📁 Incluir Proyectos', r.fp)}${sw('neg', '🏪 Incluir Negocios 1–200', r.fn)}</div>
+    <div class="dash-fila" style="font-size:11px;color:var(--gray-500)"><span class="dash-fila-n"></span><span class="dash-fila-p">Recaudado</span><span class="dash-fila-p">Por cobrar</span><b>Cartera</b></div>
+    ${fila('📁 Proyectos <small style="color:var(--gray-500)">(sin los «no suma»)</small>', r.proy, "dashConsolidado()", r.fp)}
+    ${fila('🏪 Negocios 1–200 <small style="color:var(--gray-500)">(sin los desmarcados)</small>', r.neg, "goPage('negocios')", r.fn)}
     <div class="dash-sub">Vencida</div>
     <div class="dash-fila"><span class="dash-fila-n">📁 Proyectos</span><span class="dash-fila-p">${r.proy.vencN} ${r.proy.vencN === 1 ? 'caso' : 'casos'}</span><b style="color:${r.proy.vencN ? '#DC2626' : 'inherit'}">${fmtCOP(r.proy.vencM)}</b></div>
     <div class="dash-fila dash-click-fila" onclick="closeModal();negF.est='cart_venc';goPage('negocios')"><span class="dash-fila-n">🏪 Negocios 1–200 <small style="color:var(--gray-500)">(clic para verlos)</small></span><span class="dash-fila-p">${r.neg.vencN} ${r.neg.vencN === 1 ? 'caso' : 'casos'}</span><b style="color:${r.neg.vencN ? '#DC2626' : 'inherit'}">${fmtCOP(r.neg.vencM)}</b></div>
@@ -10189,7 +10198,7 @@ function negFiltrados() {
 // ── Totales del listado: CARTERA (suma de precios) y RECAUDADO; la cartera vencida se resalta en rojo ──
 function negEsVencido(n) { const hoy = embToday(); return !!(n.vencimiento && String(n.vencimiento) < hoy && (Number(n.precio) || 0) > (Number(n.recaudado) || 0)); }
 function negTotalesHtml() {
-  const l = negList();
+  const l = negList().filter(n => !n.noCartera);
   const cart = l.reduce((t, n) => t + (Number(n.precio) || 0), 0), rec = l.reduce((t, n) => t + (Number(n.recaudado) || 0), 0);
   const ven = l.filter(negEsVencido), venMonto = ven.reduce((t, n) => t + ((Number(n.precio) || 0) - (Number(n.recaudado) || 0)), 0);
   return `<div class="neg-tots">
@@ -10440,6 +10449,7 @@ function negAbrir(num) {
       <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="nf-ven" value="${embAttr(n.vencimiento || '')}"></div>
       <div class="modal-field"><label>Notas rápidas</label><input type="text" id="nf-not" value="${embAttr(n.notas || '')}" placeholder="Observaciones clave"></div>
     </div>
+    <label style="display:flex;align-items:flex-start;gap:6px;cursor:pointer;margin:6px 0 10px"><input type="checkbox" id="nf-cart" style="margin-top:3px"${n.noCartera ? '' : ' checked'}><span>Contar en la cartera consolidada <small style="color:var(--gray-500)">(desmárcala si este valor ya está contado en un proyecto)</small></span></label>
     <div class="modal-actions" style="margin-top:6px;margin-bottom:12px">
       <button class="btn-cancel" onclick="closeModal()">Cerrar</button>
       <button class="btn-confirm" onclick="negGuardar(${n.num},true)">Guardar datos</button>
@@ -10484,6 +10494,7 @@ function negGuardar(num, cerrarAlFinal) {
   n.recaudado = parseCOP(document.getElementById('nf-rec').value);
   n.vencimiento = document.getElementById('nf-ven').value;
   n.notas = document.getElementById('nf-not').value.trim();
+  const cartEl = document.getElementById('nf-cart'); if (cartEl) { if (cartEl.checked) delete n.noCartera; else n.noCartera = true; }
   const quiereVip = !!document.getElementById('nf-imp').checked;
   let vipLleno = false;
   if (quiereVip && !n.importante && negList().filter(x => x.importante).length >= 12) vipLleno = true;
