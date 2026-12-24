@@ -210,6 +210,8 @@ body.auth-on .ob-salir { display:block; }
 .dash-flecha:not(:disabled):hover { background: var(--blue-50); }
 @media (max-width: 760px) { .dash-page { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 @media (max-width: 760px) { .dash-page .stat-value { font-size: clamp(14px, 4.1vw, 18px); letter-spacing: -0.8px; white-space: nowrap; } .dash-page .stat-card { padding: 14px; } }
+/* Ventana angosta en computador: cifras más pequeñas para que no se corten. */
+@media (min-width: 761px) and (max-width: 1150px) { .dash-page { gap: 10px; } .dash-page .stat-card { padding: 12px; } .dash-page .stat-value { font-size: 15px !important; letter-spacing: -0.5px; } }
 .dash-resumen4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 560px) { .dash-resumen4 { grid-template-columns: repeat(2, 1fr); } .dash-resumen { gap: 8px; } }
 .dash-n { display: inline-block; min-width: 18px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--gray-100); color: var(--gray-600); font-size: 11px; font-weight: 800; text-align: center; letter-spacing: 0; text-transform: none; }
