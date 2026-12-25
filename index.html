@@ -1292,6 +1292,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-section">General</div>
       <div class="nav-item active" onclick="goPage('dashboard')" id="nav-dashboard"><span class="ni" data-i="target"></span><span class="nn">Dashboard</span></div>
       <div class="nav-item" onclick="goPage('ventas')" id="nav-ventas"><span class="ni" data-i="coin"></span><span class="nn">Ventas</span></div>
+      <div class="nav-item" onclick="goPage('gastos')" id="nav-gastos"><span class="ni" data-i="bank"></span><span class="nn">Gastos operativos</span></div>
       <div class="nav-item" onclick="goPage('plan')" id="nav-plan"><span class="ni" data-i="calendar"></span><span class="nn">Plan</span></div>
       <div class="nav-item" onclick="goPage('calendario')" id="nav-calendario"><span class="ni" data-i="repeat"></span><span class="nn">Calendario</span></div>
       <div class="nav-item" onclick="goPage('embudo')" id="nav-embudo"><span class="ni" data-i="funnel"></span><span class="nn">Embudo</span></div>
@@ -2639,6 +2640,7 @@ function goPage(page) {
   c.innerHTML = '';
   if (page === 'dashboard') renderDashboard();
   else if (page === 'ventas') renderVentas();
+  else if (page === 'gastos') renderGastos();
   else if (page === 'checklist') renderChecklist();
   else if (page === 'notas') renderNotas();
   else if (page === 'soportes') renderSoportes();
@@ -2669,6 +2671,7 @@ function getPageTitle(page) {
   if (page === 'negpanel') { const nn = (state.negocios200 || []).find(x => x && x.num === negPanelNum); return 'Panel de trabajo · ' + (nn ? negNombre(nn) : 'Negocio'); }
   if (page === 'dashboard') return 'Dashboard';
   if (page === 'ventas') return 'Ventas';
+  if (page === 'gastos') return 'Gastos operativos';
   if (page === 'checklist') return 'Checklist Maestro';
   if (page === 'notas') return 'Notas';
   if (page === 'soportes') return 'Soportes';
@@ -2834,6 +2837,120 @@ function ventasAdd(pid, pre) {
   saveLocal(); renderVentas(); ventasSync();
 }
 
+// ═══════════════════════════════════════════
+//  GASTOS OPERATIVOS: igual que Ventas, por negocio, día, mes y año. Tabla SQL atocha_gastos (gastos.sql).
+// ═══════════════════════════════════════════
+let gastosDia = '', gastosAbierto = null, gastosEditando = '', gastosSincronizando = false;
+function gastosList() { if (!state.gastos) state.gastos = []; return state.gastos; }
+function gastosCard() {
+  const hoy = embToday(), l = gastosList();
+  const suma = pre => ingSuma(l.filter(i => String(i.fecha || '').startsWith(pre)));
+  return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('gastos')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('gastos')}">
+    <div class="stat-label">${ico('bank', 15)}<span>Gastos operativos</span></div>
+    <div class="stat-value" style="font-size:20px;color:var(--red)">${fmtCOP(suma(hoy))}</div>
+    <div class="stat-sub">Hoy · Mes ${fmtCOP(suma(hoy.slice(0, 7)))}<br>Año ${fmtCOP(suma(hoy.slice(0, 4)))}</div>
+    <div class="dash-ver">Ver detalle ›</div></div>`;
+}
+async function gastosSync() {
+  if (gastosSincronizando) return;
+  if (!sbOk()) { showToast(AUTH_ON ? '⚠️ Inicia sesión primero' : '⚠️ Configura Supabase primero'); return; }
+  if (!state.clientId) state.clientId = 'cli_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+  gastosSincronizando = true;
+  const st = state, negocio = st.clientId;
+  try {
+    for (const id of [...(st.gastosBorrados || [])]) {
+      await ventasRpc('gastos_borrar', { p_negocio: negocio, p_id: id });
+      st.gastosBorrados = st.gastosBorrados.filter(x => x !== id);
+    }
+    for (const i of (st.gastos || []).filter(x => !x.sql)) {
+      const m = (st.modules || []).find(x => x.id === i.pid), envio = JSON.stringify(i);
+      await ventasRpc('gastos_guardar', { p_negocio: negocio, p_id: i.id, p_fecha: i.fecha, p_proyecto: i.pid || '', p_codigo: (m && m.cod) || '', p_nombre: m ? modTxt(m) : 'General', p_concepto: i.concepto || '', p_monto: Number(i.monto) || 0 });
+      if (JSON.stringify(i) === envio) i.sql = true;
+    }
+    const filas = await ventasRpc('gastos_listar', { p_negocio: negocio });
+    if (!st.gastos) st.gastos = [];
+    filas.forEach(f => {
+      const nuevo = { id: f.id, fecha: f.fecha, pid: f.proyecto_id, concepto: f.concepto, monto: Number(f.monto), sql: true };
+      const local = st.gastos.find(x => x.id === f.id);
+      if (!local) { if (!(st.gastosBorrados || []).includes(f.id)) st.gastos.push(nuevo); }
+      else if (local.sql) Object.assign(local, nuevo);
+    });
+    showToast('✅ Gastos guardados en la base de datos');
+  } catch (e) {
+    showToast(e.message === 'falta' ? '⚠️ Falta crear la tabla: ejecuta gastos.sql en Supabase' : '⚠️ No se pudo enviar a la base. Quedó pendiente en este equipo.');
+  }
+  gastosSincronizando = false;
+  if (state === st) { saveLocal(); if (currentPage === 'gastos' && !gastosEditando) renderGastos(); }
+}
+function renderGastos() {
+  ensureDefaults();
+  const dia = gastosDia || embToday(), mes = dia.slice(0, 7), anio = dia.slice(0, 4);
+  const delAnio = gastosList().filter(i => String(i.fecha || '').startsWith(anio));
+  const totales = l => [ingSuma(l.filter(i => i.fecha === dia)), ingSuma(l.filter(i => String(i.fecha).startsWith(mes))), ingSuma(l)];
+  const cifras = t => `<div class="dash-resumen" style="margin:8px 0 0">
+    <div><span>Día ${formatDate(dia)}</span><b>${fmtCOP(t[0])}</b></div>
+    <div><span>${escHtml(ingNombreMes(mes))}</span><b>${fmtCOP(t[1])}</b></div>
+    <div><span>Año ${anio}</span><b style="color:var(--red)">${fmtCOP(t[2])}</b></div></div>`;
+  const mods = modsPorNumero();
+  const filas = mods.map(m => ({ id: m.id, nombre: modTxt(m), l: delAnio.filter(i => i.pid === m.id) }));
+  const sueltos = delAnio.filter(i => !mods.some(m => m.id === i.pid));
+  if (sueltos.length) filas.push({ id: '', nombre: 'General (sin negocio)', l: sueltos });
+  const ed = gastosList().find(i => i.id === gastosEditando);
+  const pend = gastosList().filter(i => !i.sql).length + (state.gastosBorrados || []).length;
+  const detalle = f => {
+    const porMes = {};
+    f.l.forEach(i => { const k = String(i.fecha).slice(0, 7); porMes[k] = (porMes[k] || 0) + (Number(i.monto) || 0); });
+    const delMes = f.l.filter(i => String(i.fecha).startsWith(mes)).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+    return `<div class="dash-sub">Detalle diario de ${escHtml(ingNombreMes(mes))}</div>
+      ${delMes.length ? delMes.map(i => `<div class="dash-fila"><span class="dash-fila-n">${formatDate(i.fecha)} · ${escHtml(i.concepto || 'Gasto')}</span><b>${fmtCOP(i.monto)}</b>
+        <button type="button" class="dt-btn" title="Editar" onclick="gastosEditar('${embAttr(i.id)}')">✏️</button>
+        <button type="button" class="dt-btn dt-del" title="Eliminar" onclick="gastosBorrar('${embAttr(i.id)}')">🗑</button></div>`).join('') : '<div class="empty-panel">Sin gastos en este mes</div>'}
+      <div class="dash-sub">Mes a mes ${anio}</div>
+      ${Object.keys(porMes).sort().map(k => `<div class="dash-fila"><span class="dash-fila-n">${escHtml(ingNombreMes(k))}</span><b>${fmtCOP(porMes[k])}</b></div>`).join('') || '<div class="empty-panel">Sin gastos en este año</div>'}`;
+  };
+  document.getElementById('page-content').innerHTML = `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title">${ed ? 'Editar gasto' : 'Guardar gasto operativo'}</div>
+      <div class="dt-form dc-add">
+        <select id="gs-neg"><option value="">General (sin negocio)</option>${mods.map(m => `<option value="${embAttr(m.id)}" ${ed && ed.pid === m.id ? 'selected' : ''}>${escHtml(modTxt(m))}</option>`).join('')}</select>
+        <input type="date" id="gs-fecha" value="${ed ? embAttr(ed.fecha) : embToday()}">
+        <input type="text" id="gs-concepto" placeholder="Concepto (ej: arriendo, nómina, internet)" autocomplete="off" style="flex:1 1 180px" value="${ed ? embAttr(ed.concepto || '') : ''}">
+        <input type="text" id="gs-monto" placeholder="Monto en pesos" autocomplete="off" inputmode="numeric" style="width:150px" value="${ed ? Number(ed.monto).toLocaleString('es-CO') : ''}" oninput="formatCOPInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();gastosGuardar();}">
+        <button type="button" class="btn-add" onclick="gastosGuardar()">💾 ${ed ? 'Guardar cambios' : 'Guardar gasto'}</button>
+        ${ed ? `<button type="button" class="dt-chip" onclick="gastosEditando='';renderGastos()">Cancelar</button>` : ''}
+      </div>
+      <button type="button" class="dt-chip" style="margin-top:10px" onclick="gastosSync()">🔄 Sincronizar con la base de datos${pend ? ' (' + pend + ' pendientes)' : ''}</button>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <label style="font-size:13px;font-weight:700">Fecha a consultar <input type="date" value="${dia}" onchange="gastosDia=this.value;renderGastos()"></label>
+      ${cifras(totales(delAnio))}
+    </div>
+    ${filas.map(f => { const ab = gastosAbierto === f.id; return `<div class="card" style="margin-bottom:12px">
+      <div role="button" tabindex="0" style="cursor:pointer" onclick="gastosAlternar('${embAttr(f.id)}')" onkeydown="if(event.key==='Enter'){gastosAlternar('${embAttr(f.id)}')}">
+        <div class="card-title" style="margin:0">${ab ? '▾' : '▸'} ${escHtml(f.nombre)}</div>${cifras(totales(f.l))}
+      </div>${ab ? detalle(f) : ''}</div>`; }).join('') || '<div class="empty-panel">Aún no hay negocios. Crea uno desde el Dashboard.</div>'}`;
+}
+function gastosAlternar(id) { gastosAbierto = gastosAbierto === id ? null : id; renderGastos(); }
+function gastosGuardar() {
+  const fecha = document.getElementById('gs-fecha').value;
+  const monto = parseCOP(document.getElementById('gs-monto').value);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) { showToast('⚠️ Elige la fecha'); return; }
+  if (!(monto > 0)) { showToast('⚠️ Escribe un monto mayor que cero'); return; }
+  const datos = { fecha, pid: document.getElementById('gs-neg').value, concepto: document.getElementById('gs-concepto').value.trim(), monto, sql: false };
+  const ed = gastosList().find(i => i.id === gastosEditando);
+  if (ed) Object.assign(ed, datos); else gastosList().push({ id: embId('e'), ...datos });
+  gastosEditando = ''; gastosDia = fecha;
+  saveLocal(); renderGastos(); gastosSync();
+}
+function gastosEditar(id) { gastosEditando = id; renderGastos(); document.getElementById('gs-monto').scrollIntoView({ block: 'center' }); }
+function gastosBorrar(id) {
+  if (!confirm('¿Eliminar este gasto?')) return;
+  state.gastos = gastosList().filter(x => x.id !== id);
+  (state.gastosBorrados = state.gastosBorrados || []).push(id);
+  if (gastosEditando === id) gastosEditando = '';
+  saveLocal(); renderGastos(); gastosSync();
+}
+
 function renderDashboard() {
   ensureDefaults();
   const today = new Date(); today.setHours(0,0,0,0);
@@ -2893,7 +3010,7 @@ function renderDashboard() {
   // Arriba: Ventas y las tarjetas de dinero. Abajo: tareas, rutinas y vendedoras.
   const [cCartera, cMeta, cCap, cHoy, cRut, cVenc, cPend, cConsol, cNeg, cVend] = cards;
   let html = dashCarruselHtml(0, [ventasCard(), cCartera, cMeta, cCap, cConsol, cNeg])
-    + dashCarruselHtml(1, [cHoy, cRut, cVenc, cPend, cVend]);
+    + dashCarruselHtml(1, [cHoy, gastosCard(), cRut, cVenc, cPend, cVend]);
 
   // Módulos del Ecosistema
   html += `<div class="section-header" style="margin-top:18px">
