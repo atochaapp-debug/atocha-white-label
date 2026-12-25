@@ -213,6 +213,7 @@ body.auth-on .ob-salir { display:block; }
 /* Ventana angosta en computador: cifras más pequeñas para que no se corten. */
 @media (min-width: 761px) and (max-width: 1150px) { .dash-page { gap: 10px; } .dash-page .stat-card { padding: 12px; } .dash-page .stat-value { font-size: 15px !important; letter-spacing: -0.5px; } }
 .dash-resumen4 { grid-template-columns: repeat(4, 1fr); }
+.neg-wa{display:inline-block;background:#15803d;color:#fff;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
 @media (max-width: 560px) { .dash-resumen4 { grid-template-columns: repeat(2, 1fr); } .dash-resumen { gap: 8px; } }
 .dash-n { display: inline-block; min-width: 18px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--gray-100); color: var(--gray-600); font-size: 11px; font-weight: 800; text-align: center; letter-spacing: 0; text-transform: none; }
 .dark .dash-n { background: var(--gray-700); }
@@ -7510,6 +7511,7 @@ async function cpPublicar(code, key, modId) {
   try { return await cpRpc('compartir_publicar', { p_code: code, p_key: key, p_payload: cpPayload(m) }); } catch (e) { return false; }
 }
 async function cpRepublicarTodos() {
+  if (state.compartidoNeg) await negPublicar(state.compartidoNeg.code, state.compartidoNeg.key);
   const mp = cpMap();
   for (const id of Object.keys(mp)) {
     const s = mp[id]; if (!s || !s.activo) continue;
@@ -7613,7 +7615,7 @@ async function cpVisorCargar(silencio) {
     if (!res.ok) throw new Error('http ' + res.status);
     const d = await res.json();
     if (!d || !d.proy) { cpD = null; v.innerHTML = '<div class="cpv-msg"><b>Este enlace ya no está activo.</b><br>Pídele a quien te lo envió uno nuevo.</div>'; return; }
-    cpD = d; cpVisorRender();
+    cpD = d; if (d.tipo === 'neg') negVisorRender(); else cpVisorRender();
   } catch (e) {
     if (!silencio || !cpD) v.innerHTML = '<div class="cpv-msg">No se pudo cargar. Revisa tu conexión.<br><br><button class="btn-add" type="button" onclick="cpVisorCargar()">Reintentar</button></div>';
   }
@@ -10470,17 +10472,81 @@ function negTotalesHtml() {
   </div>`;
 }
 function negVerVencidos() { negF.est = negF.est === 'cart_venc' ? '' : 'cart_venc'; renderNegociosPage(); }
+// Identificador de WhatsApp al inicio de la línea: al tocarlo abre el chat para el primer contacto.
+let negSoloWa = false;
+function negWaHtml(tel) {
+  const u = embWa(tel);
+  return u ? `<a class="neg-wa" href="${embAttr(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Escribir por WhatsApp a ${embAttr(tel)}">💬 Escribir</a>` : '';
+}
+// Enlace para el comercial: solo lectura, sin precios ni notas. Usa la misma base que «Compartir proyecto».
+function negPayload() {
+  const filas = negList().filter(n => embWa(n.telefono) || (n.ciudad || '').trim()).map(n => ({ n: n.num, nom: negNombre(n), r: n.rubro || '', ci: n.ciudad || '', tel: n.telefono || '', est: (NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar).n }));
+  return { v: 1, tipo: 'neg', emp: state.company || '', proy: { nombre: 'Negocios para contactar' }, filas };
+}
+async function negPublicar(code, key) {
+  try { return await cpRpc('compartir_publicar', { p_code: code, p_key: key, p_payload: negPayload() }); } catch (e) { return false; }
+}
+function negCompartirAbrir() {
+  const s = state.compartidoNeg, total = negPayload().filas.length;
+  if (!s) {
+    setModal(`<h3>🔗 Compartir con comercial</h3>
+      <p style="font-size:14px;line-height:1.55">Crea un enlace para que vea <b>${total} negocios</b> (los que tienen WhatsApp o dirección): número, nombre, rubro, dirección, estado y botón de WhatsApp.</p>
+      <p style="font-size:14px;line-height:1.55">No ve precios, notas ni el resto de tu app, y no puede editar. <b>Cualquiera que tenga el enlace puede abrirlo.</b></p>
+      <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="negCompartirCrear()">Crear enlace</button></div>`, 520);
+    return;
+  }
+  const url = cpUrl(s.code); _cpMsg = 'Hola, estos son los negocios para contactar: ' + url;
+  setModal(`<h3>🔗 Enlace para el comercial</h3>
+    <div class="cp-link"><input type="text" id="cp-url" readonly value="${embAttr(url)}" onclick="this.select()"><button class="btn-add" type="button" onclick="cpCopiarEnlace()">Copiar enlace</button></div>
+    <div class="modal-actions" style="justify-content:flex-start"><button class="btn-confirm" type="button" onclick="cpWa()">Enviar por WhatsApp</button><button class="btn-add" type="button" onclick="negCompartirActualizar()">↻ Actualizar lista</button></div>
+    <div class="cp-peligro"><button class="edit-btn cta-peligro" type="button" onclick="negCompartirApagar()">Dejar de compartir</button></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cerrar</button></div>`, 560);
+}
+async function negCompartirCrear() {
+  if (!sbOk()) { showToast(AUTH_ON ? '⚠️ Inicia sesión primero' : '⚠️ Configura Supabase primero'); return; }
+  const code = cpAleatorio(8), key = cpAleatorio(32), r = await negPublicar(code, key);
+  if (r === 'falta') { cpFaltaScript(); return; }
+  if (r !== true) { showToast('❌ No se pudo crear el enlace. Revisa tu conexión.'); return; }
+  state.compartidoNeg = { code, key }; saveLocal(); negCompartirAbrir();
+}
+async function negCompartirActualizar() {
+  const s = state.compartidoNeg; if (!s) return;
+  showToast(await negPublicar(s.code, s.key) === true ? '✅ Lista actualizada' : '❌ No se pudo actualizar');
+}
+async function negCompartirApagar() {
+  const s = state.compartidoNeg; if (!s || !confirm('El enlace dejará de funcionar. ¿Dejar de compartir?')) return;
+  let r = false; try { r = await cpRpc('compartir_apagar', { p_code: s.code, p_key: s.key }); } catch (e) { r = false; }
+  if (r !== true) { showToast('❌ No se pudo apagar. Intenta con conexión.'); return; }
+  delete state.compartidoNeg; saveLocal(); closeModal(); showToast('Enlace apagado');
+}
+let negVisorBusca = '';
+function negVisorRender() {
+  const v = document.getElementById('visor');
+  v.innerHTML = `<div class="cpv-top"><div><span class="cpv-badge">👁 Vista de invitado · solo lectura</span><h1>Negocios para contactar</h1>
+      <small>${escHtml(cpD.emp || '')}${cpD.emp ? ' · ' : ''}Actualizado ${escHtml(cpFH(cpD.actualizado))}</small></div>
+      <button class="btn-add cpv-ref" type="button" onclick="cpVisorCargar()">↻ Actualizar</button></div>
+    <div class="card"><input type="search" placeholder="Buscar número, rubro, dirección o teléfono" value="${embAttr(negVisorBusca)}" style="width:100%;padding:10px;font:inherit" oninput="negVisorBusca=this.value;negVisorLista()"><div id="neg-visor-lista"></div></div>`;
+  negVisorLista();
+}
+function negVisorLista() {
+  const q = negVisorBusca.trim().toLowerCase();
+  const l = (cpD.filas || []).filter(f => !q || [f.n, f.nom, f.r, f.ci, f.tel].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => (embWa(b.tel) ? 1 : 0) - (embWa(a.tel) ? 1 : 0) || a.n - b.n);   // primero los que tienen WhatsApp
+  document.getElementById('neg-visor-lista').innerHTML = l.map(f => `<div class="dash-fila"><span style="flex:0 0 96px">${negWaHtml(f.tel)}</span>
+      <span class="dash-fila-n" style="white-space:normal"><b>#${String(f.n).padStart(3, '0')} · ${escHtml(f.nom)}</b><br><small>${escHtml([f.tel, f.r, f.ci, f.est].filter(Boolean).join(' · '))}</small></span></div>`).join('') || '<div class="empty-panel">Sin resultados</div>';
+}
 function negPintarLista() {
   const el = document.getElementById('neg-lista-wrap'); if (!el) return;
-  const filas = negFiltrados();
+  const filas = negFiltrados().filter(n => !negSoloWa || embWa(n.telefono));
   if (!filas.length) { el.innerHTML = '<div class="empty-panel">Ningún negocio coincide con el filtro.</div>'; return; }
   el.innerHTML = `<div class="so-scroll"><table class="so-tabla ls-tabla">
-    <thead><tr><th>N°</th><th>★</th><th>Nombre del negocio</th><th>Estado</th><th>Contacto / Ciudad</th><th>Vendedora</th><th class="n">Precio</th><th class="n">Recaudado</th><th>Vencimiento</th><th class="n">Gest.</th></tr></thead>
+    <thead><tr><th>WhatsApp</th><th>N°</th><th>★</th><th>Nombre del negocio</th><th>Estado</th><th>Contacto / Ciudad</th><th>Vendedora</th><th class="n">Precio</th><th class="n">Recaudado</th><th>Vencimiento</th><th class="n">Gest.</th></tr></thead>
     <tbody>${filas.map(n => {
       const st = NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar;
       const nom = (n.nombre || '').trim();
       const gest = (n.gestiones || []).length + (n.tareas || []).length;
       return `<tr class="neg-row-click" onclick="negAbrir(${n.num})">
+        <td>${negWaHtml(n.telefono)}</td>
         <td><span class="neg-num">#${String(n.num).padStart(3, '0')}</span></td>
         <td><button type="button" class="neg-star${n.importante ? ' on' : ''}" onclick="event.stopPropagation();negToggleImp(${n.num})" title="Cliente VIP">${n.importante ? '★' : '☆'}</button></td>
         <td class="ls-nom">${nom ? `<b>${escHtml(nom)}</b>` : `<span class="so-mut">Negocio #${String(n.num).padStart(3, '0')} (clic para nombrar)</span>`}${n.rubro ? `<div style="font-size:11px;color:var(--gray-400)">${escHtml(n.rubro)}</div>` : ''}</td>
@@ -10511,6 +10577,8 @@ function renderNegociosPage() {
         <div class="so-btns">
           <button type="button" class="edit-btn" onclick="negImportarAbrir()">📋 Cargar nombres en bloque</button>
           <button type="button" class="edit-btn" onclick="negArchivoElegir()">📥 Cargar datos desde archivo</button>
+          <button type="button" class="edit-btn" onclick="negSoloWa=!negSoloWa;this.textContent=negSoloWa?'📋 Ver todos':'💬 Solo con WhatsApp';negPintarLista()">${negSoloWa ? '📋 Ver todos' : '💬 Solo con WhatsApp'}</button>
+          <button type="button" class="edit-btn" onclick="negCompartirAbrir()">🔗 Compartir con comercial</button>
           <button type="button" class="edit-btn" onclick="negExportarCsv()">📥 Exportar CSV</button>
         </div>
       </div>
