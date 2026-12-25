@@ -10836,29 +10836,43 @@ function negArchivoCargar(texto) {
   const limpio = v => String(v || '').trim();
   const campos = { nombre: 'nombre', rubro: 'categoria', ciudad: 'ciudad_zona', contacto: 'contacto', telefono: 'telefono', email: 'correo', vendedora: 'vendedora', notas: 'notas' };
   const crear = [], actualizar = [], iguales = [], conDatos = [];
+  const esGenerico = v => /^(PROSPECTO\s*#?\s*\d+)?$/i.test(limpio(v));   // «PROSPECTO #041» no cuenta como dato
+  const cel = v => limpio(v).replace(/\D/g, '').slice(-10);
+  // WhatsApp repetidos: cada número queda en un solo negocio (el que dice el archivo).
+  const quitar = [], repetidos = [];
+  datos = datos.map(d => {
+    if (!cel(d.telefono)) return d;
+    const otros = negList().filter(n => n.num !== Number(d.numero) && cel(n.telefono) === cel(d.telefono));
+    if (otros.some(n => !esGenerico(n.nombre))) { repetidos.push(d); return { ...d, telefono: '' }; }   // ya lo tiene un negocio con nombre real
+    otros.forEach(n => quitar.push(n));
+    return d;
+  });
   datos.forEach(d => {
     const n = negList().find(x => x.num === Number(d.numero));
     if (!n) { crear.push(d); return; }
-    const vacio = Object.keys(campos).every(k => !limpio(n[k])) && !(Number(n.recaudado) > 0) && !(n.tareas || []).length && !(n.gestiones || []).length && !(n.pagos || []).length;
+    if (Object.entries(campos).every(([k, j]) => !limpio(d[j]) || limpio(n[k]) === limpio(d[j])) && !quitar.includes(n)) { iguales.push(d); return; }
+    const vacio = Object.keys(campos).every(k => k === 'nombre' ? esGenerico(n[k]) : (!limpio(n[k]) || (k === 'telefono' && quitar.includes(n)))) && !(Number(n.recaudado) > 0) && !(n.tareas || []).length && !(n.gestiones || []).length && !(n.pagos || []).length;
     if (vacio) actualizar.push(d);
-    else if (Object.entries(campos).every(([k, j]) => !limpio(d[j]) || limpio(n[k]) === limpio(d[j]))) iguales.push(d);
     else conDatos.push(d);
   });
   const nums = l => l.map(d => '#' + String(d.numero).padStart(3, '0')).join(', ');
-  if (!confirm(`Se crearán ${crear.length} y se llenarán ${actualizar.length} negocios.\nYa estaban cargados: ${iguales.length}.\nNo se tocan porque ya tienen otros datos: ${conDatos.length}${conDatos.length ? ' (' + nums(conDatos) + ')' : ''}.\n\nAntes se descargará un respaldo. ¿Continuar?`)) return;
-  if (crear.length + actualizar.length) {
+  if (!confirm(`Se crearán ${crear.length} y se llenarán ${actualizar.length} negocios.\nYa estaban cargados: ${iguales.length}.\nNo se tocan porque ya tienen otros datos: ${conDatos.length}${conDatos.length ? ' (' + nums(conDatos) + ')' : ''}.\n\nWhatsApp que se mueven para no repetirse: ${quitar.length}.${repetidos.length ? '\nNo se asignan porque ya los tiene un negocio con nombre: ' + nums(repetidos) + '.' : ''}\n\nAntes se descargará un respaldo. ¿Continuar?`)) return;
+  if (crear.length + actualizar.length + quitar.length) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(negList(), null, 1)], { type: 'application/json' }));
     a.download = 'respaldo_negocios_' + embToday() + '.json'; document.body.appendChild(a); a.click(); a.remove();
   }
+  quitar.forEach(n => { n.telefono = ''; });
   crear.concat(actualizar).forEach(d => {
     let n = negList().find(x => x.num === Number(d.numero));
     if (!n) { n = { id: embId('n'), num: Number(d.numero), fase: 'Primera fase', estado: 'sin_iniciar', tareas: [], gestiones: [] }; negList().push(n); }
-    Object.entries(campos).forEach(([k, j]) => n[k] = limpio(d[j]));
-    n.precio = Number(d.precio_cop) || 0; n.recaudado = Number(d.recaudado_cop) || 0;
-    n.vencimiento = limpio(d.fecha_vencimiento);
-    n.importante = !!d.cliente_vip;
-    if (d.contar_en_cartera) delete n.noCartera; else n.noCartera = true;
+    // Solo se cambia lo que el archivo trae; lo que no menciona se deja como está.
+    Object.entries(campos).forEach(([k, j]) => { if (j in d) n[k] = limpio(d[j]); });
+    if ('precio_cop' in d) n.precio = Number(d.precio_cop) || 0;
+    if ('recaudado_cop' in d) n.recaudado = Number(d.recaudado_cop) || 0;
+    if ('fecha_vencimiento' in d) n.vencimiento = limpio(d.fecha_vencimiento);
+    if ('cliente_vip' in d) n.importante = !!d.cliente_vip;
+    if ('contar_en_cartera' in d) { if (d.contar_en_cartera) delete n.noCartera; else n.noCartera = true; }
   });
   negList().sort((a, b) => a.num - b.num);
   saveLocal(); renderNegociosPage();
