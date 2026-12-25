@@ -2849,8 +2849,18 @@ function gastosCard() {
   return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('gastos')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('gastos')}">
     <div class="stat-label">${ico('bank', 15)}<span>Gastos operativos</span></div>
     <div class="stat-value" style="font-size:20px;color:var(--red)">${fmtCOP(suma(hoy))}</div>
-    <div class="stat-sub">Hoy · Mes ${fmtCOP(suma(hoy.slice(0, 7)))}<br>Año ${fmtCOP(suma(hoy.slice(0, 4)))}${prox.length ? `<br><b style="color:var(--orange)">Próximos ${fmtCOP(ingSuma(prox))}</b> · ${formatDate(prox[0].fecha)}` : ''}</div>
+    <div class="stat-sub">Hoy · Mes ${fmtCOP(suma(hoy.slice(0, 7)))}<br>Año ${fmtCOP(suma(hoy.slice(0, 4)))}${prox.length ? `<br><b style="color:var(--orange);text-decoration:underline" role="button" tabindex="0" onclick="event.stopPropagation();gastosProximos()" onkeydown="if(event.key==='Enter'){event.stopPropagation();gastosProximos()}">Próximos ${fmtCOP(ingSuma(prox))}</b> · ${formatDate(prox[0].fecha)}` : ''}</div>
     <div class="dash-ver">Ver detalle ›</div></div>`;
+}
+function gastosProximos() {
+  const hoy = embToday();
+  const l = gastosList().filter(i => String(i.fecha || '') > hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const dias = f => Math.round((fechaLocal(f) - fechaLocal(hoy)) / 86400000);
+  setModal(`<h3>📅 Próximos gastos</h3>
+    <div class="dash-resumen"><div><span>Total por pagar</span><b style="color:var(--orange)">${fmtCOP(ingSuma(l))}</b></div><div><span>Registros</span><b>${l.length}</b></div></div>
+    ${l.length ? l.map(i => `<div class="dash-fila"><span class="dash-fila-n">${formatDate(i.fecha)} · ${escHtml(i.concepto || 'Gasto')} <span class="mod-tag">${escHtml(ingNombreProy(i.pid))}</span><br><small style="color:var(--gray-500)">${dias(i.fecha) === 1 ? 'mañana' : 'en ' + dias(i.fecha) + ' días'}</small></span><b>${fmtCOP(i.monto)}</b>
+      <button type="button" class="dt-btn" title="Editar" onclick="closeModal();gastosEditando='${embAttr(i.id)}';goPage('gastos')">✏️</button></div>`).join('') : '<div class="empty-panel">No hay gastos con fecha futura</div>'}
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cerrar</button></div>`, 640);
 }
 async function gastosSync() {
   if (gastosSincronizando) return;
@@ -2920,6 +2930,7 @@ function renderGastos() {
         <button type="button" class="btn-add" onclick="gastosGuardar()">💾 ${ed ? 'Guardar cambios' : 'Guardar gasto'}</button>
         ${ed ? `<button type="button" class="dt-chip" onclick="gastosEditando='';renderGastos()">Cancelar</button>` : ''}
       </div>
+      <button type="button" class="dt-chip" style="margin-top:10px" onclick="gastosProximos()">📅 Ver próximos gastos</button>
       <button type="button" class="dt-chip" style="margin-top:10px" onclick="gastosSync()">🔄 Sincronizar con la base de datos${pend ? ' (' + pend + ' pendientes)' : ''}</button>
     </div>
     <div class="card" style="margin-bottom:16px">
