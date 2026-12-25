@@ -10510,6 +10510,7 @@ function renderNegociosPage() {
         </div>
         <div class="so-btns">
           <button type="button" class="edit-btn" onclick="negImportarAbrir()">📋 Cargar nombres en bloque</button>
+          <button type="button" class="edit-btn" onclick="negArchivoElegir()">📥 Cargar datos desde archivo</button>
           <button type="button" class="edit-btn" onclick="negExportarCsv()">📥 Exportar CSV</button>
         </div>
       </div>
@@ -10820,6 +10821,48 @@ function negImportarGuardar() {
   });
   saveLocal(); closeModal(); renderNegociosPage();
   showToast('✅ ' + n + ' nombres actualizados en Primera Fase');
+}
+// Carga negocios desde un archivo .json del computador (los datos no van en el código).
+// Solo llena filas vacías: si una ya tiene datos, no la sobrescribe. Se puede repetir sin duplicar.
+function negArchivoElegir() {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+  i.onchange = () => { if (i.files[0]) i.files[0].text().then(negArchivoCargar); };
+  i.click();
+}
+function negArchivoCargar(texto) {
+  let datos;
+  try { datos = JSON.parse(texto); if (!Array.isArray(datos) || !datos.every(d => d && Number(d.numero) >= 1 && Number(d.numero) <= 200)) throw 0; }
+  catch (e) { showToast('⚠️ Ese archivo no tiene el formato de carga'); return; }
+  const limpio = v => String(v || '').trim();
+  const campos = { nombre: 'nombre', rubro: 'categoria', ciudad: 'ciudad_zona', contacto: 'contacto', telefono: 'telefono', email: 'correo', vendedora: 'vendedora', notas: 'notas' };
+  const crear = [], actualizar = [], iguales = [], conDatos = [];
+  datos.forEach(d => {
+    const n = negList().find(x => x.num === Number(d.numero));
+    if (!n) { crear.push(d); return; }
+    const vacio = Object.keys(campos).every(k => !limpio(n[k])) && !(Number(n.recaudado) > 0) && !(n.tareas || []).length && !(n.gestiones || []).length && !(n.pagos || []).length;
+    if (vacio) actualizar.push(d);
+    else if (Object.entries(campos).every(([k, j]) => !limpio(d[j]) || limpio(n[k]) === limpio(d[j]))) iguales.push(d);
+    else conDatos.push(d);
+  });
+  const nums = l => l.map(d => '#' + String(d.numero).padStart(3, '0')).join(', ');
+  if (!confirm(`Se crearán ${crear.length} y se llenarán ${actualizar.length} negocios.\nYa estaban cargados: ${iguales.length}.\nNo se tocan porque ya tienen otros datos: ${conDatos.length}${conDatos.length ? ' (' + nums(conDatos) + ')' : ''}.\n\nAntes se descargará un respaldo. ¿Continuar?`)) return;
+  if (crear.length + actualizar.length) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(negList(), null, 1)], { type: 'application/json' }));
+    a.download = 'respaldo_negocios_' + embToday() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  crear.concat(actualizar).forEach(d => {
+    let n = negList().find(x => x.num === Number(d.numero));
+    if (!n) { n = { id: embId('n'), num: Number(d.numero), fase: 'Primera fase', estado: 'sin_iniciar', tareas: [], gestiones: [] }; negList().push(n); }
+    Object.entries(campos).forEach(([k, j]) => n[k] = limpio(d[j]));
+    n.precio = Number(d.precio_cop) || 0; n.recaudado = Number(d.recaudado_cop) || 0;
+    n.vencimiento = limpio(d.fecha_vencimiento);
+    n.importante = !!d.cliente_vip;
+    if (d.contar_en_cartera) delete n.noCartera; else n.noCartera = true;
+  });
+  negList().sort((a, b) => a.num - b.num);
+  saveLocal(); renderNegociosPage();
+  showToast(`✅ Creados ${crear.length} · actualizados ${actualizar.length} · omitidos ${iguales.length + conDatos.length}`);
 }
 function negExportarCsv() {
   const filas = negList().map(n => [
