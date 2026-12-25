@@ -2845,10 +2845,11 @@ function gastosList() { if (!state.gastos) state.gastos = []; return state.gasto
 function gastosCard() {
   const hoy = embToday(), l = gastosList();
   const suma = pre => ingSuma(l.filter(i => String(i.fecha || '').startsWith(pre)));
+  const prox = l.filter(i => String(i.fecha || '') > hoy).sort((x, y) => x.fecha.localeCompare(y.fecha));   // fechas futuras: programados
   return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('gastos')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('gastos')}">
     <div class="stat-label">${ico('bank', 15)}<span>Gastos operativos</span></div>
     <div class="stat-value" style="font-size:20px;color:var(--red)">${fmtCOP(suma(hoy))}</div>
-    <div class="stat-sub">Hoy · Mes ${fmtCOP(suma(hoy.slice(0, 7)))}<br>Año ${fmtCOP(suma(hoy.slice(0, 4)))}</div>
+    <div class="stat-sub">Hoy · Mes ${fmtCOP(suma(hoy.slice(0, 7)))}<br>Año ${fmtCOP(suma(hoy.slice(0, 4)))}${prox.length ? `<br><b style="color:var(--orange)">Próximos ${fmtCOP(ingSuma(prox))}</b> · ${formatDate(prox[0].fecha)}` : ''}</div>
     <div class="dash-ver">Ver detalle ›</div></div>`;
 }
 async function gastosSync() {
