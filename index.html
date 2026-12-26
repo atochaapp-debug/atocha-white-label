@@ -213,6 +213,7 @@ body.auth-on .ob-salir { display:block; }
 /* Ventana angosta en computador: cifras más pequeñas para que no se corten. */
 @media (min-width: 761px) and (max-width: 1150px) { .dash-page { gap: 10px; } .dash-page .stat-card { padding: 12px; } .dash-page .stat-value { font-size: 15px !important; letter-spacing: -0.5px; } }
 .dash-resumen4 { grid-template-columns: repeat(4, 1fr); }
+.visor-on .toast{z-index:1000}
 .neg-wa{display:inline-block;background:#15803d;color:#fff;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
 @media (max-width: 560px) { .dash-resumen4 { grid-template-columns: repeat(2, 1fr); } .dash-resumen { gap: 8px; } }
 .dash-n { display: inline-block; min-width: 18px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--gray-100); color: var(--gray-600); font-size: 11px; font-weight: 800; text-align: center; letter-spacing: 0; text-transform: none; }
@@ -2655,7 +2656,7 @@ function goPage(page) {
   else if (page === 'tarjetas') renderTarjetasTrabajo();
   else if (page === 'negpanel') renderNegPanelPage();
   else if (page === 'gohotels') renderGoHotelsPage();
-  else if (page === 'negocios') renderNegociosPage();
+  else if (page === 'negocios') { renderNegociosPage(); negRecibir(false); }
   else if (page === 'vendedoras') renderVendedorasPage();
   else if (page === 'contratos') renderContratosPage();
   else if (page === 'sync') renderSync();
@@ -7511,7 +7512,7 @@ async function cpPublicar(code, key, modId) {
   try { return await cpRpc('compartir_publicar', { p_code: code, p_key: key, p_payload: cpPayload(m) }); } catch (e) { return false; }
 }
 async function cpRepublicarTodos() {
-  if (state.compartidoNeg) await negPublicar(state.compartidoNeg.code, state.compartidoNeg.key);
+  if (state.compartidoNeg) { await negRecibir(false); await negPublicar(state.compartidoNeg.code, state.compartidoNeg.key); }
   const mp = cpMap();
   for (const id of Object.keys(mp)) {
     const s = mp[id]; if (!s || !s.activo) continue;
@@ -10478,10 +10479,62 @@ function negWaHtml(tel) {
   const u = embWa(tel);
   return u ? `<a class="neg-wa" href="${embAttr(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Escribir por WhatsApp a ${embAttr(tel)}">💬 Escribir</a>` : '';
 }
-// Enlace para el comercial: solo lectura, sin precios ni notas. Usa la misma base que «Compartir proyecto».
+// Enlace para el comercial: ve toda la lista y completa datos (ver comercial.sql). Precio, recaudado y vencimiento solo se miran.
+const NEG_APORTE = [['nombre', 'Nombre del negocio'], ['rubro', 'Categoría / Rubro'], ['ciudad', 'Dirección / Ciudad'], ['contacto', 'Persona de contacto'], ['telefono', 'WhatsApp'], ['email', 'Correo'], ['vendedora', 'Vendedora'], ['notas', 'Notas']];
 function negPayload() {
-  const filas = negList().filter(n => embWa(n.telefono) || (n.ciudad || '').trim()).map(n => ({ n: n.num, nom: negNombre(n), r: n.rubro || '', ci: n.ciudad || '', tel: n.telefono || '', est: (NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar).n }));
-  return { v: 1, tipo: 'neg', emp: state.company || '', proy: { nombre: 'Negocios para contactar' }, filas };
+  const filas = negList().map(n => {
+    const f = { n: n.num, estado: NEG_ESTADOS[n.estado] ? n.estado : 'sin_iniciar', precio: Number(n.precio) || 0, rec: Number(n.recaudado) || 0, ven: n.vencimiento || '' };
+    NEG_APORTE.forEach(([k]) => f[k] = n[k] || '');
+    return f;
+  });
+  return { v: 2, tipo: 'neg', editable: true, emp: state.company || '', proy: { nombre: 'Negocios para contactar' }, estados: Object.entries(NEG_ESTADOS).map(([k, x]) => [k, x.n]), filas };
+}
+// Trae a la app lo que escribió el comercial y vuelve a publicar la lista.
+let negRecibiendo = false;
+async function negRecibir(avisar) {
+  const s = state.compartidoNeg;
+  if (!s || negRecibiendo || !sbOk()) { if (avisar && !s) showToast('Primero crea el enlace del comercial'); return; }
+  negRecibiendo = true;
+  const st = state;
+  try {
+    const res = await sbFetch('/rest/v1/rpc/negocios_aportes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: s.code }) });
+    if (res.status === 404) { if (avisar) showToast('⚠️ Falta ejecutar comercial.sql en Supabase'); return; }
+    if (!res.ok) throw new Error('codigo');
+    const aportes = await res.json();
+    if (state !== st) return;
+    let cambiados = 0;
+    aportes.forEach(a => {
+      const n = negList().find(x => x.num === a.num); if (!n) return;
+      const nuevos = [];
+      NEG_APORTE.concat([['estado', 'Estado']]).forEach(([k, t]) => {
+        if (!(k in a.campos)) return;
+        const v = String(a.campos[k]).trim();
+        if (k === 'estado' && !NEG_ESTADOS[v]) return;
+        if (v === String(n[k] || '')) return;
+        n[k] = v; nuevos.push(t);
+      });
+      if (!nuevos.length) return;
+      (n.gestiones = n.gestiones || []).unshift({ id: embId('ng'), f: a.actualizado_en, t: 'Comercial actualizó: ' + nuevos.join(', ') });
+      cambiados++;
+    });
+    if (cambiados) saveLocal();
+    if (aportes.length && await negPublicar(s.code, s.key) === true) {
+      for (const a of aportes) await cpRpc('negocios_aportes_recibidos', { p_code: s.code, p_key: s.key, p_num: a.num, p_hasta: a.actualizado_en });
+    }
+    if (cambiados && currentPage === 'negocios') renderNegociosPage();
+    if (cambiados || avisar) showToast(cambiados ? '📥 El comercial actualizó ' + cambiados + (cambiados === 1 ? ' negocio' : ' negocios') : 'No hay datos nuevos del comercial');
+  } catch (e) {
+    if (avisar) showToast('⚠️ Sin conexión con la base');
+  } finally { negRecibiendo = false; }
+}
+// Completa precio y vencimiento SOLO donde faltan, en los negocios que ya tienen nombre real, WhatsApp o dirección.
+function negPrecioVence() {
+  const conDatos = n => (n.telefono || '').trim() || (n.ciudad || '').trim();
+  const l = negList().filter(n => conDatos(n) && (!(Number(n.precio) > 0) || !n.vencimiento || n.noCartera));
+  if (!l.length) { showToast('Todos ya tienen precio y vencimiento'); return; }
+  if (!confirm('Se pondrá $620.000 y vencimiento 31/01/2027 (donde falten) a ' + l.length + ' negocios, y contarán en la cartera. ¿Continuar?')) return;
+  l.forEach(n => { if (!(Number(n.precio) > 0)) n.precio = 620000; if (!n.vencimiento) n.vencimiento = '2027-01-31'; delete n.noCartera; });
+  saveLocal(); renderNegociosPage(); showToast('✅ ' + l.length + ' negocios actualizados');
 }
 async function negPublicar(code, key) {
   try { return await cpRpc('compartir_publicar', { p_code: code, p_key: key, p_payload: negPayload() }); } catch (e) { return false; }
@@ -10490,8 +10543,8 @@ function negCompartirAbrir() {
   const s = state.compartidoNeg, total = negPayload().filas.length;
   if (!s) {
     setModal(`<h3>🔗 Compartir con comercial</h3>
-      <p style="font-size:14px;line-height:1.55">Crea un enlace para que vea <b>${total} negocios</b> (los que tienen WhatsApp o dirección): número, nombre, rubro, dirección, estado y botón de WhatsApp.</p>
-      <p style="font-size:14px;line-height:1.55">No ve precios, notas ni el resto de tu app, y no puede editar. <b>Cualquiera que tenga el enlace puede abrirlo.</b></p>
+      <p style="font-size:14px;line-height:1.55">Crea un enlace para que vea <b>los ${total} negocios</b> con todos sus datos y <b>complete</b> nombre, rubro, dirección, contacto, estado y notas. Precio, recaudado y vencimiento solo los ve.</p>
+      <p style="font-size:14px;line-height:1.55"><b>Cualquiera que tenga el enlace puede verlos y editarlos.</b> Envíalo solo a tu comercial.</p>
       <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="negCompartirCrear()">Crear enlace</button></div>`, 520);
     return;
   }
@@ -10511,6 +10564,7 @@ async function negCompartirCrear() {
 }
 async function negCompartirActualizar() {
   const s = state.compartidoNeg; if (!s) return;
+  await negRecibir(false);   // primero entra lo del comercial, para no pisarlo
   showToast(await negPublicar(s.code, s.key) === true ? '✅ Lista actualizada' : '❌ No se pudo actualizar');
 }
 async function negCompartirApagar() {
@@ -10519,21 +10573,50 @@ async function negCompartirApagar() {
   if (r !== true) { showToast('❌ No se pudo apagar. Intenta con conexión.'); return; }
   delete state.compartidoNeg; saveLocal(); closeModal(); showToast('Enlace apagado');
 }
-let negVisorBusca = '';
-function negVisorRender() {
-  const v = document.getElementById('visor');
-  v.innerHTML = `<div class="cpv-top"><div><span class="cpv-badge">👁 Vista de invitado · solo lectura</span><h1>Negocios para contactar</h1>
-      <small>${escHtml(cpD.emp || '')}${cpD.emp ? ' · ' : ''}Actualizado ${escHtml(cpFH(cpD.actualizado))}</small></div>
-      <button class="btn-add cpv-ref" type="button" onclick="cpVisorCargar()">↻ Actualizar</button></div>
-    <div class="card"><input type="search" placeholder="Buscar número, rubro, dirección o teléfono" value="${embAttr(negVisorBusca)}" style="width:100%;padding:10px;font:inherit" oninput="negVisorBusca=this.value;negVisorLista()"><div id="neg-visor-lista"></div></div>`;
+let negVisorBusca = '', negVisorEdit = null;
+async function negVisorRpc(fn, args) {
+  const base = String(APP_CONFIG.supabaseUrl || '').replace(/\/+$/, ''), k = APP_CONFIG.anonKey;
+  const res = await fetch(base + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: k, ...(/^eyJ/.test(k) ? { Authorization: 'Bearer ' + k } : {}) }, body: JSON.stringify(args) });
+  if (!res.ok) throw new Error('http ' + res.status);
+  return res.json();
+}
+function negVisorCodigo() { return new URLSearchParams(location.search).get('v'); }
+async function negVisorRender() {
+  const d = cpD, v = document.getElementById('visor');
+  if (d.editable) {
+    try {
+      (await negVisorRpc('negocios_aportes', { p_code: negVisorCodigo() })).forEach(a => { const f = d.filas.find(x => x.n === a.num); if (f) Object.assign(f, a.campos); });
+    } catch (e) { /* sin aportes: se muestra la lista publicada */ }
+  }
+  if (negVisorEdit !== null && document.getElementById('neg-visor-lista')) return;   // no borrar lo que está escribiendo
+  v.innerHTML = `<div class="cpv-top"><div><span class="cpv-badge">${d.editable ? '✏️ Comercial · puedes completar datos' : '👁 Vista de invitado · solo lectura'}</span><h1>Negocios para contactar</h1>
+      <small>${escHtml(d.emp || '')}${d.emp ? ' · ' : ''}Actualizado ${escHtml(cpFH(d.actualizado))}</small></div>
+      <button class="btn-add cpv-ref" type="button" onclick="negVisorEdit=null;cpVisorCargar()">↻ Actualizar</button></div>
+    <div class="card"><input type="search" placeholder="Buscar número, nombre, rubro, dirección o teléfono" value="${embAttr(negVisorBusca)}" style="width:100%;padding:10px;font:inherit" oninput="negVisorBusca=this.value;negVisorEdit=null;negVisorLista()"><div id="neg-visor-lista"></div></div>`;
   negVisorLista();
 }
 function negVisorLista() {
-  const q = negVisorBusca.trim().toLowerCase();
-  const l = (cpD.filas || []).filter(f => !q || [f.n, f.nom, f.r, f.ci, f.tel].join(' ').toLowerCase().includes(q))
-    .sort((a, b) => (embWa(b.tel) ? 1 : 0) - (embWa(a.tel) ? 1 : 0) || a.n - b.n);   // primero los que tienen WhatsApp
-  document.getElementById('neg-visor-lista').innerHTML = l.map(f => `<div class="dash-fila"><span style="flex:0 0 96px">${negWaHtml(f.tel)}</span>
-      <span class="dash-fila-n" style="white-space:normal"><b>#${String(f.n).padStart(3, '0')} · ${escHtml(f.nom)}</b><br><small>${escHtml([f.tel, f.r, f.ci, f.est].filter(Boolean).join(' · '))}</small></span></div>`).join('') || '<div class="empty-panel">Sin resultados</div>';
+  const q = negVisorBusca.trim().toLowerCase(), d = cpD, est = Object.fromEntries(d.estados || []);
+  const l = (d.filas || []).filter(f => !q || [f.n, f.nombre, f.rubro, f.ciudad, f.contacto, f.telefono].join(' ').toLowerCase().includes(q));
+  const form = f => `<div class="dt-form dc-add" style="width:100%">${NEG_APORTE.map(([k, t]) => `<label style="flex:1 1 220px;font-size:12px;font-weight:700">${t}<input type="text" id="nv-${k}" maxlength="500" value="${embAttr(f[k] || '')}" style="width:100%"></label>`).join('')}
+      <label style="flex:1 1 220px;font-size:12px;font-weight:700">Estado<select id="nv-estado" style="width:100%">${(d.estados || []).map(([k, t]) => `<option value="${embAttr(k)}" ${k === f.estado ? 'selected' : ''}>${escHtml(t)}</option>`).join('')}</select></label>
+      <button type="button" class="btn-add" onclick="negVisorGuardar(${Number(f.n)})">💾 Guardar</button><button type="button" class="dt-chip" onclick="negVisorEdit=null;negVisorLista()">Cancelar</button></div>`;
+  document.getElementById('neg-visor-lista').innerHTML = l.map(f => `<div class="dash-fila" style="flex-wrap:wrap"><span style="flex:0 0 96px">${negWaHtml(f.telefono)}</span>
+      <span class="dash-fila-n" style="white-space:normal;flex:1 1 180px"><b>#${String(f.n).padStart(3, '0')} · ${escHtml(f.nombre || 'Sin nombre')}</b><br>
+        <small>${escHtml([est[f.estado], f.rubro, f.ciudad, f.contacto, f.telefono, f.email, f.vendedora].filter(Boolean).join(' · '))}</small><br>
+        <small>Precio ${fmtCOP(f.precio || 0)} · Recaudado ${fmtCOP(f.rec || 0)} · Vence ${f.ven ? formatDate(f.ven) : '—'}${f.notas ? ' · ' + escHtml(f.notas) : ''}</small></span>
+      ${d.editable && negVisorEdit !== f.n ? `<button type="button" class="dt-chip" onclick="negVisorEdit=${Number(f.n)};negVisorLista()">✏️ Completar datos</button>` : ''}
+      ${d.editable && negVisorEdit === f.n ? form(f) : ''}</div>`).join('') || '<div class="empty-panel">Sin resultados</div>';
+}
+async function negVisorGuardar(num) {
+  const f = cpD.filas.find(x => x.n === num); if (!f) return;
+  const cambios = {};
+  NEG_APORTE.concat([['estado']]).forEach(([k]) => { const v = document.getElementById('nv-' + k).value.trim(); if (v !== String(f[k] || '')) cambios[k] = v; });
+  if (!Object.keys(cambios).length) { negVisorEdit = null; negVisorLista(); return; }
+  try {
+    if (await negVisorRpc('negocios_aportar', { p_code: negVisorCodigo(), p_num: num, p_campos: cambios }) !== true) throw new Error('no');
+    Object.assign(f, cambios); negVisorEdit = null; negVisorLista(); showToast('✅ Guardado');
+  } catch (e) { showToast('❌ No se guardó. Revisa la conexión y vuelve a intentar.'); }
 }
 function negPintarLista() {
   const el = document.getElementById('neg-lista-wrap'); if (!el) return;
@@ -10579,6 +10662,8 @@ function renderNegociosPage() {
           <button type="button" class="edit-btn" onclick="negArchivoElegir()">📥 Cargar datos desde archivo</button>
           <button type="button" class="edit-btn" onclick="negSoloWa=!negSoloWa;this.textContent=negSoloWa?'📋 Ver todos':'💬 Solo con WhatsApp';negPintarLista()">${negSoloWa ? '📋 Ver todos' : '💬 Solo con WhatsApp'}</button>
           <button type="button" class="edit-btn" onclick="negCompartirAbrir()">🔗 Compartir con comercial</button>
+          <button type="button" class="edit-btn" onclick="negRecibir(true)">📥 Recibir datos del comercial</button>
+          <button type="button" class="edit-btn" onclick="negPrecioVence()">💲 Poner $620.000 y vence 31/01/2027</button>
           <button type="button" class="edit-btn" onclick="negExportarCsv()">📥 Exportar CSV</button>
         </div>
       </div>
