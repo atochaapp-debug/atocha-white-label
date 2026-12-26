@@ -10908,9 +10908,12 @@ function negArchivoCargar(texto) {
   const cel = v => limpio(v).replace(/\D/g, '').slice(-10);
   // WhatsApp repetidos: cada número queda en un solo negocio (el que dice el archivo).
   const quitar = [], repetidos = [];
+  const seReemplaza = new Set(datos.filter(d => d.reemplazar).map(d => Number(d.numero)));
+  // Con «reemplazar», una fila se rehace salvo que ya tenga trabajo anotado (gestiones, tareas, pagos o dinero recibido).
+  const conTrabajo = n => Number(n.recaudado) > 0 || (n.tareas || []).length || (n.gestiones || []).length || (n.pagos || []).length;
   datos = datos.map(d => {
     if (!cel(d.telefono)) return d;
-    const otros = negList().filter(n => n.num !== Number(d.numero) && cel(n.telefono) === cel(d.telefono));
+    const otros = negList().filter(n => n.num !== Number(d.numero) && cel(n.telefono) === cel(d.telefono) && !(seReemplaza.has(n.num) && !conTrabajo(n)));
     if (otros.some(n => !esGenerico(n.nombre))) { repetidos.push(d); return { ...d, telefono: '' }; }   // ya lo tiene un negocio con nombre real
     otros.forEach(n => quitar.push(n));
     return d;
@@ -10918,6 +10921,10 @@ function negArchivoCargar(texto) {
   datos.forEach(d => {
     const n = negList().find(x => x.num === Number(d.numero));
     if (!n) { crear.push(d); return; }
+    if (d.reemplazar) {
+      const igual = Object.entries(campos).every(([k, j]) => limpio(n[k]) === limpio(d[j])) && (Number(n.precio) || 0) === (Number(d.precio_cop) || 0);
+      (igual ? iguales : conTrabajo(n) ? conDatos : actualizar).push(d); return;
+    }
     if (Object.entries(campos).every(([k, j]) => !limpio(d[j]) || limpio(n[k]) === limpio(d[j])) && !quitar.includes(n)) { iguales.push(d); return; }
     const vacio = Object.keys(campos).every(k => k === 'nombre' ? esGenerico(n[k]) : (!limpio(n[k]) || (k === 'telefono' && quitar.includes(n)))) && !(Number(n.recaudado) > 0) && !(n.tareas || []).length && !(n.gestiones || []).length && !(n.pagos || []).length;
     if (vacio) actualizar.push(d);
